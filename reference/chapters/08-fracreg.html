@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Fractional Regression (Logit/Probit) – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-poissonreg.html" rel="next">
+<link href="../chapters/07-mnreg.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-ols.html">The analyses</a></li><li class="breadcrumb-item"><a href="../chapters/08-fracreg.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-fracreg-model" id="toc-sec-fracreg-model" class="nav-link active" data-scroll-target="#sec-fracreg-model"><span class="header-section-number">8.1</span> The model</a></li>
+  <li><a href="#sec-fracreg-assumptions" id="toc-sec-fracreg-assumptions" class="nav-link" data-scroll-target="#sec-fracreg-assumptions"><span class="header-section-number">8.2</span> Its assumptions</a></li>
+  <li><a href="#sec-fracreg-panel" id="toc-sec-fracreg-panel" class="nav-link" data-scroll-target="#sec-fracreg-panel"><span class="header-section-number">8.3</span> The options panel</a>
+  <ul class="collapse">
+  <li><a href="#sec-fracreg-variables" id="toc-sec-fracreg-variables" class="nav-link" data-scroll-target="#sec-fracreg-variables"><span class="header-section-number">8.3.1</span> The variables</a></li>
+  <li><a href="#sec-fracreg-model-section" id="toc-sec-fracreg-model-section" class="nav-link" data-scroll-target="#sec-fracreg-model-section"><span class="header-section-number">8.3.2</span> The Model section</a></li>
+  <li><a href="#sec-fracreg-link" id="toc-sec-fracreg-link" class="nav-link" data-scroll-target="#sec-fracreg-link"><span class="header-section-number">8.3.3</span> Link</a></li>
+  <li><a href="#sec-fracreg-se" id="toc-sec-fracreg-se" class="nav-link" data-scroll-target="#sec-fracreg-se"><span class="header-section-number">8.3.4</span> Standard errors</a></li>
+  <li><a href="#sec-fracreg-ci" id="toc-sec-fracreg-ci" class="nav-link" data-scroll-target="#sec-fracreg-ci"><span class="header-section-number">8.3.5</span> Confidence interval, odds ratios and the outcome summary</a></li>
+  <li><a href="#sec-fracreg-marginal" id="toc-sec-fracreg-marginal" class="nav-link" data-scroll-target="#sec-fracreg-marginal"><span class="header-section-number">8.3.6</span> Marginal Effects</a></li>
+  <li><a href="#sec-fracreg-diagnostics" id="toc-sec-fracreg-diagnostics" class="nav-link" data-scroll-target="#sec-fracreg-diagnostics"><span class="header-section-number">8.3.7</span> Diagnostics</a></li>
+  <li><a href="#sec-fracreg-tests" id="toc-sec-fracreg-tests" class="nav-link" data-scroll-target="#sec-fracreg-tests"><span class="header-section-number">8.3.8</span> Tests</a></li>
+  <li><a href="#sec-fracreg-plots" id="toc-sec-fracreg-plots" class="nav-link" data-scroll-target="#sec-fracreg-plots"><span class="header-section-number">8.3.9</span> Plots</a></li>
+  <li><a href="#sec-fracreg-save" id="toc-sec-fracreg-save" class="nav-link" data-scroll-target="#sec-fracreg-save"><span class="header-section-number">8.3.10</span> Save</a></li>
+  </ul></li>
+  <li><a href="#sec-fracreg-results" id="toc-sec-fracreg-results" class="nav-link" data-scroll-target="#sec-fracreg-results"><span class="header-section-number">8.4</span> The results</a>
+  <ul class="collapse">
+  <li><a href="#sec-fracreg-results-main" id="toc-sec-fracreg-results-main" class="nav-link" data-scroll-target="#sec-fracreg-results-main"><span class="header-section-number">8.4.1</span> Model Fit, Outcome Summary, Coefficients and Odds Ratios</a></li>
+  <li><a href="#sec-fracreg-results-me" id="toc-sec-fracreg-results-me" class="nav-link" data-scroll-target="#sec-fracreg-results-me"><span class="header-section-number">8.4.2</span> Marginal effects and elasticities</a></li>
+  <li><a href="#sec-fracreg-results-tests" id="toc-sec-fracreg-results-tests" class="nav-link" data-scroll-target="#sec-fracreg-results-tests"><span class="header-section-number">8.4.3</span> Tests</a></li>
+  <li><a href="#sec-fracreg-results-diag" id="toc-sec-fracreg-results-diag" class="nav-link" data-scroll-target="#sec-fracreg-results-diag"><span class="header-section-number">8.4.4</span> Diagnostics</a></li>
+  <li><a href="#sec-fracreg-results-plots" id="toc-sec-fracreg-results-plots" class="nav-link" data-scroll-target="#sec-fracreg-results-plots"><span class="header-section-number">8.4.5</span> Plots and their values</a></li>
+  </ul></li>
+  <li><a href="#sec-fracreg-example" id="toc-sec-fracreg-example" class="nav-link" data-scroll-target="#sec-fracreg-example"><span class="header-section-number">8.5</span> A worked example</a></li>
+  <li><a href="#sec-fracreg-limitations" id="toc-sec-fracreg-limitations" class="nav-link" data-scroll-target="#sec-fracreg-limitations"><span class="header-section-number">8.6</span> Limitations</a></li>
+  <li><a href="#sec-fracreg-messages" id="toc-sec-fracreg-messages" class="nav-link" data-scroll-target="#sec-fracreg-messages"><span class="header-section-number">8.7</span> Messages</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-ols.html">The analyses</a></li><li class="breadcrumb-item"><a href="../chapters/08-fracreg.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-fracreg" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Fractional Regression models an outcome that is a share or proportion, a number between 0 and 1 with exact zeros and ones allowed, such as the share of a household’s financial assets held in stocks, the share of a budget spent on food or a participation rate, as a function of covariates and factors. It fits the fractional logit or the fractional probit model by quasi-maximum likelihood, with robust standard errors by default, cluster-robust or model-based ones, and optional probability weights. It reports the coefficients, odds ratios, marginal effects on the mean share and a summary of how many outcomes are exactly 0, between 0 and 1, and exactly 1.</p>
+<p><em>This chapter explains every option, table and plot of Fractional Regression, and assumes only Part I: installing the module, opening a data set and running an analysis.</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Quick start
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Where:</strong> <strong>Analyses</strong> &gt; <strong>Econometrics</strong> &gt; <strong>Fractional Regression (Logit/Probit)</strong>.</p>
+<p><strong>Minimum steps:</strong></p>
+<ol type="1">
+<li>Move the outcome, a share between 0 and 1, into <strong>Dependent Variable</strong>.</li>
+<li>Move numeric predictors into <strong>Covariates</strong> and categorical ones into <strong>Factors</strong>.</li>
+</ol>
+<p><strong>Defaults:</strong></p>
+<ul>
+<li><strong>Link</strong>: Logit.</li>
+<li><strong>Standard Errors</strong>: Robust.</li>
+<li><strong>Confidence interval</strong>: ticked.</li>
+<li><strong>Confidence level</strong>: 95%.</li>
+<li><strong>Odds ratios (logit only)</strong>: unticked.</li>
+<li><strong>Outcome summary</strong>: ticked.</li>
+<li>The sections <strong>Marginal Effects</strong>, <strong>Diagnostics</strong>, <strong>Tests</strong>, <strong>Plots</strong> and <strong>Save</strong> start closed, with every checkbox unticked except <strong>Average marginal effects</strong> and <strong>Confidence band</strong> (under <strong>Margins plot</strong> and <strong>Effect plot</strong>), which takes effect once the option it sits under is ticked.</li>
+</ul>
+<p><strong>Often changed:</strong></p>
+<ul>
+<li><strong>Link</strong>: <strong>Probit</strong> in place of <strong>Logit</strong> (<a href="#sec-fracreg-link" class="quarto-xref"><span>Section 8.3.3</span></a>).</li>
+<li><strong>Standard Errors</strong>: <strong>Clustered</strong>, with a <strong>Cluster Variable</strong>, when rows are grouped (<a href="#sec-fracreg-se" class="quarto-xref"><span>Section 8.3.4</span></a>).</li>
+<li><strong>Odds ratios (logit only)</strong>: the logit’s coefficients as odds ratios (<a href="#sec-fracreg-ci" class="quarto-xref"><span>Section 8.3.5</span></a>).</li>
+<li><strong>Marginal Effects</strong> &gt; <strong>Predictive margins by factor level</strong>: the predicted mean at each level of a factor (<a href="#sec-fracreg-marginal" class="quarto-xref"><span>Section 8.3.6</span></a>).</li>
+<li><strong>Plots</strong> &gt; <strong>Margins plot</strong>: the predicted mean across a covariate (<a href="#sec-fracreg-plots" class="quarto-xref"><span>Section 8.3.9</span></a>).</li>
+</ul>
+<p><strong>Read first:</strong> <strong>Average Marginal Effects</strong>: each predictor’s association with the mean of the outcome, in its own units (<a href="#sec-fracreg-results-me" class="quarto-xref"><span>Section 8.4.2</span></a>).</p>
+<p><strong>In R:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fracreg</span>(data, <span class="at">dep =</span> <span class="st">"stock_share"</span>, <span class="at">covs =</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>), <span class="at">factors =</span> <span class="st">"f1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>data</code> is a data frame, such as the bundled <code>sim_fractional</code>.</p>
+<p><strong>A misreading to avoid:</strong> A coefficient is a difference on the scale of the linear predictor, not in the share itself, and the model describes only the mean share: it does not say how many rows are at exactly 0 or 1. The average marginal effects give differences in the mean share, and they too are associations.</p>
+</div>
+</div>
+<section id="sec-fracreg-model" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-fracreg-model"><span class="header-section-number">8.1</span> The model</h2>
+<p>The model describes the mean of the outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>, which lies between 0 and 1, as a function of the linear predictor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">x_i^{\top}\beta</annotation></semantics></math>:</p>
+<p><span alt="The expected value of y sub i given x sub i equals G of x sub i transpose beta, where G of z is e to the z over one plus e to the z for the logit, or capital Phi of z, the standard normal distribution function, for the probit."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mi>z</mi></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>z</mi></msup></mrow></mfrac><mspace width="0.222em"></mspace><mtext mathvariant="normal">(logit)</mtext><mspace width="1.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="1.0em"></mspace><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">(probit)</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E(y_i \mid x_i) = G(x_i^{\top}\beta), \qquad G(z) = \frac{e^{z}}{1 + e^{z}} \ \text{(logit)} \quad\text{or}\quad G(z) = \Phi(z) \ \text{(probit)},
+</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> holds a 1 for the intercept, the covariates, the factors’ indicator variables and any interaction, square or transformed terms. Both functions keep every predicted mean between 0 and 1. The estimates maximize the Bernoulli log likelihood, the one a 0/1 outcome would have, applied to the share,</p>
+<p><span alt="ell of beta equals the sum over i of y sub i times the log of G of x sub i transpose beta, plus one minus y sub i times the log of one minus G of x sub i transpose beta."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mi mathvariant="normal">ln</mi><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">ln</mi><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\ell(\beta) = \sum_i \left[\, y_i \ln G(x_i^{\top}\beta) + (1 - y_i) \ln\{1 - G(x_i^{\top}\beta)\} \,\right],
+</annotation></semantics></math></span></p>
+<p>which is not the likelihood of a share. It is a <strong>pseudolikelihood</strong>, or quasi-likelihood: its maximum gives consistent estimates of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> whenever the mean is correctly specified, whatever the distribution of the share around its mean. That is why the robust standard errors, which also rest only on the mean, are the default, and why the analysis reports no likelihood-ratio tests, AIC or BIC. Under the logit link, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">x_i^{\top}\beta</annotation></semantics></math> is the log of the odds of the mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>E</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\ln[E/(1 - E)]</annotation></semantics></math>, so a coefficient is a difference in those log odds and its exponential an odds ratio of the mean. Under the probit link it is a difference on the scale of a standard normal variable.</p>
+<p><strong>When to use it.</strong> Fractional Regression suits a continuous outcome bounded by 0 and 1, including the bounds themselves: shares, proportions and rates. A linear regression of a share can predict values below 0 or above 1, and the effect of a predictor cannot shrink as the share approaches a bound. Taking the log odds of the share first fails at exact zeros and ones, which this model accepts. Other analyses in the Econometrics menu suit neighboring outcomes: Binary Regression an outcome that is only 0 or 1, Tobit Regression a continuous outcome piled up at a limit, where the pile is treated as censoring rather than as values of the mean, and Linear Regression an unbounded outcome.</p>
+</section>
+<section id="sec-fracreg-assumptions" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-fracreg-assumptions"><span class="header-section-number">8.2</span> Its assumptions</h2>
+<ul>
+<li><strong>The mean follows the model:</strong> the mean of the share is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x_i^{\top}\beta)</annotation></semantics></math> for the link chosen. This is the model’s one essential assumption. The link test (<a href="#sec-fracreg-diagnostics" class="quarto-xref"><span>Section 8.3.7</span></a>) checks it in a general way.</li>
+<li><strong>Nothing about the distribution around the mean:</strong> the model does not assume a variance or a distribution for the share given the predictors. The robust and clustered standard errors use none. The model-based standard errors assume the variance of a 0/1 outcome, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(1 - E)</annotation></semantics></math>, which a share rarely has, and a footnote says so.</li>
+<li><strong>One process for every value:</strong> exact zeros and ones are values of the same mean as the shares between them. When zeros arise from a separate decision, such as households that hold no stocks at all for reasons unrelated to how much they would hold, the mean model still describes the mean share, but it says nothing about the two decisions separately.</li>
+<li><strong>Independent rows, or independent clusters:</strong> the robust and model-based standard errors assume independent rows, and clustered standard errors assume only that the clusters are independent.</li>
+<li><strong>No perfect prediction:</strong> no predictor, or combination of predictors, predicts which rows are at 0 or at 1 perfectly. When one does, its coefficient would be infinite, and the analysis stops with a message that names it (<a href="#sec-fracreg-messages" class="quarto-xref"><span>Section 8.7</span></a>).</li>
+</ul>
+<p>As in every regression, the coefficients describe associations. A causal reading needs a design that justifies it.</p>
+</section>
+<section id="sec-fracreg-panel" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-fracreg-panel"><span class="header-section-number">8.3</span> The options panel</h2>
+<div class="rm-shot">
+<div id="fig-fracreg-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Fractional Regression options panel, for stock_share, a share between 0 and 1, on x1, x2 and f1, scrolled to the Link choices Logit and Probit and the Standard Errors choices, with Robust, the default, selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fracreg-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/fracreg-panel.svg" class="img-fluid figure-img" alt="The Fractional Regression options panel, for stock_share, a share between 0 and 1, on x1, x2 and f1, scrolled to the Link choices Logit and Probit and the Standard Errors choices, with Robust, the default, selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fracreg-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Fractional Regression’s options panel.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>Logit or probit.</li>
+<li>Robust standard errors, the default here.</li>
+</ol>
+</div>
+</div>
+<p>The panel has the variable boxes and the <strong>Model</strong> section, followed by <strong>Link</strong>, the standard errors, the confidence interval, the odds ratios and the outcome summary, then the sections <strong>Marginal Effects</strong>, <strong>Diagnostics</strong>, <strong>Tests</strong>, <strong>Plots</strong> and <strong>Save</strong>, which start closed.</p>
+<section id="sec-fracreg-variables" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="sec-fracreg-variables"><span class="header-section-number">8.3.1</span> The variables</h3>
+<!-- cover: fracreg/option/dep fracreg/option/covs fracreg/option/factors fracreg/option/cluster fracreg/option/weights -->
+<p><strong>Dependent Variable (between 0 and 1)</strong> holds the outcome, a numeric variable whose every value among the rows used lies between 0 and 1, both included. The analysis waits until one is given. A value below 0 or above 1 stops the analysis with a message that gives how many values are out of range, and suggests dividing by 100 when the variable looks like a percentage. An outcome that takes only one value among the rows used stops it too. An outcome whose values are all 0 or 1 is accepted, with a Notice that the estimates then equal Binary Regression’s. A variable set to Nominal or Ordinal in jamovi is read through its numeric codes, with a Notice.</p>
+<p><strong>Covariates</strong> holds the numeric predictors. Each covariate enters the model with one coefficient. A product or a square added in the Model section adds coefficients of its own, and a Log or IHS transformation there replaces the covariate by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x)</annotation></semantics></math> without adding one. A covariate must be numeric: the box refuses a Text variable, and a categorical variable whose values happen to be numbers belongs in Factors instead, where each of its values gets its own coefficient. The box is empty when the analysis opens.</p>
+<p><strong>Factors</strong> holds the categorical predictors, Nominal or Ordinal variables. A factor with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> levels enters the model as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L - 1</annotation></semantics></math> indicator variables, one for each level except the first in jamovi’s order of the levels, the <strong>reference level</strong>. Each indicator’s coefficient compares its level with the reference level, holding the other predictors fixed, and a footnote of the Coefficients table names each factor’s reference level. Ordinal factors are coded the same way as Nominal ones. A level with no rows among the rows used is shown as omitted, and a factor left with one level adds no coefficient, each with a Notice. When the first level has no rows, the next level present becomes the reference level, also with a Notice.</p>
+<p>In Fractional Regression a factor level with no rows strictly between 0 and 1, whose rows are all at 0 or all at 1, would have an infinite coefficient. Such a level is left out with its rows, with a Notice, and the model is estimated on the other rows.</p>
+<p><strong>Cluster Variable (Clustered SEs only)</strong> names the variable that identifies the clusters: groups of rows whose errors may be correlated, such as the members of one household or the years of one firm. It can be a numeric, Nominal or ID variable. It is used only when the standard errors are <strong>Clustered</strong>. With any other choice a Notice says that it is not used, and its missing values do not remove rows. With <strong>Clustered</strong> chosen and no cluster variable, the analysis stops with a message, as it does when the rows used fall in fewer than two clusters. With fewer than 30 clusters a Notice warns that clustered standard errors can understate the uncertainty.</p>
+<p><strong>Probability Weights (Robust/Clustered only)</strong> names a numeric variable holding each row’s sampling weight, the inverse of its probability of being sampled, as survey data provide. With weights the estimates describe the population the weights represent rather than the sample. They are allowed with <strong>Robust</strong> and <strong>Clustered</strong> standard errors, which account for the weighting. With <strong>Model-based (OIM)</strong> the analysis stops with a message. Rows with a zero or a negative weight are left out, each kind with a Notice, and a missing weight removes its row like any other missing value. A footnote of the Model Fit table gives the sum of the weights. A variable can be in only one box of the panel, so the weight variable cannot also be a predictor. jamovi’s own <strong>Weights</strong> button on the <strong>Data</strong> tab, which treats a variable as frequency weights, is not used: jamovi says that the analysis does not support those weights, and a Notice points to the <strong>Probability Weights</strong> box.</p>
+<p>Fractional Regression uses only the rows that have a value in every variable of the model: the dependent variable, the covariates, the factors, the probability weight when there is one, and the cluster variable when the standard errors are clustered. A row missing any of them is left out of the whole analysis, and a Notice gives the number of rows left out. An infinite value, such as a computed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(0)</annotation></semantics></math>, counts as missing, with its own Notice. N in the Model Fit table counts the rows used. Rows removed by a filter in jamovi are not counted as missing, since the analysis never sees them.</p>
+</section>
+<section id="sec-fracreg-model-section" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="sec-fracreg-model-section"><span class="header-section-number">8.3.2</span> The Model section</h3>
+<!-- cover: fracreg/option/modelTerms fracreg/option/transforms -->
+<p>The <strong>Model</strong> section is open when the analysis starts. <strong>Model Terms</strong> lists the terms of the model, and <strong>Predictors</strong> beside it lists the variables in Covariates and Factors. When a variable enters its box, its main effect is added to Model Terms, so a model of main effects only needs nothing here. A product of two variables (an interaction) is added by selecting both in Predictors, the second with Ctrl held, and choosing <strong>Interaction</strong> from the menu of the button between the two lists. The square of a covariate is added by raising the covariate’s power to 2 in its small number box in Predictors and choosing <strong>Main Effects</strong> from the same menu. The list below them, headed <strong>Covariate</strong> and <strong>Transformation</strong>, sets each covariate’s transformation: <strong>None</strong> (the default), <strong>Log</strong> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math>, which needs every value used to be above 0, or <strong>IHS</strong> for the inverse hyperbolic sine, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x) = \ln(x + \sqrt{x^2 + 1})</annotation></semantics></math>, which accepts any value. A transformation applies everywhere the covariate appears in the model, products and squares included. A term that appears twice, or a log of a covariate with values at or below 0, stops the analysis with a message. A product without one of its main effects gives a warning, since its coefficient then also carries that variable’s own effect. The marginal effects, margins, turning points, tests and plots below all take every term into account. In Fractional Regression the coefficient of a product describes how one variable’s coefficient changes with the other on the scale of the linear predictor, the log odds of the mean under the logit link. How the predicted mean changes with one variable at different values of another is read from the conditional marginal effects, not from the product’s coefficient.</p>
+</section>
+<section id="sec-fracreg-link" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="sec-fracreg-link"><span class="header-section-number">8.3.3</span> Link</h3>
+<!-- cover: fracreg/option/link -->
+<p><strong>Link</strong> chooses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>: <strong>Logit</strong>, the default, for the fractional logit model, or <strong>Probit</strong> for the fractional probit model. The two usually give similar predicted means and marginal effects, and their coefficients differ mainly in scale, since the standard deviation of the logistic distribution is about 1.8 and that of the standard normal 1. The odds ratios exist only under the logit link. A footnote of the Coefficients table gives the model’s mean function.</p>
+</section>
+<section id="sec-fracreg-se" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="sec-fracreg-se"><span class="header-section-number">8.3.4</span> Standard errors</h3>
+<!-- cover: fracreg/option/seType -->
+<p><strong>Standard Errors</strong> chooses how the uncertainty of the estimates is measured. The estimates are the same under every choice, except that with clustered standard errors, rows missing the cluster variable are left out, which can change them. The standard errors change the SE, test statistic, p-value and interval of every table, marginal effects and tests included, and a footnote of the Coefficients table, and of each table of marginal effects, margins and conditional effects, names the choice. The choice is best made from how the data were collected, not from the results: robust standard errors when the rows are independent, clustered ones when rows come in groups whose errors may be correlated. A choice made after seeing which standard errors give smaller p-values makes those p-values invalid.</p>
+<p>Fractional Regression offers three choices, in this order in the panel:</p>
+<ul>
+<li><strong>Robust</strong>, the default: the sandwich estimator, with the small-sample adjustment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - 1)</annotation></semantics></math>. It allows any variance of the share given the predictors, and assumes only that the rows are independent.</li>
+<li><strong>Clustered:</strong> the cluster-robust estimator, with the adjustment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G/(G - 1)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> is the number of clusters, by the <strong>Cluster Variable</strong>. It allows any variance and any correlation within clusters, and assumes that the clusters are independent. The Model Fit table then gains a <strong>Clusters</strong> column.</li>
+<li><strong>Model-based (OIM):</strong> from the observed information of the pseudolikelihood. It assumes that the share’s variance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(1 - E)</annotation></semantics></math>, as for a 0/1 outcome. A share between 0 and 1 rarely has that variance, so these standard errors can be far too large or far too small, as their footnote says. They are offered for comparison.</li>
+</ul>
+<p>Every test is a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> or Wald <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test and every interval normal-based, as the footnotes say. Probability weights are allowed with <strong>Robust</strong> and <strong>Clustered</strong> only. <a href="17-se-weights.html" class="quarto-xref"><span>Chapter 17</span></a> compares the choices across the analyses.</p>
+</section>
+<section id="sec-fracreg-ci" class="level3" data-number="8.3.5">
+<h3 data-number="8.3.5" class="anchored" data-anchor-id="sec-fracreg-ci"><span class="header-section-number">8.3.5</span> Confidence interval, odds ratios and the outcome summary</h3>
+<!-- cover: fracreg/option/ci fracreg/option/ciWidth fracreg/option/oddsRatios fracreg/option/outcomeSummary -->
+<p><strong>Confidence interval</strong>, ticked when the analysis opens, shows the confidence limits, the <strong>Lower</strong> and <strong>Upper</strong> columns, of every table that has them, at the <strong>Confidence level</strong> in percent: 95 by default, any value from 50 to 99.9. The intervals are built from the standard normal distribution, with the standard errors chosen. A 95% interval comes from a procedure that covers the true value in 95% of samples. It is not a range that holds the true value with 95% probability, and values just outside it are not sharply different from values just inside. Unticking the box hides the columns without changing anything else.</p>
+<p><strong>Odds ratios (logit only)</strong>, off by default, adds the <strong>Odds Ratios</strong> table, the exponentials of the logit coefficients (<a href="#sec-fracreg-results-main" class="quarto-xref"><span>Section 8.4.1</span></a>): the factor by which a one-unit higher covariate, or a factor level against its reference level, multiplies the odds of the mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E/(1 - E)</annotation></semantics></math>. With <strong>Probit</strong> the table is not shown, and the checkbox is not available.</p>
+<p><strong>Outcome summary</strong>, ticked by default, adds the <strong>Outcome Summary</strong> table, which counts the rows used at exactly 0, strictly between 0 and 1, and at exactly 1 (<a href="#sec-fracreg-results-main" class="quarto-xref"><span>Section 8.4.1</span></a>).</p>
+</section>
+<section id="sec-fracreg-marginal" class="level3" data-number="8.3.6">
+<h3 data-number="8.3.6" class="anchored" data-anchor-id="sec-fracreg-marginal"><span class="header-section-number">8.3.6</span> Marginal Effects</h3>
+<!-- cover: fracreg/option/ame fracreg/option/mem fracreg/option/predMargins fracreg/option/cme fracreg/option/cmeFocal fracreg/option/cmeModerator fracreg/option/cmeValues fracreg/option/cmeDiff fracreg/option/turningPoints fracreg/option/eyex fracreg/option/dyex fracreg/option/eydx fracreg/option/elasAt -->
+<p>The <strong>Marginal Effects</strong> section, closed when the analysis opens, expresses the model’s results on the scale of the mean of the outcome given the predictors (a share between 0 and 1). An effect is a difference in the mean of the outcome, on its own scale: for a share, an effect of 0.05 is 5 percentage points. Every quantity here is computed from the estimates and gets a delta-method standard error, with tests and intervals from the standard errors chosen. An “effect” in these tables is a derivative or a difference of the predicted mean between rows that differ in one predictor: it describes an association in the data, and it is the effect of changing the predictor only when the design of the study justifies that reading.</p>
+<div class="rm-shot">
+<div id="fig-fracreg-marginal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Fractional Regression with the Marginal Effects section open: Average marginal effects ticked by default, the other effect types unticked, the Focal variable and Moderator boxes, and the Elasticities checkboxes; the results show the Average Marginal Effects table, the effects of x1, x2 and the two levels of f1 on the mean of stock_share.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fracreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/fracreg-marginal.svg" class="img-fluid figure-img" alt="Fractional Regression with the Marginal Effects section open: Average marginal effects ticked by default, the other effect types unticked, the Focal variable and Moderator boxes, and the Elasticities checkboxes; the results show the Average Marginal Effects table, the effects of x1, x2 and the two levels of f1 on the mean of stock_share.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fracreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: The Marginal Effects section; Average marginal effects is ticked by default.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Marginal Effects</strong> section.</li>
+<li>The kinds of effect; <strong>Average marginal effects</strong> is ticked by default.</li>
+<li>The focal variable of conditional effects.</li>
+<li>The moderator it is conditioned on.</li>
+<li>The elasticities.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-fracreg-marginal-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Fractional Regression results with the options panel hidden and the results widened, scrolled to the Average Marginal Effects table: one row for each of x1, x2 and the two levels of f1, with the effect on the mean of stock_share, its SE, z, p and confidence interval, and the table's footnotes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fracreg-marginal-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/fracreg-marginal-results.svg" class="img-fluid figure-img" alt="Fractional Regression results with the options panel hidden and the results widened, scrolled to the Average Marginal Effects table: one row for each of x1, x2 and the two levels of f1, with the effect on the mean of stock_share, its SE, z, p and confidence interval, and the table's footnotes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fracreg-marginal-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: The Average Marginal Effects table, the table to read first.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The Average Marginal Effects table: each predictor’s association with the mean of the outcome, a share.</li>
+<li>Its footnotes: the standard errors and how the effects were computed.</li>
+</ol>
+</div>
+</div>
+<p><strong>Average marginal effects</strong>, ticked by default, adds the Average Marginal Effects table. For a covariate it is the derivative of the predicted mean with respect to that covariate, computed for each row used and averaged over the rows. For a factor level it is the average change in the predicted mean when every row is moved from the reference level to that level, the other predictors kept at their values. A covariate’s effect includes every term that contains it: its products, its square and its transformation.</p>
+<p>Unlike a coefficient, the effect of a covariate on the predicted mean differs from row to row even in a model of main effects only, since the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> is largest where the mean is near 0.5 and flattens toward 0 and 1. The average marginal effect averages those slopes.</p>
+<p><strong>Marginal effects at the means</strong> adds the Marginal Effects at the Means table: the same effects, computed once, at a single row whose covariates are at their sample means and whose factor indicators are at their shares of the sample. Such a row may resemble no actual row, a household that is 40% in each of two income groups, for example, and in a nonlinear model the effect at the means can differ from the average effect. Products are evaluated at the product of the means, and a log or IHS covariate at the log or IHS of its mean.</p>
+<p><strong>Predictive margins by factor level</strong> adds the Predictive Margins table: for each level of each factor, the predicted mean averaged over the rows used with every row set to that level and its other predictors kept as they are. Each margin is a level of the predicted mean, not a difference, so the margins of one factor can be compared directly. With no factor in the model there is nothing to show, and a Notice says so.</p>
+<p><strong>Conditional marginal effects</strong> gives the effect of one variable at chosen values of another. <strong>Focal variable</strong> and <strong>Moderator</strong> are each chosen from <strong>Variables in the model</strong>, which lists every variable in the boxes of predictors; each must also be in a term of Model Terms, and the two must differ. The focal variable’s effect, on the predicted mean, is computed with every row set to each value of the moderator in turn and averaged over the rows. <strong>Moderator values</strong> takes those values, separated by commas or spaces. Left empty, as it is when the analysis opens, it gives the moderator’s mean and one standard deviation either side, both values of a moderator with only two, or every level of a factor moderator. With a factor moderator the box is not used: whatever is typed there is ignored, with a Notice, and the levels are used. For a covariate moderator, a value that is not a number stops the analysis with a message, a value outside the moderator’s observed range gives a Notice that the effect there extrapolates beyond the data, and for a moderator entered as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> a value at or below 0 is left out with a Notice. <strong>Differences between them</strong> adds the difference between the effect at each value and the effect at the first value, with its standard error and test: whether, in these data, the focal variable’s association with the predicted mean differs across the moderator’s values. Without both a focal variable and a moderator from the model, a Notice says what is missing.</p>
+<p><strong>Turning points</strong> adds the Turning Points table, for each covariate that enters the model together with its square: the value of the covariate at which the linear predictor stops rising and starts falling, or the reverse, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>b</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-b_1 / (2 b_2)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>1</mn></msub><annotation encoding="application/x-tex">b_1</annotation></semantics></math> is the coefficient of the covariate and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_2</annotation></semantics></math> that of its square. Under either link the predicted mean rises and falls with the linear predictor, so this is also the value of the covariate at which the predicted mean peaks or bottoms out, the other predictors held fixed. Without a squared covariate in the model, a Notice says that there is nothing to compute, and a covariate whose square is joined by another term containing it, such as a product with another variable, has no single turning point and is left out with a Notice.</p>
+<p><strong>Elasticities</strong> adds a table of three kinds of proportional effect of each covariate on the predicted mean, each with its own checkbox: <strong>Elasticity (ey/ex)</strong>, the percentage change in the predicted mean for a 1% change in the covariate; <strong>Semi-elasticity (dy/ex)</strong>, the derivative times the covariate, so that dy/ex divided by 100 is the change in the predicted mean for a 1% change in the covariate; and <strong>Semi-elasticity (ey/dx)</strong>, the derivative divided by the predicted mean, the proportional change for a one-unit change in the covariate, so that ey/dx times 100 is the percentage change, as the table’s footnote says. <strong>Other variables</strong> chooses whether each is <strong>Averaged over the rows</strong> (the default) or computed <strong>At the means</strong>, and the table’s title follows: Average Elasticities or Elasticities at the Means. All three are off by default. Factors have no elasticity and are not listed, and with factors only, a Notice says so.</p>
+<p>In Fractional Regression the elasticities are of the predicted mean: ey/ex, for example, is the percentage change in the mean share for a 1% change in the covariate, not a change in percentage points.</p>
+</section>
+<section id="sec-fracreg-diagnostics" class="level3" data-number="8.3.7">
+<h3 data-number="8.3.7" class="anchored" data-anchor-id="sec-fracreg-diagnostics"><span class="header-section-number">8.3.7</span> Diagnostics</h3>
+<!-- cover: fracreg/option/linkTest -->
+<p><strong>Link test</strong>, in the <strong>Diagnostics</strong> section and off by default, checks the form of the model in a general way. It computes each row’s linear predictor, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mover><mi>β</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">x_i^{\top}\hat\beta</annotation></semantics></math>, and refits the model on that predictor and its square alone, with the same rows, weights, standard errors and cluster variable. When the form of the model is right, the square adds nothing, so the test is of the square’s coefficient against zero. When the refit cannot be estimated, the table’s rows are blank with a footnote that says so, and the rest of the results are unaffected. A model with no predictors has a constant linear predictor, and the table says that the test needs at least one predictor.</p>
+</section>
+<section id="sec-fracreg-tests" class="level3" data-number="8.3.8">
+<h3 data-number="8.3.8" class="anchored" data-anchor-id="sec-fracreg-tests"><span class="header-section-number">8.3.8</span> Tests</h3>
+<!-- cover: fracreg/option/termTests fracreg/option/varTests -->
+<p>The <strong>Tests</strong> section, closed when the analysis opens, has two checkboxes, both off by default. <strong>Tests of each term</strong> adds the Tests of Model Terms table: for each term of the model, a joint test that all of its coefficients are zero, a factor’s indicators together. <strong>Tests of each variable with all its terms</strong> adds the Tests of Each Variable table: for each variable, a joint test of its main effect and of every product or square that contains it, which asks whether the variable is associated with the outcome at all in this model. In Fractional Regression each is a Wald <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test with the standard errors chosen, as the footnote says: the estimates maximize a pseudolikelihood, which supports no likelihood-ratio test. Its <strong>df</strong> is the number of coefficients tested.</p>
+</section>
+<section id="sec-fracreg-plots" class="level3" data-number="8.3.9">
+<h3 data-number="8.3.9" class="anchored" data-anchor-id="sec-fracreg-plots"><span class="header-section-number">8.3.9</span> Plots</h3>
+<!-- cover: fracreg/option/marginsPlot fracreg/option/mpVar fracreg/option/mpLines fracreg/option/mpLineValues fracreg/option/mpAt fracreg/option/mpRange fracreg/option/mpMin fracreg/option/mpMax fracreg/option/mpBand fracreg/option/mpRug fracreg/option/mpTable fracreg/option/mpOpen fracreg/option/effectPlot fracreg/option/epRange fracreg/option/epMin fracreg/option/epMax fracreg/option/epBand fracreg/option/epTable fracreg/option/epOpen -->
+<p>The <strong>Plots</strong> section, closed when the analysis opens, has two plots, each off by default.</p>
+<p><strong>Margins plot</strong> draws the mean of the outcome given the predictors (a share between 0 and 1) against a covariate. <strong>Horizontal axis</strong> takes the covariate, chosen from <strong>Variables in the model</strong>. Until one is chosen, a Notice asks for it and nothing is drawn. The curve has 50 equally spaced points across the covariate’s range, and at each point the predicted mean is averaged over the rows used with the covariate set to that value, or, with <strong>Other variables</strong> set to <strong>At the means</strong>, computed at the means of the other predictors. <strong>Lines by</strong> draws one curve for each level of a factor, or for several values of another covariate: its mean and one standard deviation either side, or the numbers typed in <strong>Line values</strong>, separated by commas or spaces (a value that is not a number stops the analysis with a message). <strong>Range</strong> is the covariate’s <strong>Observed range</strong>, or a <strong>Custom</strong> range <strong>From</strong> one value <strong>To</strong> another (0 and 1 until changed). A custom range that goes beyond the observed values gives a Notice that the curve there extrapolates beyond the data, and for a covariate entered as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> the points at or below 0 are left out. <strong>Confidence band</strong>, ticked by default, shades the pointwise confidence interval at the confidence level. <strong>Rug of observed values</strong> marks the covariate’s observed values along the axis, which shows where the curve rests on data. <strong>Table of plotted values</strong> lists every point drawn, and <strong>Open plotted values as data</strong> opens those points as a new data set in jamovi, with the line, the axis value, the estimate, its standard error and its interval as columns.</p>
+<div class="rm-shot">
+<div id="fig-fracreg-margins-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Fractional Regression with Margins plot ticked in the Plots section and x1 on the horizontal axis; the results show the predicted mean of stock_share across x1, a rising curve that grows steeper from left to right and is nearly straight at the right, with a narrow shaded confidence band.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fracreg-margins-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/fracreg-margins-plot.svg" class="img-fluid figure-img" alt="Fractional Regression with Margins plot ticked in the Plots section and x1 on the horizontal axis; the results show the predicted mean of stock_share across x1, a rising curve that grows steeper from left to right and is nearly straight at the right, with a narrow shaded confidence band.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fracreg-margins-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: The margins plot: the predicted share across x1.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Margins plot</strong> option.</li>
+<li>The predicted share, with its confidence band.</li>
+</ol>
+</div>
+</div>
+<p>The shot shows the margins plot of <code>x1</code> for the worked example’s logit model (<a href="#sec-fracreg-example" class="quarto-xref"><span>Section 8.5</span></a>). At each value of <code>x1</code> every row is given that value, keeping its own <code>x2</code> and income group, and the predicted means are averaged. The curve rises from 0.059 at the smallest <code>x1</code>, −3.43, to 0.676 at the largest, 3.75, and it is much steeper at the right: about 2.9 percentage points per unit of <code>x1</code> at the left end and 10.7 at the right, since the logistic curve is steepest where the mean is 0.5, a value the curve reaches only toward the right.</p>
+<p><strong>Effect plot</strong> draws the conditional marginal effect of the <strong>Focal variable</strong> on the predicted mean across the values of the <strong>Moderator</strong>, the two variables chosen under Marginal Effects. Until both are chosen, a Notice says so and nothing is drawn. A covariate moderator gives a curve over 50 points of its range, a factor moderator a point for each level, and a factor as the focal variable one curve for each level against the reference level. <strong>Range</strong>, <strong>From</strong> and <strong>To</strong> set the moderator’s range as for the margins plot. <strong>Confidence band</strong>, ticked by default, shades the pointwise confidence interval, <strong>Table of plotted values</strong>, off by default, lists every point drawn, and <strong>Open plotted values as data</strong> opens those points as a new data set. A dashed line marks zero.</p>
+</section>
+<section id="sec-fracreg-save" class="level3" data-number="8.3.10">
+<h3 data-number="8.3.10" class="anchored" data-anchor-id="sec-fracreg-save"><span class="header-section-number">8.3.10</span> Save</h3>
+<!-- cover: fracreg/option/predictOV fracreg/option/residsOV -->
+<p>Each option of the <strong>Save</strong> section, closed and unticked when the analysis opens, writes a new column to the spreadsheet, named after its content and the dependent variable, such as <strong>Predicted values (stock_share)</strong>. Each value is placed in its own row of the spreadsheet. Rows the model did not use, because of a missing value, a zero or negative weight or a filter, or because their factor level predicts the outcome perfectly and was left out, are left empty.</p>
+<p>Fractional Regression has two such options:</p>
+<ul>
+<li><strong>Predicted values</strong> writes each row’s predicted mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x_i^{\top}\hat\beta)</annotation></semantics></math>, a share between 0 and 1.</li>
+<li><strong>Residuals</strong> writes each row’s outcome minus its predicted mean. A positive residual is a share above the model’s prediction.</li>
+</ul>
+</section>
+</section>
+<section id="sec-fracreg-results" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-fracreg-results"><span class="header-section-number">8.4</span> The results</h2>
+<div class="rm-shot">
+<div id="fig-fracreg-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Fractional Regression results scrolled to the Outcome Summary table, with the counts of exact zeros, values strictly between 0 and 1, and exact ones, and the Coefficients table below it.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fracreg-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/fracreg-results.svg" class="img-fluid figure-img" alt="Fractional Regression results scrolled to the Outcome Summary table, with the counts of exact zeros, values strictly between 0 and 1, and exact ones, and the Coefficients table below it.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fracreg-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Fractional Regression’s outcome summary and coefficients.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>How many outcomes are exactly 0, between 0 and 1, and exactly 1.</li>
+<li>Coefficients.</li>
+</ol>
+</div>
+</div>
+<section id="sec-fracreg-results-main" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="sec-fracreg-results-main"><span class="header-section-number">8.4.1</span> Model Fit, Outcome Summary, Coefficients and Odds Ratios</h3>
+<!-- cover: fracreg/table/modelFit fracreg/table/outcomeSummary fracreg/table/coefs fracreg/table/oddsRatios -->
+<p><strong>Model Fit</strong> has one row:</p>
+<ul>
+<li><strong>N</strong>, the number of rows used;</li>
+<li><strong>Log pseudolikelihood</strong>, the maximized log pseudolikelihood, as a footnote explains: it is not a true likelihood, so likelihood-ratio tests, AIC and BIC are not available;</li>
+<li><strong>Deviance R²</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mi>/</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">1 - D/D_0</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> is the model’s deviance, twice the gap between the largest possible log pseudolikelihood, reached when every predicted mean equals the outcome, and the model’s, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math> the same for the intercept-only model, as a footnote says. It runs from 0 to 1, and for a 0/1 outcome it equals McFadden’s pseudo R²;</li>
+<li><strong>Wald χ²</strong>, <strong>df</strong> and <strong>p</strong>: the Wald test that all the slopes are zero, with the standard errors chosen, on the number of slopes. With clustered standard errors a footnote warns that with few clusters, or clusters of very different sizes, it can reject too often;</li>
+<li><strong>Clusters</strong>, with clustered standard errors.</li>
+</ul>
+<p>The deviance R² says how much of the intercept-only model’s deviance the predictors remove. It is not a share of the outcome’s variance, and a share with much variation around its mean can have a low deviance R² under a correctly specified mean. The Wald test asks whether the predictors are jointly associated with the mean share, not how well the model predicts each row.</p>
+<p><strong>Outcome Summary</strong> has three rows, <strong>0</strong>, <strong>Between 0 and 1</strong> and <strong>1</strong>, each with its <strong>N</strong> and <strong>% of rows</strong>, and, with probability weights, its <strong>Weighted %</strong>. Its footnotes say that it counts the rows used and give the mean of the outcome (the weighted mean with weights). It describes the data, not the model: it shows how much of the sample sits at the bounds, which the model treats as values of the same mean, and whether the outcome is in fact a share or only 0 and 1.</p>
+<p><strong>Coefficients</strong> has, for each term, its <strong>Estimate</strong>, <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> statistic, <strong>p</strong> and confidence interval. Its footnotes name the standard errors, give the model’s mean function and name each factor’s reference level. Under the logit link, an estimate is the difference in the log odds of the mean for a one-unit difference in a covariate, or between a factor level and its reference level, holding the other predictors fixed. Under the probit link it is the difference in the linear predictor of a normal model, which has no simpler reading. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is the estimate divided by its SE, and <strong>p</strong> the probability of a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> at least as far from zero if the true coefficient were zero. The marginal effects give either link’s results in the share’s own units.</p>
+<p><strong>Odds Ratios</strong> has the same rows on the odds scale: each estimate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>b</mi></msup><annotation encoding="application/x-tex">e^{b}</annotation></semantics></math>, with its delta-method standard error, the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and p as the coefficient, and the interval’s endpoints exponentiated. A ratio above 1 means a higher odds of the mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E/(1 - E)</annotation></semantics></math>, as the footnote says. The intercept’s row is the odds of the mean when every covariate is 0 and every factor is at its reference level. For a product or a square, a footnote says that the ratio is a ratio of ratios, not an effect on its own. An odds ratio of the mean is not a ratio of shares: near a share of 0.5 a given odds ratio is a much larger change in percentage points than near 0 or 1.</p>
+</section>
+<section id="sec-fracreg-results-me" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="sec-fracreg-results-me"><span class="header-section-number">8.4.2</span> Marginal effects and elasticities</h3>
+<!-- cover: fracreg/table/ame fracreg/table/mem fracreg/table/predMargins fracreg/table/cme fracreg/table/cmeDiff fracreg/table/turningPoints fracreg/table/genElas -->
+<p>Each table appears when its option is ticked, the Average Marginal Effects by default, with delta-method standard errors and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> tests that use the standard errors chosen.</p>
+<p><strong>Average Marginal Effects</strong> and <strong>Marginal Effects at the Means</strong> have one row for each covariate of the model and one for each factor level after the reference level, with the <strong>Effect</strong>, its <strong>SE</strong>, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> statistic, <strong>p</strong> and the interval (<strong>Lower</strong>, <strong>Upper</strong>). The footnotes say how each effect was computed and on which scale. An effect is a difference in the mean of the outcome, on its own scale: for a share, an effect of 0.05 is 5 percentage points. An effect measures how the predicted mean differs between rows that differ in one predictor, holding the others fixed, averaged over the rows or at the means. It does not say whether the model’s predictions are accurate, and a small p-value says only that the data are hard to reconcile with an effect of zero, not that the effect is large.</p>
+<p><strong>Predictive Margins</strong> has one row for each level of each factor, with <strong>Factor</strong> and <strong>Level</strong> naming it, the <strong>Predicted mean</strong>, its <strong>SE</strong> and the interval, and no test. The margins of a factor’s levels describe how the predicted mean differs across its levels with the other predictors as they are in the data. The difference between a level’s margin and the reference level’s margin is that level’s average marginal effect, and the difference between two other levels’ margins is the difference between their average marginal effects.</p>
+<p><strong>Conditional Marginal Effects</strong> has a row for each value of the moderator, and for a factor focal variable a row for each of its levels at each value: the <strong>Effect of</strong> column names the focal variable, <strong>At</strong> the moderator’s value, then the <strong>Effect</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. Its footnotes name the standard errors, and say which values were used and that each effect is averaged over the sample with the moderator set to that value. <strong>Differences Between Conditional Effects</strong> has a row for each value after the first, its <strong>Difference</strong> column naming the two values compared, with the difference, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. A difference whose interval excludes zero says that the focal variable’s association with the predicted mean differs at those two values of the moderator, in these data. It does not say why. In Fractional Regression this difference, not the coefficient of a product term, describes whether one variable’s association with the predicted mean depends on the other’s value, as the footnote says. It can differ from zero even with no product in the model, because the slope of the mean depends on where each row’s mean lies.</p>
+<p><strong>Turning Points</strong> has one row per squared covariate: its <strong>Kind</strong>, <strong>Maximum</strong> or <strong>Minimum</strong>; the <strong>Turning point</strong>, on the covariate’s scale in the model, with its delta-method <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and interval; and <strong>In units of x</strong>, the turning point in the covariate’s own units when the covariate enters as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x)</annotation></semantics></math>, blank otherwise. The footnote warns that the interval is unreliable when the square’s coefficient is close to zero, since the turning point then moves far with small changes in it. A turning point outside the covariate’s observed range gets a footnote: the curve does not turn within the data, and the value is an extrapolation. The test of a turning point against zero is rarely of interest, and its interval is the useful part.</p>
+<p><strong>Average Elasticities</strong> (or <strong>Elasticities at the Means</strong>) has a row for each covariate and kind ticked: <strong>Variable</strong>, <strong>Kind</strong> (ey/ex, dy/ex or ey/dx), the <strong>Estimate</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. Its footnotes define the three kinds and say whether they are averaged over the rows or computed at the means. An elasticity describes a proportional association at the covariate’s values in the data. Averaged over the rows it is not the elasticity at the averages, and neither says what would happen if the covariate were changed.</p>
+</section>
+<section id="sec-fracreg-results-tests" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="sec-fracreg-results-tests"><span class="header-section-number">8.4.3</span> Tests</h3>
+<!-- cover: fracreg/table/termTests fracreg/table/varTests -->
+<p><strong>Tests of Model Terms</strong> has one row per term and <strong>Tests of Each Variable</strong> one row per variable, each with its test statistic (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>), its degrees of freedom and <strong>p</strong>, and a footnote that names the kind of test. In Fractional Regression each is a Wald <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test with the standard errors chosen, as the footnote says: the estimates maximize a pseudolikelihood, which supports no likelihood-ratio test. Its <strong>df</strong> is the number of coefficients tested. A row whose test cannot be computed is blank, with a footnote that says why. A small p-value says that the data are hard to reconcile with all of the tested coefficients being zero. It does not say how large the variable’s association is, which the marginal effects show, and a large p-value does not show that the variable has no association.</p>
+</section>
+<section id="sec-fracreg-results-diag" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="sec-fracreg-results-diag"><span class="header-section-number">8.4.4</span> Diagnostics</h3>
+<!-- cover: fracreg/table/linkTest -->
+<p><strong>Link Test</strong> has two rows, <strong>Linear predictor</strong> and <strong>Linear predictor²</strong>, each with its <strong>Estimate</strong>, <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and <strong>p</strong> from the refit, with the standard errors chosen. The first estimate is close to 1 when the model fits, since the refit then reproduces the model. The row to read is the square’s: the null hypothesis is that its coefficient is zero. A coefficient far from zero, with a small p-value, suggests a wrong link or missing terms, such as a product or a square, without saying which, as the footnote says. A large p-value does not show that the form is right: the test detects only the departures that the square of the linear predictor can capture.</p>
+</section>
+<section id="sec-fracreg-results-plots" class="level3" data-number="8.4.5">
+<h3 data-number="8.4.5" class="anchored" data-anchor-id="sec-fracreg-results-plots"><span class="header-section-number">8.4.5</span> Plots and their values</h3>
+<!-- cover: fracreg/plot/marginsPlot fracreg/table/mpTable fracreg/plot/effectPlot fracreg/table/epTable -->
+<p>The <strong>Margins Plot</strong> draws the mean of the outcome given the predictors (a share between 0 and 1) against the covariate on the horizontal axis, with its confidence band when <strong>Confidence band</strong> is ticked, and its vertical axis is labeled with what is plotted. The <strong>Effect Plot</strong> draws the focal variable’s effect across the moderator, with a dashed line at zero. Each has a <strong>Plotted Values</strong> table under it when <strong>Table of plotted values</strong> is ticked, with one row per point drawn: the line (when there are lines), the value on the horizontal axis, the estimate (the effect, in the effect plot), its standard error and its interval. The bands are pointwise: at each point they cover the value there with the confidence level chosen, and they are not bands for the curve as a whole, as the effect plot’s footnote says. A curve shows the model’s predictions, which follow the form the model imposes, so a straight or S-shaped curve is the model’s shape, not evidence about the shape in the data.</p>
+</section>
+</section>
+<section id="sec-fracreg-example" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-fracreg-example"><span class="header-section-number">8.5</span> A worked example</h2>
+<p>The bundled <strong>Simulated stock shares</strong> hold, for 2,000 households, <code>stock_share</code>, the share of financial assets held in stocks, and the predictors <code>x1</code>, <code>x2</code> and the income factor <code>f1</code>. The example fits the fractional logit model of <code>stock_share</code> on <code>x1</code>, <code>x2</code> and <code>f1</code> with the default robust standard errors, with the odds ratios and the predictive margins ticked; the outcome summary and the average marginal effects are on by default. It then fits the fractional probit model for comparison.</p>
+<p><strong>The fractional logit model.</strong> As jamovi’s syntax mode writes it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">fracreg</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> stock_share,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">seType =</span> <span class="st">"robust"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">oddsRatios =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">predMargins =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Model Fit, fractional logit">
+<table class="rm-table">
+<caption>
+Model Fit, fractional logit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+N
+</th>
+<th style="text-align:right;">
+Log pseudolikelihood
+</th>
+<th style="text-align:right;">
+Deviance R²
+</th>
+<th style="text-align:right;">
+Wald χ²
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+2000
+</td>
+<td style="text-align:right;">
+−1055
+</td>
+<td style="text-align:right;">
+0.222
+</td>
+<td style="text-align:right;">
+499
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Outcome Summary">
+<table class="rm-table">
+<caption>
+Outcome Summary
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Value
+</th>
+<th style="text-align:right;">
+N
+</th>
+<th style="text-align:right;">
+% of rows
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+0
+</td>
+<td style="text-align:right;">
+296
+</td>
+<td style="text-align:right;">
+14.80
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Between 0 and 1
+</td>
+<td style="text-align:right;">
+1599
+</td>
+<td style="text-align:right;">
+79.95
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1
+</td>
+<td style="text-align:right;">
+105
+</td>
+<td style="text-align:right;">
+5.25
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients, fractional logit">
+<table class="rm-table">
+<caption>
+Coefficients, fractional logit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+−1.470
+</td>
+<td style="text-align:right;">
+0.0515
+</td>
+<td style="text-align:right;">
+−28.57
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−1.571
+</td>
+<td style="text-align:right;">
+−1.369
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.513
+</td>
+<td style="text-align:right;">
+0.0314
+</td>
+<td style="text-align:right;">
+16.34
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.452
+</td>
+<td style="text-align:right;">
+0.575
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.354
+</td>
+<td style="text-align:right;">
+0.0231
+</td>
+<td style="text-align:right;">
+−15.34
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.399
+</td>
+<td style="text-align:right;">
+−0.309
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.308
+</td>
+<td style="text-align:right;">
+0.0709
+</td>
+<td style="text-align:right;">
+4.35
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.170
+</td>
+<td style="text-align:right;">
+0.447
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.668
+</td>
+<td style="text-align:right;">
+0.0735
+</td>
+<td style="text-align:right;">
+9.10
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.524
+</td>
+<td style="text-align:right;">
+0.812
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Odds Ratios">
+<table class="rm-table">
+<caption>
+Odds Ratios
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Odds ratio
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.230
+</td>
+<td style="text-align:right;">
+0.0118
+</td>
+<td style="text-align:right;">
+−28.57
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.208
+</td>
+<td style="text-align:right;">
+0.254
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+1.671
+</td>
+<td style="text-align:right;">
+0.0525
+</td>
+<td style="text-align:right;">
+16.34
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+1.571
+</td>
+<td style="text-align:right;">
+1.777
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+0.702
+</td>
+<td style="text-align:right;">
+0.0162
+</td>
+<td style="text-align:right;">
+−15.34
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.671
+</td>
+<td style="text-align:right;">
+0.734
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+1.361
+</td>
+<td style="text-align:right;">
+0.0964
+</td>
+<td style="text-align:right;">
+4.35
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+1.185
+</td>
+<td style="text-align:right;">
+1.564
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+1.951
+</td>
+<td style="text-align:right;">
+0.1433
+</td>
+<td style="text-align:right;">
+9.10
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+1.689
+</td>
+<td style="text-align:right;">
+2.253
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Average Marginal Effects, fractional logit">
+<table class="rm-table">
+<caption>
+Average Marginal Effects, fractional logit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Effect
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.0898
+</td>
+<td style="text-align:right;">
+0.00513
+</td>
+<td style="text-align:right;">
+17.50
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.0797
+</td>
+<td style="text-align:right;">
+0.0998
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.0619
+</td>
+<td style="text-align:right;">
+0.00375
+</td>
+<td style="text-align:right;">
+−16.52
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.0693
+</td>
+<td style="text-align:right;">
+−0.0546
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.0516
+</td>
+<td style="text-align:right;">
+0.01189
+</td>
+<td style="text-align:right;">
+4.34
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.0283
+</td>
+<td style="text-align:right;">
+0.0749
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.1203
+</td>
+<td style="text-align:right;">
+0.01336
+</td>
+<td style="text-align:right;">
+9.00
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.0941
+</td>
+<td style="text-align:right;">
+0.1465
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Outcome Summary shows that 14.80 percent of the households hold no stocks, 5.25 percent hold only stocks, and the rest, 79.95 percent, hold a share in between. The mean share is 0.260. The fractional model treats all of them as values of one mean. The Wald test of the four slopes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">\chi^2 =</annotation></semantics></math> 499 on 4 degrees of freedom with p &lt; .001, shows that the predictors are jointly associated with the mean share, and the deviance R² of 0.222 says that they remove about 22 percent of the intercept-only model’s deviance.</p>
+<p>The coefficient of <code>x1</code> is 0.513: among households with the same <code>x2</code> and income level, a one-unit higher <code>x1</code> is associated with log odds of the mean share 0.513 higher, or odds of the mean 1.671 times as large. In the share’s own units, the average marginal effect of <code>x1</code>, 0.0898, says that the mean share of stocks is about 9.0 percentage points higher per unit of <code>x1</code>, averaged over the households. The high income group’s average marginal effect, 0.1203, says that its mean share is about 12.0 points higher than the low income group’s, with the same <code>x1</code> and <code>x2</code>. These are associations in these data, not the effects of changing <code>x1</code> or income.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Predictive Margins">
+<table class="rm-table">
+<caption>
+Predictive Margins
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Factor
+</th>
+<th style="text-align:left;">
+Level
+</th>
+<th style="text-align:right;">
+Predicted mean
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+Low income
+</td>
+<td style="text-align:right;">
+0.213
+</td>
+<td style="text-align:right;">
+0.00756
+</td>
+<td style="text-align:right;">
+0.199
+</td>
+<td style="text-align:right;">
+0.228
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+Middle income
+</td>
+<td style="text-align:right;">
+0.265
+</td>
+<td style="text-align:right;">
+0.00920
+</td>
+<td style="text-align:right;">
+0.247
+</td>
+<td style="text-align:right;">
+0.283
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+High income
+</td>
+<td style="text-align:right;">
+0.334
+</td>
+<td style="text-align:right;">
+0.01101
+</td>
+<td style="text-align:right;">
+0.312
+</td>
+<td style="text-align:right;">
+0.355
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The predictive margins give the mean share with every household set to each income group in turn: 0.213 for the low income group, 0.265 for the middle and 0.334 for the high. The difference between the high and the low group’s margins, 0.120, is the high income group’s average marginal effect.</p>
+<p><strong>The fractional probit model.</strong> Choose <strong>Probit</strong> under <strong>Link</strong>, with the other options at their defaults:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">fracreg</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> stock_share,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">link =</span> <span class="st">"probit"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">seType =</span> <span class="st">"robust"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients, fractional logit and probit">
+<table class="rm-table">
+<caption>
+Coefficients, fractional logit and probit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Logit coefficient
+</th>
+<th style="text-align:right;">
+Probit coefficient
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+−1.470
+</td>
+<td style="text-align:right;">
+−0.877
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.513
+</td>
+<td style="text-align:right;">
+0.300
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.354
+</td>
+<td style="text-align:right;">
+−0.207
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.308
+</td>
+<td style="text-align:right;">
+0.177
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.668
+</td>
+<td style="text-align:right;">
+0.392
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Average marginal effects, fractional logit and probit">
+<table class="rm-table">
+<caption>
+Average marginal effects, fractional logit and probit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Logit AME
+</th>
+<th style="text-align:right;">
+Probit AME
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.0898
+</td>
+<td style="text-align:right;">
+0.0892
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.0619
+</td>
+<td style="text-align:right;">
+−0.0616
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.0516
+</td>
+<td style="text-align:right;">
+0.0509
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.1203
+</td>
+<td style="text-align:right;">
+0.1199
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The probit coefficients are about 0.59 times the logit ones, since the two links measure the linear predictor on different scales. The average marginal effects differ by at most 0.0007, and the two log pseudolikelihoods, −1054.9 and −1055.3, are close. On these data the choice of link makes little difference to what the model says about the mean share.</p>
+</section>
+<section id="sec-fracreg-limitations" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-fracreg-limitations"><span class="header-section-number">8.6</span> Limitations</h2>
+<p>The outcome must lie between 0 and 1, checked exactly: a value outside that range stops the analysis. Model-based standard errors assume the variance of a 0/1 outcome, μ(1 − μ), which a fractional outcome need not have; robust standard errors, the default, do not assume it. When a predictor, or a combination of predictors, separates the data so that some estimates would be infinite, the analysis stops, with a message that names them. jamovi’s importers can change the order of a factor’s levels: a CSV file’s text levels are sorted alphabetically, and a column of whole numbers set to Nominal may list its levels from highest to lowest. The reference level is the first level present among the rows used, which the coefficient table’s footnote names; check it, and reorder the levels in the variable’s setup if needed. For a factor outcome the same order sets Ordered Regression’s order of the categories, and it can change Binary Regression’s default event and Multinomial Regression’s default base outcome. A square, product or log computed as a new column of the data set is a variable of its own to the analysis, so the marginal effects, margins and tests of the original variable leave it out. Build squares and products in the Model section and logs and inverse hyperbolic sines in the Transformations list, which the analysis accounts for. A term holds at most two variables: a product of two variables, or a covariate’s square. The Model section’s builder can make a product of three variables or a higher power, but a model with such a term stops with a message that names the term, and a factor’s square stops with a message of its own. Probability weights need robust or clustered standard errors: with model-based standard errors the analysis stops. When an analysis is run from R with a formula for its terms (<code>modelTerms</code>), write an interaction with a colon, as in <code>~ x1 + x2 + x1:x2</code>: a formula written with an asterisk, such as <code>~ x1*x2</code>, silently loses the interaction.</p>
+<p>Fractional Regression does not offer the following:</p>
+<ul>
+<li>penalized estimation for data with separation</li>
+<li>links other than the logit and the probit</li>
+<li>the heteroskedastic fractional probit</li>
+<li>beta regression</li>
+<li>two-part models</li>
+<li>the functional-form tests of Papke and Wooldridge</li>
+</ul>
+<p>Firth’s method is one form of penalized estimation. The complementary log-log is one such link. The link test is offered. No analysis of the module offers the following:</p>
+<ul>
+<li>survey designs with strata and primary sampling units</li>
+<li>frequency and analytic weights</li>
+<li>clustering on more than one variable</li>
+<li>bootstrap standard errors</li>
+<li>instrumental variables</li>
+</ul>
+<p>The <strong>Weights</strong> button on jamovi’s <strong>Data</strong> tab is ignored.</p>
+</section>
+<section id="sec-fracreg-messages" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-fracreg-messages"><span class="header-section-number">8.7</span> Messages</h2>
+<p>Fractional Regression can give the messages below, the shared features’ included. Each entry gives the message as jamovi shows it, with a description in italics where the message names a variable, a value or a count, then what it means and what to do.</p>
+<p><strong>Messages that stop the analysis:</strong></p>
+<ul>
+<li><span id="msg-dep_not_numeric"></span>“The dependent variable ‘<em>the variable’s name</em>’ must be numeric, with every value between 0 and 1.” (Stops the analysis.) The dependent variable holds text or categories rather than numbers. jamovi’s Dependent Variable box accepts only numeric variables here, so this usually comes from a call in R. In Fractional Regression the outcome must also lie between 0 and 1, and when its values are only 0 and 1 the message adds that Binary Regression fits it too; in Poisson and Negative Binomial Regression it must be a count, 0, 1, 2 and so on, or in Poisson Regression any value at or above 0.</li>
+<li><span id="msg-dep_out_of_range"></span>“‘<em>the variable’s name</em>’ must lie between 0 and 1, but <em>n</em> of its values are outside that range (from <em>a</em> to <em>b</em>).” (Stops the analysis.) Fractional Regression models a share or proportion, so every value of the outcome among the rows used must lie between 0 and 1, both included. The message gives the number of values outside that range and the range they span. An outcome measured in percent, from 0 to 100, is divided by 100 with a computed variable in jamovi, and the message suggests it when the values look like percentages. For an outcome that is a count of successes out of a known number of trials, the share of successes is the outcome.</li>
+<li><span id="msg-dep_constant"></span>“The dependent variable ‘<em>the variable’s name</em>’ takes only one value (<em>v</em>) in the rows used, so the model cannot be estimated.” (Stops the analysis.) The dependent variable takes only one value in the rows used, so there is no variation to model and the analysis cannot be estimated. Check the outcome’s coding, or a filter that leaves only one value. (Linear Regression shows a constant outcome differently, as a Notice with the slopes omitted.)</li>
+<li><span id="msg-separation_split"></span>“<em>the predictor</em> predicts the zeros and ones of ‘<em>the outcome</em>’ perfectly: every row with ‘<em>the outcome</em>’ between 0 and 1 has <em>the predictor</em> = <em>v</em>, the rows with ‘<em>the outcome</em>’ = 0 have <em>the predictor</em> at or below <em>v</em>, and the rows with ‘<em>the outcome</em>’ = 1 have it at or above <em>v</em>. …” (Stops the analysis.) One predictor separates the outcome perfectly, so that its coefficient would be infinite and the model cannot be estimated. In Multinomial Regression its values in some categories of the outcome all lie below its values in the others. In Poisson and Negative Binomial Regression it predicts the zeros, every row with a positive count having one value of the predictor and every row beyond some value having a count of 0. In Fractional Regression it predicts the exact zeros and ones in the same way. In Tobit Regression it predicts censoring, every uncensored row having one value of the predictor and every row beyond some value lying at a limit, and in Interval Regression it predicts in the same way which rows have no lower or no upper bound. The message names the predictor and the rows it separates. Remove that predictor from the model.</li>
+<li><span id="msg-separation_complete"></span>“<em>the predictor</em> predicts the outcome perfectly: ‘<em>the outcome</em>’ is 1 exactly when <em>the predictor</em> is greater than <em>c</em>. Its coefficient would be infinite, so the model cannot be estimated. Remove <em>the predictor</em> from the model.” (Stops the analysis.) One predictor separates the outcome perfectly. In Binary Regression every row with the event lies on one side of a value of that predictor and every row without it on the other; in Ordered Regression each category’s values of the predictor all lie above, or all below, those of the category below it. In Fractional Regression it arises only when every value of the outcome is 0 or 1, and then as in Binary Regression: every row with 1 lies on one side of a value of the predictor and every row with 0 on the other. The maximum-likelihood estimate of its coefficient is then infinite, so the model has no finite estimates. The message names the predictor. Remove that predictor from the model.</li>
+<li><span id="msg-separation_quasi"></span>“<em>the predictor</em> predicts the outcome perfectly except at <em>the predictor</em> = <em>c</em>: every row above that value has ‘<em>the outcome</em>’ = 1 and every row below it has ‘<em>the outcome</em>’ = 0. …” (Stops the analysis.) One predictor separates the outcome perfectly except at a single value, where rows of more than one outcome occur. Its coefficient would still be infinite. Remove the predictor or, if it is a 0/1 indicator, move it to Factors, where a level whose rows all have one outcome is left out with its rows, with a Notice, and the rest of the model is estimated. In Ordered Regression that works only when all the rows at one of the indicator’s two values are in the lowest category, or all in the highest; otherwise the fit with the factor still stops, usually because the estimates do not converge, and the predictor has to be removed.</li>
+<li><span id="msg-separation_combination"></span>“A combination of the predictors predicts the outcome perfectly for <em>n</em> rows (their predicted means are 0 or 1), so the coefficients would be infinite. Remove one or more of the predictors.” (Stops the analysis.) A combination of the predictors, rather than any single one, predicts some rows’ outcomes exactly, so some coefficients would be infinite and the model has no finite estimates. In Binary, Ordered and Multinomial Regression these rows have predicted probabilities of exactly 0 or 1, in Fractional Regression predicted means of 0 or 1, and in Poisson and Negative Binomial Regression the combination predicts some zeros of the outcome perfectly. In Tobit Regression it is the same for every uncensored row and moves some censored rows toward their limits only, and in Interval Regression it moves some rows toward their open side only. The message gives the number of such rows or names the predictors. Remove one or more of the predictors.</li>
+<li><span id="msg-not_converged"></span>“The estimates did not converge after <em>n</em> iterations. Check for predictors that nearly predict the outcome perfectly, or that have very large values; rescaling them can help.” (Stops the analysis.) The iterative estimation did not reach a solution within its iteration limit, or found that the estimates are not unique. This usually means that some predictors nearly predict the outcome perfectly, or have very large values. In Tobit Regression the predictors may nearly predict censoring, and in Interval Regression which rows are open. In Truncated Regression, which has no censored rows, the message that the estimates are not unique points to predictors that are nearly collinear, or nearly constant, in the truncated sample. Rescaling such a predictor (income in thousands rather than in dollars, for example) or removing it often helps.</li>
+<li><span id="msg-cluster_missing"></span>“Clustered standard errors need a cluster variable. Choose one, or choose another type of standard errors.” (Stops the analysis.) Clustered standard errors are selected, but no cluster variable is given. Put the variable that identifies the clusters in the Cluster Variable box, or choose another type of standard errors.</li>
+<li><span id="msg-too_few_clusters"></span>“Clustered standard errors need at least two clusters in the estimation sample.” (Stops the analysis.) Clustered standard errors need at least two clusters among the rows used, and the rows used fall in only one. Check the cluster variable and any filter, or choose another type of standard errors.</li>
+<li><span id="msg-weights_se_not_allowed"></span>“Probability weights require Robust or Clustered standard errors.” (Stops the analysis.) Probability weights are in use with standard errors that the analysis does not compute with them. The model-based (or classical) formula treats the weighted fit as if the weights were part of the model, not the result of how the sample was drawn, so with probability weights the analysis accepts only the choices the message names: in Linear Regression, Robust (HC1) or Clustered (CR1), since Robust (HC3) is not computed with weights either; in Panel Regression, which has no robust choice, cluster-robust standard errors; in the other analyses, Robust or Clustered. The other choices stay in the panel, and choosing one with weights gives this message. Choose one of those named, or remove the weights.</li>
+<li><span id="msg-no_rows"></span>“There are no complete rows: every row has a missing value in at least one variable in the model.” (Stops the analysis.) No row can be used. Either every row has a missing value in at least one variable of the model, or, with probability weights, every complete row has a weight that is zero, negative or missing. Look for a variable that is empty, a filter that excludes every row, or a weight variable with the wrong values.</li>
+<li><span id="msg-too_few_observations"></span>“The model has <em>k</em> coefficients but only <em>n</em> complete rows, so it cannot be estimated.” (Stops the analysis.) The model has at least as many coefficients as complete rows, so it cannot be estimated: no degrees of freedom are left. The message gives both numbers. Use fewer predictors or factor levels, or find out why so many rows have missing values.</li>
+<li><span id="msg-log_domain"></span>“ln(<em>the covariate</em>) needs values above 0, but <em>n</em> rows used have <em>the covariate</em> at or below 0. Use the inverse hyperbolic sine (IHS), which accepts any value, or choose rows with <em>the covariate</em> above 0.” (Stops the analysis.) A covariate whose transformation is Log has a value at or below 0 in some rows used, where the logarithm is not defined. Choose IHS for that covariate in the Transformations list, which accepts any value, or keep only rows where it is above 0 with a filter. The message gives the number of such rows.</li>
+<li><span id="msg-term_repeated"></span>“The term <em>the term</em> is in the model twice. Remove one of them.” (Stops the analysis.) The same term appears twice in Model Terms: a main effect, a square, or a product of the same two variables in either order. That would put two identical columns in the model. Remove one of them from Model Terms.</li>
+<li><span id="msg-factor_square"></span>“<em>the factor</em> is a factor, so it has no square or higher power: a power above 1 applies to covariates only. Set its power to 1.” (Stops the analysis.) A factor was given a power above 1 in the Model Builder, which makes a term of the factor with itself. A square, or a higher power, is a term of a covariate only: a factor enters through its levels’ indicators, and the square of an indicator is the indicator itself. The analysis stops. Set the factor’s power back to 1.</li>
+<li><span id="msg-term_too_many"></span>“<em>the term</em> is a product of more than two variables, but a term holds at most two: a product of two variables, or a covariate’s square. Remove the term from the model.” (Stops the analysis.) A term holds more than two variables: a product of three or more variables, or a covariate given a power of 3 or more, both of which jamovi’s Model Builder can make. A term holds at most two variables, a product of two variables or a covariate’s square, so the analysis stops. The message names the term, a power written as a superscript. Remove the term from the model, or set the covariate’s power to 2 or less. The same holds for a term in the inflation equation’s Model Builder and in Vary across thresholds (terms).</li>
+<li><span id="msg-cme_value_unreadable"></span>“Under Marginal Effects, the moderator values must be numbers, but ‘<em>the value typed</em>’ is not one. Enter numbers separated by commas or spaces, or leave the box empty for the defaults.” (Stops the analysis.) Moderator values, under Marginal Effects, holds something that is not a number, such as a word or a misplaced character. Type numbers separated by commas or spaces, or empty the box to use the defaults: the moderator’s mean and one standard deviation either side, both values of a moderator with only two, or each level of a factor. With a factor as the Moderator the box is not read: the factor’s levels are always used, and whatever is typed there is ignored, with a Notice.</li>
+<li><span id="msg-mp_value_unreadable"></span>“Under Plots, the line values must be numbers, but ‘<em>the value typed</em>’ is not one. Enter numbers separated by commas or spaces, or leave the box empty for the defaults.” (Stops the analysis.) Line values, under Plots, holds something that is not a number. Type numbers separated by commas or spaces, or empty the box to draw lines at the mean of the Lines by covariate and one standard deviation either side, or at both its values when it has only two. For a covariate entered as ln(x), a value at or below 0 is left out with a Notice.</li>
+<li><span id="msg-cov_not_numeric"></span>“The covariate ‘<em>the covariate’s name</em>’ must be numeric. Move it to Factors if it is categorical.” (Stops the analysis.) A covariate holds text rather than numbers. jamovi’s Covariates box accepts only numeric variables, so this usually comes from a call in R. A categorical variable belongs in Factors.</li>
+<li><span id="msg-weights_not_numeric"></span>“The probability weight ‘<em>the weight variable’s name</em>’ must be numeric.” (Stops the analysis.) The probability weight variable holds text rather than numbers. Weights must be numeric. jamovi’s box accepts only numeric variables, so this usually comes from a call in R.</li>
+<li><span id="msg-variable_not_found"></span>“raidermetrics: variable_not_found” (Stops the analysis.) A variable named in the call is not in the data frame, often a misspelled name. It comes only from R: an analysis function such as ols() stops first with jmvcore’s own message (“Argument ‘covs’ contains ‘zz’ which is not present in the dataset”), and an estimator function such as ols_fit() stops with “raidermetrics: variable_not_found”. Check the name against names() of the data frame.</li>
+<li><span id="msg-variable_repeated"></span>“Each variable can appear only once in the model: <em>the variable’s name</em>.” (Stops the analysis.) The same variable is named twice among the dependent variable, the covariates and the factors (in Panel Regression also the Unit and Time variables). Each variable can enter the model once. In jamovi a variable moved into one box leaves the list of available variables, so this usually comes from a call in R.</li>
+<li><span id="msg-non_finite"></span>“The variable ‘<em>the variable’s name</em>’ contains infinite values.” (Stops the analysis.) A variable holds an infinite value. The analyses treat infinite values as missing before this check, with a Notice that names the variable and the number of rows, so this message is a safeguard and is not expected in practice.</li>
+<li><span id="msg-bad_argument"></span>“raidermetrics: bad_argument” (Stops the analysis.) Raised when an estimator function, such as ols_fit() or binreg_fit() (<a href="22-syntax-r.html#sec-syntax-estimators" class="quarto-xref"><span>Section 22.6</span></a>), is called from R with an argument of the wrong kind or value, such as a confidence level that is not between 0 and 100, or a type of standard errors the estimator does not have. The analysis functions, such as ols(), check their arguments first and stop with jmvcore’s own message instead, for example “ciWidth must be between 50 and 99.9 (is 40)”. jamovi’s options panel does not produce it: a term with more than two variables, which the Model Builder can make, stops with its own message (term_too_many), values typed in Moderator values for a factor moderator are ignored with a Notice (moderator_values_ignored), and a factor given a power of 2 stops with its own message (factor_square).</li>
+</ul>
+<p><strong>Notices and footnotes about the sample and the model:</strong></p>
+<ul>
+<li><span id="msg-rows_dropped"></span>“<em>n</em> rows were excluded because they have missing values.” (Shown with the results.) A Notice: rows with a missing value in any variable of the model were left out (listwise deletion), and the message gives their number. N in the Model Fit table counts the rows used. The cluster variable counts only when the standard errors are clustered, and the weight only when weights are in use; in Panel Regression the unit and the time variable always count.</li>
+<li><span id="msg-infinite_as_missing"></span>“<em>n</em> rows have an infinite value in ‘<em>the variable’s name</em>’ (for example ln(0) is −∞). They are treated as missing.” (Shown with the results.) A Notice: a variable holds infinite values (a computed ln(0), for example), which are treated as missing, so those rows are left out with the other rows that have missing values. The message names the variable and the number of rows. In Interval Regression’s bound variables, a lower bound of −∞ or an upper bound of +∞ is read as a missing bound, no bound on that side, and the row is left out only when both of its bounds are missing.</li>
+<li><span id="msg-negative_weights_dropped"></span>“<em>n</em> rows were excluded because their probability weights are negative.” (Shown with the results.) A warning Notice: rows whose probability weight is negative were left out, and the message gives their number. A negative weight has no meaning as a sampling weight, so check the weight variable.</li>
+<li><span id="msg-zero_weights_dropped"></span>“<em>n</em> rows were excluded because their probability weights are zero.” (Shown with the results.) A Notice: rows whose probability weight is 0 were left out, since they would carry no weight in the estimates. They are not counted in N.</li>
+<li><span id="msg-dep_binary"></span>“‘<em>the outcome</em>’ takes only the values 0 and 1 in the rows used, so the estimates equal those of a binary logit with the same standard errors. …” (Shown with the results.) A Notice. Every value of the outcome among the rows used is 0 or 1, so the fractional model is the binary logit or probit model, and its estimates equal Binary Regression’s with the same standard errors. The results are shown as usual. Binary Regression also offers likelihood-ratio tests, information criteria and a classification table for such an outcome.</li>
+<li><span id="msg-level_predicts_perfectly"></span>“<em>the factor</em> = <em>the level</em> predicts the outcome perfectly: all <em>n</em> of its rows have ‘<em>the outcome</em>’ = <em>v</em>. The level and its rows were left out.” (Shown with the results.) A warning Notice. One level of a factor predicts the outcome perfectly, so its coefficient would be infinite. In Binary Regression all of its rows have the event, or none has; in Fractional Regression all of its rows are at 0, or all at 1; in Poisson and Negative Binomial Regression all of its rows have a count of 0, so its coefficient would be minus infinity. The level and its rows are left out and the rest of the model is estimated on the other rows. N counts the rows used.</li>
+<li><span id="msg-factor_single_level"></span>“<em>the factor</em> has only one level in the estimation sample, so it adds no coefficients.” (Shown with the results.) A warning Notice: a factor has only one level among the rows used, so there is no contrast to estimate and it adds no coefficients. The rest of the model is estimated.</li>
+<li><span id="msg-levels_absent"></span>“Levels of <em>the factor</em> with no observations in the estimation sample are shown as omitted: <em>the levels</em>.” (Shown with the results.) A warning Notice: some levels of a factor have no rows in the estimation sample, because of missing values or a filter. Their rows in the Coefficients table read “omitted”.</li>
+<li><span id="msg-reference_changed"></span>“The first level of <em>the factor</em> was left out because it predicts the outcome perfectly, so <em>the next level</em> is the reference level.” (Shown with the results.) A Notice: the factor’s first level, normally the reference level, is not in the estimation sample (it has no rows there, or, in some analyses, it was left out because it predicts the outcome perfectly), so the next level present is the reference. The Coefficients table’s footnote names the reference level in use.</li>
+<li><span id="msg-collinear_omitted"></span>“Omitted because of perfect collinearity with earlier terms: <em>the terms</em>.” (Shown with the results.) A warning Notice: some terms are exact linear combinations of terms listed before them (a covariate that is the sum of two others, for example), so they cannot be estimated separately. They are dropped, read “omitted” in the Coefficients table, and the rest of the model is estimated.</li>
+<li><span id="msg-hierarchy"></span>“<em>the term</em> is in the model without the main effect of <em>the variable</em>. This is usually a mistake: the term’s coefficient then also carries <em>the variable</em>’s own effect. Add <em>the variable</em> unless you mean to leave it out.” (Shown with the results.) A product or square is in the model without the main effect of one of its variables. The product’s coefficient then also carries that variable’s own association with the outcome, so it no longer measures how one variable’s slope changes with the other. This is rarely intended. Add the main effect to Model Terms unless a design calls for leaving it out.</li>
+<li><span id="msg-term_variable_missing"></span>“<em>the term</em> was left out: <em>the variable</em> is not among the covariates or factors.” (Shown with the results.) A term in Model Terms names a variable that is no longer in Covariates or Factors, usually because the variable was moved out of its box after the term was built. The term is left out of the model. Put the variable back, or remove the term.</li>
+<li><span id="msg-cell_empty"></span>“<em>the covariate</em> is 0 in every row used with <em>the factor</em> = <em>the level</em>, so <em>the term</em> cannot be estimated. Omitted.” (Shown with the results.) A product needs its column to be other than 0 in some row used. For a product of two factors, no row used has the combination of levels named. For a product of a factor and a covariate, the level named does have rows, but the covariate is 0 in every one of them (for a log covariate, ln(x) is 0, so x is 1), as the message says. Either way the product’s column is 0 in every row used, so its coefficient cannot be estimated and is shown as omitted, with the footnote “Omitted: this term is 0 in every row used.” The rest of the model is estimated as usual, and any margin that would set rows into that combination is left blank.</li>
+<li><span id="msg-few_clusters"></span>“There are only <em>G</em> clusters. With fewer than 30 clusters, clustered standard errors can understate uncertainty, so treat the p-values and confidence intervals with caution.” (Shown with the results.) A warning Notice: there are fewer than 30 clusters. Cluster-robust standard errors rest on the number of clusters being large, and with few clusters they tend to be too small, so the p-values and confidence intervals can overstate precision.</li>
+<li><span id="msg-no_slopes"></span>“With no predictors there is no slope coefficient to test.” (Shown with the results.) A footnote of the Model Fit table: the model has no predictors, so there is no slope to test. The test’s statistic is shown as 0 on 0 degrees of freedom (Linear Regression’s F, and the likelihood-ratio χ² under Model-based standard errors) or left blank (a Wald test, under Robust or Clustered standard errors), and its p is blank.</li>
+<li><span id="msg-wald_unavailable_rank"></span>“The Wald test is not available: with <em>G</em> clusters the clustered variance matrix has rank <em>r</em>, less than the <em>k</em> coefficients, so the slopes cannot be tested jointly.” (Shown with the results.) A footnote of the Model Fit table: the Wald test of the slopes cannot be computed, because the robust or clustered variance matrix is not of full rank. With clustered standard errors this happens when there are no more clusters than coefficients, the intercept included: the clustered matrix has rank at most one less than the number of clusters. The coefficients’ own tests are still shown.</li>
+</ul>
+<p><strong>Notices and footnotes of the odds ratios, marginal effects, tests and elasticities:</strong></p>
+<ul>
+<li><span id="msg-ratio_product"></span>“For a product or squared term the ratio is a ratio of ratios, how one variable’s ratio changes with the other; it is not an effect on its own.” (Shown with the results.) Exponentiated, the coefficient of a product of two variables is a ratio of ratios: how much one variable’s ratio (its odds ratio, relative-risk ratio or incidence-rate ratio) is multiplied for a one-unit change in the other. For a square, a variable’s own ratio for a one-unit change is multiplied by the square of the exponentiated coefficient for each one-unit increase in the variable. Neither is the ratio of either variable alone. The conditional marginal effects describe how one variable’s association with the prediction changes with the other.</li>
+<li><span id="msg-cme_unused"></span>“Conditional marginal effects need a focal variable and a moderator from the model, different from each other.” (Shown with the results.) Conditional marginal effects are ticked, or an effect plot asked for, but the Focal variable and the Moderator are not both chosen from the variables in the model, or they are the same variable. Choose two different variables in the Focal variable and Moderator boxes under Marginal Effects. The table or plot appears once they are set. The margins plot gives its own message, “The margins plot needs a covariate of the model on the horizontal axis, and in Lines by a factor or another covariate of the model, or nothing.”, when the variable in Horizontal axis is not a covariate of the model, or the variable in Lines by is the same variable or is not in the model. Put a covariate of the model in Horizontal axis, and a different factor or covariate of the model, or nothing, in Lines by; the plot and its table are hidden until then.</li>
+<li><span id="msg-moderator_extrapolates"></span>“The values <em>v</em> lie outside the observed range of <em>the moderator</em> (<em>a</em> to <em>b</em>). Effects there extrapolate beyond the data.” (Shown with the results.) A value typed in Moderator values lies outside the range the moderator takes in the rows used. The effect there is computed from the model’s form, not from rows near that value, so it rests on the model being right beyond the data. Values inside the observed range rest on the data.</li>
+<li><span id="msg-moderator_values_ignored"></span>“<em>the moderator</em> is a factor, so its conditional effects are shown at each of its levels; the values in Moderator values are not used.” (Shown with the results.) A Notice. Conditional marginal effects are ticked with a factor as the Moderator, and something is typed in Moderator values. A factor moderator always uses its levels, so the box is not read: the conditional effects are shown at each level of the factor, as with the box empty. Empty the box to remove the Notice, or choose a covariate as the Moderator to use the values typed.</li>
+<li><span id="msg-moderator_value_dropped"></span>“The value <em>v</em> of <em>the moderator</em> is not above 0, so ln(<em>the moderator</em>) is not defined there. It is left out.” (Shown with the results.) The moderator enters the model as ln(x), and one of its values, typed or the default mean minus one standard deviation, is at or below 0, where the logarithm is not defined. That value is left out of the conditional effects, and the others are computed as usual. Type values above 0 to replace it.</li>
+<li><span id="msg-effect_not_identified"></span>“Some margins set rows into a combination of levels that is not identified. They are left blank.” (Shown with the results.) A margin or effect would set rows into a combination of factor levels that no row used has, such as a level absent from the sample or an empty cell of a product of factors. The model has no estimate for that combination, so the margin is left blank, with this note, and the others are computed as usual. In Panel Regression, under Fixed effects or First differences, a covariate that does not vary within units and enters a product has no coefficient of its own, so its own average and conditional effects are not identified and are left blank; the effect of the variable it interacts with, at each value of that covariate, is still estimated. In a plot, such points are left out, and a footnote of its table of plotted values says so.</li>
+<li><span id="msg-turning_point_none"></span>“Turning points need a covariate together with its square in the model.” (Shown with the results.) Turning points are ticked, but no covariate enters the model together with its square, so there is no turning point to compute. Add the square of a covariate in the Model section to see one.</li>
+<li><span id="msg-turning_point_depends"></span>“The turning point of <em>the covariate</em> depends on <em>the other variables</em>, because <em>the covariate</em> also enters <em>the other terms</em>; it is not shown.” (Shown with the results.) The covariate enters the model with its square and also in another term, such as a product with a second variable. Its turning point then depends on the value of that second variable, so no single turning point exists, and the row is not shown. Conditional marginal effects or the effect plot show how its effect changes instead.</li>
+<li><span id="msg-turning_point_outside"></span>“The turning point of <em>the covariate</em> (<em>t</em>) lies outside the observed range of <em>the covariate or its transformation</em>, <em>a</em> to <em>b</em>. It extrapolates beyond the data.” (Shown with the results.) The estimated turning point lies outside the range the covariate takes in the rows used. Within the data the curve only rises or only falls, and the turning point is a projection of the model’s quadratic form beyond the data. It describes the fitted curve, not an observed turn.</li>
+<li><span id="msg-turning_point_units_blank"></span>“The turning point of <em>the covariate</em> in units of <em>the covariate</em> is too large to compute (<em>ln or asinh</em>(<em>the covariate</em>) = <em>t</em>); it is shown on the <em>log or inverse hyperbolic sine</em> scale only.” (Shown with the results.) The covariate enters as ln(x) or asinh(x), and the turning point on that scale is too large to convert back to the covariate’s own units without overflowing. The turning point is shown on the transformed scale only. A value this large usually means the curve does not turn within any plausible range of the covariate.</li>
+<li><span id="msg-wald_rank"></span>“Not available: the variance of the tested coefficients is not of full rank.” (Shown with the results.) The test’s variance matrix of the tested coefficients is not of full rank, so the joint test cannot be formed. With clustered standard errors this happens when there are no more clusters than coefficients tested, or when a tested term does not vary within enough clusters. The row is blank. More clusters, or fewer coefficients in the term, make the test possible.</li>
+<li><span id="msg-elas_factors"></span>“Factors have no elasticity and are not listed.” (Shown with the results.) An elasticity is a percentage change for a percentage or one-unit change in a covariate, which a factor does not have, so factors are not listed in the elasticities table. With only factors in the model there is no table, and a Notice says so. A factor’s predictive margins describe how the prediction differs across its levels.</li>
+</ul>
+<p><strong>Footnotes of the link test:</strong></p>
+<ul>
+<li><span id="msg-link_fit_failed"></span>“The link test is not available: the model on the linear predictor and its square could not be estimated.” (Shown with the results.) A footnote of the link test: the test refits the model on its linear predictor and its square, and that fit could not be estimated, so the test is not available. The model’s own results are unaffected.</li>
+<li><span id="msg-diag_no_regressors"></span>“Not computed: the test needs at least one predictor.” (Shown with the results.) A footnote of a diagnostic test: the test needs at least one predictor, and the model has none.</li>
+</ul>
+<p><strong>Notices and footnotes of the plots:</strong></p>
+<ul>
+<li><span id="msg-grid_extrapolates"></span>“The range <em>a</em> to <em>b</em> extends beyond the observed values of <em>the covariate</em> (<em>c</em> to <em>d</em>). The curve there extrapolates beyond the data.” (Shown with the results.) The margins plot’s or effect plot’s Custom range, set in From and To, extends beyond the values the covariate takes in the rows used. The curve there is computed from the model’s form, not from rows near those values, so it rests on the model being right beyond the data. Rug of observed values shows where the data are.</li>
+<li><span id="msg-grid_log_domain"></span>“Points of the range at or below 0 are left out: ln(<em>the covariate</em>) is not defined there.” (Shown with the results.) The covariate on the plot’s horizontal axis enters the model as ln(x), and the Custom range includes values at or below 0, where the logarithm is not defined. Those points are left out of the curve and its table. A range starting above 0 avoids it.</li>
+<li><span id="msg-effect_band_pointwise"></span>“The band is pointwise: where it excludes zero, a test at that value of <em>the moderator</em> rejects a zero effect at the band’s level. …” (Shown with the results.) The effect plot’s band is a confidence interval at each point separately. Where it excludes zero, a test of a zero effect at that moderator value rejects at the band’s level. Points found by scanning the curve for such places overstate the evidence, since many values are tested at once, and the band does not cover the whole curve with the stated confidence, so it is not a test of the curve’s shape.</li>
+</ul>
+<p>Some messages have no code of their own. They say that the cluster variable is not used because the standard errors are not clustered; that a dependent variable set to Nominal or Ordinal was read through its numeric codes; that probability weights go in the <strong>Probability Weights</strong> box, when jamovi’s own weights are set; that with no predictors there are no marginal effects, or with no factors no predictive margins; that the margins plot needs a covariate on its horizontal axis; and, in R only, that plotted values open as a new data set only in jamovi.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-mnreg.html" class="pagination-link" aria-label="Multinomial Regression (Logit/Probit)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-poissonreg.html" class="pagination-link" aria-label="Poisson Regression">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

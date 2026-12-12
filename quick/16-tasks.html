@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Common tasks – raidermetrics Quick Start Guide</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../quick/17-formula-syntax.html" rel="next">
+<link href="../quick/15-panelreg.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../quick/16-tasks.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Common tasks</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Quick Start Guide</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What raidermetrics is</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Your first analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/04-which.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Which analysis?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/05-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/06-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/07-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/08-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/09-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/10-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/11-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/12-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/13-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/14-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/15-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/16-tasks.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Common tasks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/17-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">17-formula-syntax.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/18-problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">When something goes wrong</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/19-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Limits, and what is out of scope</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quick/20-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to cite, and the license</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-qs-task-margins" id="toc-sec-qs-task-margins" class="nav-link active" data-scroll-target="#sec-qs-task-margins"><span class="header-section-number">16.1</span> Marginal effects, and how to read them</a></li>
+  <li><a href="#sec-qs-task-terms" id="toc-sec-qs-task-terms" class="nav-link" data-scroll-target="#sec-qs-task-terms"><span class="header-section-number">16.2</span> An interaction or a squared term</a></li>
+  <li><a href="#sec-qs-task-se" id="toc-sec-qs-task-se" class="nav-link" data-scroll-target="#sec-qs-task-se"><span class="header-section-number">16.3</span> Robust or clustered standard errors</a></li>
+  <li><a href="#sec-how-weights" id="toc-sec-how-weights" class="nav-link" data-scroll-target="#sec-how-weights"><span class="header-section-number">16.4</span> Probability weights</a></li>
+  <li><a href="#sec-qs-task-plot" id="toc-sec-qs-task-plot" class="nav-link" data-scroll-target="#sec-qs-task-plot"><span class="header-section-number">16.5</span> The margins plot</a></li>
+  <li><a href="#sec-qs-task-save" id="toc-sec-qs-task-save" class="nav-link" data-scroll-target="#sec-qs-task-save"><span class="header-section-number">16.6</span> Saving predictions to the spreadsheet</a></li>
+  <li><a href="#sec-qs-task-syntax" id="toc-sec-qs-task-syntax" class="nav-link" data-scroll-target="#sec-qs-task-syntax"><span class="header-section-number">16.7</span> Copying the R call from syntax mode</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-qs-tasks" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Common tasks</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Seven tasks that go beyond a quick start’s minimum steps. Each names the options by their labels in the panel, shows the result, and points to the chapter of the Reference Manual that explains it in depth.</p>
+<section id="sec-qs-task-margins" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="sec-qs-task-margins"><span class="header-section-number">16.1</span> Marginal effects, and how to read them</h2>
+<p>In a model with a nonlinear link, such as the logit of Binary Regression, a coefficient is on the scale of the link, not of the outcome. The marginal effects describe the same associations on the outcome’s own scale: a probability, an expected count, a share.</p>
+<ol type="1">
+<li>Open the <strong>Marginal Effects</strong> section. <strong>Average marginal effects</strong> starts ticked in Binary Regression (Logit/Probit), Ordered Regression (Logit/Probit), Multinomial Regression (Logit/Probit), Fractional Regression (Logit/Probit), Poisson Regression and Negative Binomial Regression; tick it in Linear Regression (Robust SE) and Panel Regression. Tobit Regression, Truncated Regression and Interval Regression have no such checkbox: tick the quantity whose effects you want, such as <strong>Latent mean, E(y*)</strong>, and its effects are averaged over the rows, since <strong>Evaluated</strong> starts at <strong>Averaged over the rows (AME)</strong>.</li>
+<li>For the effect at one row of average values, tick <strong>Marginal effects at the means</strong>, or, in Tobit Regression, Truncated Regression and Interval Regression, choose <strong>At the means (MEM)</strong> under <strong>Evaluated</strong>; for the predicted outcome at each level of a factor, <strong>Predictive margins by factor level</strong>.</li>
+<li>For the effect of one variable at chosen values of another, tick <strong>Conditional marginal effects</strong> and fill in <strong>Focal variable</strong> and <strong>Moderator</strong>.</li>
+</ol>
+<div class="rm-shot">
+<div id="fig-binreg-marginal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Binary Regression with the Marginal Effects section open: Average marginal effects ticked by default, the other effect types unticked, the Focal variable and Moderator boxes, and the Elasticities checkboxes; the results show the Average Marginal Effects table, the effects of x1, x2 and the two levels of f1 on the probability that ybin_f is Yes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-binreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/binreg-marginal.svg" class="img-fluid figure-img" alt="Binary Regression with the Marginal Effects section open: Average marginal effects ticked by default, the other effect types unticked, the Focal variable and Moderator boxes, and the Elasticities checkboxes; the results show the Average Marginal Effects table, the effects of x1, x2 and the two levels of f1 on the probability that ybin_f is Yes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-binreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: The Marginal Effects section; Average marginal effects is ticked by default.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Marginal Effects</strong> section.</li>
+<li>The kinds of effect; <strong>Average marginal effects</strong> is ticked by default.</li>
+<li>The focal variable of conditional effects.</li>
+<li>The moderator it is conditioned on.</li>
+<li>The elasticities.</li>
+</ol>
+</div>
+</div>
+<p><strong>Reading it.</strong> In the logit of <code>ybin_f</code> on <code>x1</code>, <code>x2</code> and <code>f1</code> on the bundled binary data, the average marginal effect of <code>x1</code> is 0.0653: averaged over the rows, the probability of Yes is about 6.5 percentage points higher per unit of <code>x1</code>, the other predictors kept at each row’s values. It is an association averaged over these data, and at a given row the effect can be larger or smaller than the average.</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/16-margins.html" class="rm-manual-link">Chapter 16 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-qs-task-terms" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-qs-task-terms"><span class="header-section-number">16.2</span> An interaction or a squared term</h2>
+<p>Terms beyond the main effects are built in the <strong>Model</strong> section: <strong>Model Terms</strong> holds the model’s terms, and the list beside it the variables of the boxes.</p>
+<p>To add the product of two variables, select the first in Predictors, hold Ctrl and select the second, then choose <strong>Interaction</strong> from the lower button’s menu. The term appears at the end of Model Terms as the two names joined by a star, and in the results as the two labels joined by a multiplication sign. Interactions are of two variables only.</p>
+<div class="rm-shot">
+<div id="fig-terms-interaction" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel with the Model section open: the Predictors list on the left and the Model Terms box holding x1, x2, f1 and the interaction x1 by f1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-interaction.svg" class="img-fluid figure-img" alt="The Linear Regression options panel with the Model section open: the Predictors list on the left and the Model Terms box holding x1, x2, f1 and the interaction x1 by f1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: An interaction of x1 and f1, built in the Model section.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The predictors; select two, then choose <strong>Interaction</strong> from the arrow’s menu.</li>
+<li>The model’s terms, the interaction last.</li>
+</ol>
+</div>
+</div>
+<p>To add the square of a covariate, select it in Predictors, raise its power box to 2, and move it to Model Terms with the upper button, or with <strong>Main Effects</strong> in the lower button’s menu. The term appears as the variable with a raised 2, in Model Terms and in the results.</p>
+<p>The power box keeps its value after the square is added. Set it back to 1 before building an interaction of the same variable.</p>
+<p><a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/15-terms.html#sec-terms-defect" class="rm-manual-link">Section 15.1.4 of the Reference Manual</a> describes a defect of jamovi’s Model Builder with a square added after a product, and how to avoid it. Below the two lists, the Transformations list, whose columns are headed <strong>Covariate</strong> and <strong>Transformation</strong>, gives a covariate its log or inverse hyperbolic sine.</p>
+<p><strong>Reading it.</strong> With such terms, no single coefficient describes a variable’s association with the outcome. The marginal effects (<a href="#sec-qs-task-margins" class="quarto-xref"><span>Section 16.1</span></a>) combine a variable’s terms, and <strong>Tests</strong> &gt; <strong>Tests of each variable with all its terms</strong> tests them together.</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/15-terms.html" class="rm-manual-link">Chapter 15 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-qs-task-se" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="sec-qs-task-se"><span class="header-section-number">16.3</span> Robust or clustered standard errors</h2>
+<ol type="1">
+<li>Under <strong>Standard Errors</strong>, choose the kind that fits how the data were collected (<a href="03-how-analyses-work.html#sec-how-se" class="quarto-xref"><span>Section 3.4</span></a>). In Linear Regression, <strong>Robust (HC1)</strong> is the default, and <strong>Clustered (CR1)</strong> clusters them; each quick start names its analysis’s choices.</li>
+<li>For clustered standard errors, move the variable that identifies the clusters into <strong>Cluster Variable</strong>.</li>
+</ol>
+<div class="rm-shot">
+<div id="fig-ols-clustered" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel scrolled to the Standard Errors choices, Classical, Robust (HC1), Robust (HC3) and Clustered (CR1), with Clustered (CR1) selected; cluster_id is in the Cluster Variable box, above the part of the panel shown.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ols-clustered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/ols-clustered.svg" class="img-fluid figure-img" alt="The Linear Regression options panel scrolled to the Standard Errors choices, Classical, Robust (HC1), Robust (HC3) and Clustered (CR1), with Clustered (CR1) selected; cluster_id is in the Cluster Variable box, above the part of the panel shown.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ols-clustered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Cluster-robust standard errors, chosen under Standard Errors.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>Clustered (CR1).</li>
+</ol>
+</div>
+</div>
+<p>The standard errors change the SEs, the tests, the p-values and the confidence intervals. They do not change the estimates, as long as the rows used are the same: with clustered standard errors, rows missing the cluster variable are left out (<a href="03-how-analyses-work.html#sec-how-missing" class="quarto-xref"><span>Section 3.5</span></a>), which can change them. A footnote of the Coefficients table says which standard errors are used and which distribution the tests use; the other tables use the same standard errors, and the tables of marginal effects, margins and conditional effects repeat that footnote.</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/17-se-weights.html" class="rm-manual-link">Chapter 17 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-how-weights" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-how-weights"><span class="header-section-number">16.4</span> Probability weights</h2>
+<p>Move the weight into <strong>Probability Weights</strong>, and choose robust or clustered standard errors.</p>
+<p>A <strong>probability weight</strong> is the inverse of a row’s probability of being sampled, as in survey data, where a row that stands for many people in the population has a large weight. With a variable in <strong>Probability Weights</strong>, each analysis weights its estimates by it, so that they describe the population the weights represent rather than the sample.</p>
+<ul>
+<li><strong>Standard errors:</strong> probability weights require robust or clustered standard errors, which account for the weighting. With model-based standard errors the analysis stops with a message (Panel Regression accepts weights with its pooled, fixed-effects and first-differences estimators).</li>
+<li><strong>Rows:</strong> rows with a weight of zero or a negative weight are left out, each kind with a Notice. A missing weight drops the row like any other missing value.</li>
+<li><strong>What is not shown:</strong> statistics that are defined only for unweighted data, such as information criteria (AIC and BIC), the classification table, and several diagnostic tests, are hidden with a footnote saying why. Each chapter lists them.</li>
+<li><strong>The sum of the weights</strong> is given in a footnote of the Model Fit table, in every analysis except Panel Regression.</li>
+</ul>
+<div class="rm-shot">
+<div id="fig-ols-weights" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel scrolled to the Probability Weights (HC1 or CR1 only) box, which holds w, with the Standard Errors choices below it and Robust (HC1) selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ols-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/ols-weights.svg" class="img-fluid figure-img" alt="The Linear Regression options panel scrolled to the Probability Weights (HC1 or CR1 only) box, which holds w, with the Standard Errors choices below it and Robust (HC1) selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ols-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.4: Probability weights in Linear Regression: w in the weights box, with Robust (HC1) standard errors, the default.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The weight, w.</li>
+<li>Robust (HC1) standard errors, which weights need here, or Clustered (CR1).</li>
+</ol>
+</div>
+</div>
+<p>jamovi also has a <strong>Weights</strong> button on its <strong>Data</strong> tab, which treats a variable as frequency weights, the number of times each row occurs. The raidermetrics analyses ignore it, because frequency weights and probability weights call for different calculations. jamovi shows its own message that the analysis does not support those weights, and the analysis adds a Notice pointing to its <strong>Probability Weights</strong> box.</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/17-se-weights.html#sec-se-weights-pw" class="rm-manual-link">Section 17.6 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-qs-task-plot" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="sec-qs-task-plot"><span class="header-section-number">16.5</span> The margins plot</h2>
+<p>In the <strong>Plots</strong> section, tick <strong>Margins plot</strong> and move a covariate into <strong>Horizontal axis</strong>.</p>
+<p><strong>Margins plot</strong> draws the analysis’s prediction against a covariate of the model, chosen in <strong>Horizontal axis</strong>. The curve has 50 points, equally spaced across the covariate’s observed range or a <strong>Custom</strong> range. At each point, every row is given that value of the covariate, every term containing it recomputed, and the predictions are averaged over the rows. With <strong>Other variables</strong> set to <strong>At the means</strong>, the prediction is computed once, at the row of means, each factor level’s indicator at its share of the sample, as the marginal effects at the means are.</p>
+<div class="rm-shot">
+<div id="fig-plots-margins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Binary Regression with Margins plot ticked in the Plots section and x1 on the horizontal axis; the results show the predicted probability that ybin_f is Yes across x1, a rising curve that grows steeper from left to right, with a shaded confidence band, narrowest near the middle and widest at the right.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-plots-margins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/plots-margins.svg" class="img-fluid figure-img" alt="Binary Regression with Margins plot ticked in the Plots section and x1 on the horizontal axis; the results show the predicted probability that ybin_f is Yes across x1, a rising curve that grows steeper from left to right, with a shaded confidence band, narrowest near the middle and widest at the right.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plots-margins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.5: The margins plot: the predicted probability across x1.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The margins plot and its options.</li>
+<li>The predicted probability, with its band.</li>
+</ol>
+</div>
+</div>
+<p><strong>What it shows and what it does not.</strong> The curve is the model’s prediction, so its shape is the shape the model imposes: a logistic curve in a logit, a straight line in a linear model of main effects, a curve that bends only where the model has a square, a transformation or a nonlinear link. A straight or S-shaped curve is not evidence about the shape in the data. <strong>Rug of observed values</strong> marks the covariate’s observed values along the axis, which shows where the curve rests on data and where it is supported by few rows. A custom range that goes beyond the observed values draws the curve there, with a Notice that it extrapolates.</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/19-plots.html" class="rm-manual-link">Chapter 19 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-qs-task-save" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="sec-qs-task-save"><span class="header-section-number">16.6</span> Saving predictions to the spreadsheet</h2>
+<p>In the <strong>Save</strong> section, tick <strong>Predicted values</strong> or <strong>Residuals</strong>.</p>
+<p>Each checkbox of the Save section writes a new column at the right end of the spreadsheet, or, for Predicted probabilities in Ordered and Multinomial Regression, one per category of the outcome. In Linear Regression, <strong>Predicted values</strong> and <strong>Residuals</strong> write two columns, shown below.</p>
+<div class="rm-shot">
+<div id="fig-save-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression with the Save section open and Predicted values and Residuals ticked.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-save-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/save-section.svg" class="img-fluid figure-img" alt="Linear Regression with the Save section open and Predicted values and Residuals ticked.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-save-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.6: The Save section: predicted values and residuals to the spreadsheet.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Save</strong> section.</li>
+<li>Each ticked value becomes a new column.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-save-columns" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Simulated OLS data spreadsheet scrolled to its right end, where two new columns, whose headers read Predicted values (y) and Residuals (y), cut short by the column width, hold the Linear Regression's predicted values and residuals.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-save-columns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/save-columns.svg" class="img-fluid figure-img" alt="The Simulated OLS data spreadsheet scrolled to its right end, where two new columns, whose headers read Predicted values (y) and Residuals (y), cut short by the column width, hold the Linear Regression's predicted values and residuals.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-save-columns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.7: The two new columns at the right of the spreadsheet.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The predicted values.</li>
+<li>The residuals.</li>
+</ol>
+</div>
+</div>
+<ul>
+<li><strong>The title</strong> names the content and the dependent variable, such as <strong>Predicted values (y)</strong>, and the column’s description names the analysis, so that columns from several analyses can be told apart.</li>
+<li><strong>The values are refilled</strong> when the outcome, the predictors and their terms, the weights, the standard errors or the cluster variable change, even where the values themselves stay the same, as they do when only the standard errors change. They are kept as they are when any other option changes, such as a table’s checkbox.</li>
+<li><strong>Unticking the checkbox</strong> removes the column.</li>
+<li><strong>The columns are ordinary variables</strong> of the data set: they can be used in other analyses, in computed variables and in plots, and they are saved with the <code>.omv</code> file.</li>
+</ul>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/20-saving.html" class="rm-manual-link">Chapter 20 of the Reference Manual</a>.</em></p>
+</section>
+<section id="sec-qs-task-syntax" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="sec-qs-task-syntax"><span class="header-section-number">16.7</span> Copying the R call from syntax mode</h2>
+<p>Syntax mode is switched on in jamovi’s application menu, opened with the button of three vertical dots at the top right of the window: under <strong>Results</strong>, tick <strong>Syntax mode</strong>. The setting applies to every analysis of the session, and the same menu turns it off.</p>
+<div class="rm-shot">
+<div id="fig-syntax-menu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="jamovi's application menu open, with the Syntax mode option under Results, among the settings for the number format and plots.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-syntax-menu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/syntax-menu.svg" class="img-fluid figure-img" alt="jamovi's application menu open, with the Syntax mode option under Results, among the settings for the number format and plots.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-syntax-menu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.8: Syntax mode, under Results in jamovi’s application menu, opened at the top right of the window.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>Syntax mode: tick it to show each analysis’s R call.</li>
+</ol>
+</div>
+</div>
+<p>Each analysis then shows its R call above its tables. The call cannot be selected like other text in the results; it is copied through jamovi: click it and press Ctrl+C, or right-click it and copy it from the menu, whose copy items include the syntax. It changes as options change, so it always reproduces the tables below it.</p>
+<div class="rm-shot">
+<div id="fig-syntax-call" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Binary Regression results in syntax mode: above the tables, the R call raidermetrics::binreg with the data, the dependent variable ybin_f, the covariates x1 and x2 and the factor f1, which can be copied into R.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-syntax-call-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/syntax-call.svg" class="img-fluid figure-img" alt="Binary Regression results in syntax mode: above the tables, the R call raidermetrics::binreg with the data, the dependent variable ybin_f, the covariates x1 and x2 and the factor f1, which can be copied into R.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-syntax-call-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.9: The R call above the results, in syntax mode.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The call: copy it into R to get the same tables.</li>
+</ol>
+</div>
+</div>
+<p>The call runs in R once the raidermetrics package is installed (<a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/22-syntax-r.html#sec-syntax-install" class="rm-manual-link">Section 22.2 of the Reference Manual</a>), on a data frame that holds the same variables with the same factor levels (<a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/22-syntax-r.html#sec-syntax-data" class="rm-manual-link">Section 22.3 of the Reference Manual</a>).</p>
+<p><em>For more, see <a href="https://djlacombettu.github.io/raidermetrics/reference/chapters/22-syntax-r.html" class="rm-manual-link">Chapter 22 of the Reference Manual</a>.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../quick/15-panelreg.html" class="pagination-link" aria-label="Panel Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Panel Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../quick/17-formula-syntax.html" class="pagination-link" aria-label="17-formula-syntax.html">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">17-formula-syntax.html</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

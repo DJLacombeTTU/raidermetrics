@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Truncated Regression – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/13-intreg.html" rel="next">
+<link href="../chapters/11-tobitreg.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-ols.html">The analyses</a></li><li class="breadcrumb-item"><a href="../chapters/12-truncatedreg.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-truncatedreg-model" id="toc-sec-truncatedreg-model" class="nav-link active" data-scroll-target="#sec-truncatedreg-model"><span class="header-section-number">12.1</span> The model</a></li>
+  <li><a href="#sec-truncatedreg-assumptions" id="toc-sec-truncatedreg-assumptions" class="nav-link" data-scroll-target="#sec-truncatedreg-assumptions"><span class="header-section-number">12.2</span> Its assumptions</a></li>
+  <li><a href="#sec-truncatedreg-panel" id="toc-sec-truncatedreg-panel" class="nav-link" data-scroll-target="#sec-truncatedreg-panel"><span class="header-section-number">12.3</span> The options panel</a>
+  <ul class="collapse">
+  <li><a href="#sec-truncatedreg-variables" id="toc-sec-truncatedreg-variables" class="nav-link" data-scroll-target="#sec-truncatedreg-variables"><span class="header-section-number">12.3.1</span> The variables</a></li>
+  <li><a href="#sec-truncatedreg-model-section" id="toc-sec-truncatedreg-model-section" class="nav-link" data-scroll-target="#sec-truncatedreg-model-section"><span class="header-section-number">12.3.2</span> The Model section</a></li>
+  <li><a href="#sec-truncatedreg-limits" id="toc-sec-truncatedreg-limits" class="nav-link" data-scroll-target="#sec-truncatedreg-limits"><span class="header-section-number">12.3.3</span> The truncation limits</a></li>
+  <li><a href="#sec-truncatedreg-se" id="toc-sec-truncatedreg-se" class="nav-link" data-scroll-target="#sec-truncatedreg-se"><span class="header-section-number">12.3.4</span> Standard errors</a></li>
+  <li><a href="#sec-truncatedreg-ci" id="toc-sec-truncatedreg-ci" class="nav-link" data-scroll-target="#sec-truncatedreg-ci"><span class="header-section-number">12.3.5</span> Confidence interval, outcome summary and scale</a></li>
+  <li><a href="#sec-truncatedreg-marginal" id="toc-sec-truncatedreg-marginal" class="nav-link" data-scroll-target="#sec-truncatedreg-marginal"><span class="header-section-number">12.3.6</span> Marginal Effects</a></li>
+  <li><a href="#sec-truncatedreg-diagnostics" id="toc-sec-truncatedreg-diagnostics" class="nav-link" data-scroll-target="#sec-truncatedreg-diagnostics"><span class="header-section-number">12.3.7</span> Diagnostics</a></li>
+  <li><a href="#sec-truncatedreg-tests" id="toc-sec-truncatedreg-tests" class="nav-link" data-scroll-target="#sec-truncatedreg-tests"><span class="header-section-number">12.3.8</span> Tests</a></li>
+  <li><a href="#sec-truncatedreg-plots" id="toc-sec-truncatedreg-plots" class="nav-link" data-scroll-target="#sec-truncatedreg-plots"><span class="header-section-number">12.3.9</span> Plots</a></li>
+  <li><a href="#sec-truncatedreg-save" id="toc-sec-truncatedreg-save" class="nav-link" data-scroll-target="#sec-truncatedreg-save"><span class="header-section-number">12.3.10</span> Save</a></li>
+  </ul></li>
+  <li><a href="#sec-truncatedreg-results" id="toc-sec-truncatedreg-results" class="nav-link" data-scroll-target="#sec-truncatedreg-results"><span class="header-section-number">12.4</span> The results</a>
+  <ul class="collapse">
+  <li><a href="#sec-truncatedreg-results-main" id="toc-sec-truncatedreg-results-main" class="nav-link" data-scroll-target="#sec-truncatedreg-results-main"><span class="header-section-number">12.4.1</span> Model Fit, Outcome Summary, Coefficients and Scale</a></li>
+  <li><a href="#sec-truncatedreg-results-me" id="toc-sec-truncatedreg-results-me" class="nav-link" data-scroll-target="#sec-truncatedreg-results-me"><span class="header-section-number">12.4.2</span> Marginal effects and elasticities</a></li>
+  <li><a href="#sec-truncatedreg-results-tests" id="toc-sec-truncatedreg-results-tests" class="nav-link" data-scroll-target="#sec-truncatedreg-results-tests"><span class="header-section-number">12.4.3</span> Tests</a></li>
+  <li><a href="#sec-truncatedreg-results-diag" id="toc-sec-truncatedreg-results-diag" class="nav-link" data-scroll-target="#sec-truncatedreg-results-diag"><span class="header-section-number">12.4.4</span> Diagnostics</a></li>
+  <li><a href="#sec-truncatedreg-results-plots" id="toc-sec-truncatedreg-results-plots" class="nav-link" data-scroll-target="#sec-truncatedreg-results-plots"><span class="header-section-number">12.4.5</span> Plots and their values</a></li>
+  </ul></li>
+  <li><a href="#sec-truncatedreg-example" id="toc-sec-truncatedreg-example" class="nav-link" data-scroll-target="#sec-truncatedreg-example"><span class="header-section-number">12.5</span> A worked example</a></li>
+  <li><a href="#sec-truncatedreg-limitations" id="toc-sec-truncatedreg-limitations" class="nav-link" data-scroll-target="#sec-truncatedreg-limitations"><span class="header-section-number">12.6</span> Limitations</a></li>
+  <li><a href="#sec-truncatedreg-messages" id="toc-sec-truncatedreg-messages" class="nav-link" data-scroll-target="#sec-truncatedreg-messages"><span class="header-section-number">12.7</span> Messages</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-ols.html">The analyses</a></li><li class="breadcrumb-item"><a href="../chapters/12-truncatedreg.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-truncatedreg" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Truncated Regression models an outcome observed only inside limits, when the units beyond them are missing from the data altogether: the assets of a firm’s clients when the firm accepts no client below a minimum, the earnings of people sampled only if they earn above a threshold, or the scores of applicants admitted on that score. Unlike censored data, no row records the limit: the data simply stop there. The analysis fits the truncated normal regression model by maximum likelihood, with a lower truncation limit, an upper one or both, model-based standard errors by default, robust or cluster-robust ones, and optional probability weights. It reports the coefficients of the outcome in the whole population, the scale of its error, a summary of the outcome, and marginal effects on three statistics.</p>
+<p><em>This chapter explains every option, table and plot of Truncated Regression, and assumes only Part I: installing the module, opening a data set and running an analysis.</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Quick start
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Where:</strong> <strong>Analyses</strong> &gt; <strong>Econometrics</strong> &gt; <strong>Truncated Regression</strong>.</p>
+<p><strong>Minimum steps:</strong></p>
+<ol type="1">
+<li>Move the outcome, every value strictly inside the truncation limits, into <strong>Dependent Variable</strong>.</li>
+<li>Move numeric predictors into <strong>Covariates</strong> and categorical ones into <strong>Factors</strong>.</li>
+<li>Set the truncation point under Truncation Limits: <strong>Lower truncation limit</strong> with its value, <strong>Upper truncation limit</strong> with its value, or both.</li>
+</ol>
+<p><strong>Defaults:</strong></p>
+<ul>
+<li><strong>Lower truncation limit</strong>: ticked.</li>
+<li><strong>Lower value</strong>: 0.</li>
+<li><strong>Upper truncation limit</strong>: unticked.</li>
+<li><strong>Standard Errors</strong>: Model-based (OIM).</li>
+<li><strong>Confidence interval</strong>: ticked.</li>
+<li><strong>Confidence level</strong>: 95%.</li>
+<li><strong>Outcome summary</strong>: ticked.</li>
+<li><strong>Scale (σ)</strong>: ticked.</li>
+<li>The sections <strong>Marginal Effects</strong>, <strong>Diagnostics</strong>, <strong>Tests</strong>, <strong>Plots</strong> and <strong>Save</strong> start closed, with every checkbox unticked except <strong>Confidence band</strong> (under <strong>Margins plot</strong> and <strong>Effect plot</strong>), which takes effect once the option it sits under is ticked.</li>
+</ul>
+<p><strong>Often changed:</strong></p>
+<ul>
+<li><strong>Lower value</strong>: the value at which units were selected into the sample (<a href="#sec-truncatedreg-limits" class="quarto-xref"><span>Section 12.3.3</span></a>).</li>
+<li><strong>Marginal Effects</strong> &gt; <strong>Mean in the truncated population, E(y | a &lt; y &lt; b)</strong>: effects among units like those sampled (<a href="#sec-truncatedreg-marginal" class="quarto-xref"><span>Section 12.3.6</span></a>).</li>
+<li><strong>Marginal Effects</strong> &gt; <strong>Probability of being in the sample, Pr(a &lt; y* &lt; b)</strong>: effects on the chance of being in the sample (<a href="#sec-truncatedreg-marginal" class="quarto-xref"><span>Section 12.3.6</span></a>).</li>
+<li><strong>Standard Errors</strong>: <strong>Robust</strong> or <strong>Clustered</strong> (<a href="#sec-truncatedreg-se" class="quarto-xref"><span>Section 12.3.4</span></a>).</li>
+<li><strong>Plots</strong> &gt; <strong>Margins plot</strong>: one statistic across a covariate (<a href="#sec-truncatedreg-plots" class="quarto-xref"><span>Section 12.3.9</span></a>).</li>
+</ul>
+<p><strong>Read first:</strong> <strong>Coefficients</strong>, for the whole population, then, once ticked under <strong>Marginal Effects</strong>, the marginal effects on the statistic that answers the question (<a href="#sec-truncatedreg-results-me" class="quarto-xref"><span>Section 12.4.2</span></a>).</p>
+<p><strong>In R:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">truncatedreg</span>(data, <span class="at">dep =</span> <span class="st">"assets_k"</span>, <span class="at">covs =</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>),</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">factors =</span> <span class="st">"f1"</span>, <span class="at">lowerOn =</span> <span class="cn">TRUE</span>, <span class="at">lower =</span> <span class="dv">250</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>data</code> is a data frame, such as the bundled <code>sim_truncated</code>.</p>
+<p><strong>A misreading to avoid:</strong> A coefficient describes the whole population, the units below the truncation point included, not the units in the data: the mean in the truncated population gives the differences among units like those sampled. The estimates rely on a normal error of constant variance, which robust standard errors do not repair, and every result here is an association.</p>
+</div>
+</div>
+<section id="sec-truncatedreg-model" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-truncatedreg-model"><span class="header-section-number">12.1</span> The model</h2>
+<p>The model writes the outcome in the whole population as a <strong>latent outcome</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">y_i^*</annotation></semantics></math>, a linear function of the predictors plus a normal error, and a unit is in the sample only if its latent outcome lies between the truncation limits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>:</p>
+<p><span alt="y star sub i equals x sub i transpose beta plus epsilon sub i, with epsilon sub i normal with mean 0 and variance sigma squared; unit i is in the sample only if y star sub i lies strictly between a and b, and then y sub i equals y star sub i."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>ε</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">unit </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is in the sample only if </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>&lt;</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>&lt;</mo><mi>b</mi><mo>,</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and then </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+y_i^* = x_i^{\top}\beta + \varepsilon_i, \quad \varepsilon_i \sim N(0, \sigma^2), \qquad
+\text{unit } i \text{ is in the sample only if } a &lt; y_i^* &lt; b, \text{ and then } y_i = y_i^*,
+</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> holds a 1 for the intercept, the covariates, the factors’ indicator variables and any interaction, square or transformed terms, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> is the standard deviation of the latent error. With a lower limit only, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> is infinite, and with an upper limit only, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> is minus infinity. Every row’s value is seen, but the sample holds only the units inside the limits, so among them the outcome follows a normal distribution cut off at the limits.</p>
+<p>The estimates of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> maximize the log likelihood of that cut-off distribution: each row contributes the normal density of its value, divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_i = \Phi((b - x_i^{\top}\beta)/\sigma) - \Phi((a - x_i^{\top}\beta)/\sigma)</annotation></semantics></math>, the probability that a unit with its predictors is inside the limits. Dividing by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> accounts for the units that were never sampled. Before fitting, the analysis checks whether the maximum exists: when the values are more spread out than a truncated normal distribution allows, the likelihood keeps rising as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> grows without bound, and the analysis stops with a message (<a href="#sec-truncatedreg-messages" class="quarto-xref"><span>Section 12.7</span></a>).</p>
+<p>A coefficient is a difference in the latent mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">E(y_i^*) = x_i^{\top}\beta</annotation></semantics></math>, in the whole population. Among the units sampled, the mean responds less, because the truncation removes the lower values from the bottom of the distribution, or the higher ones from the top. So the analysis offers three statistics: the latent mean, in the whole population; the <strong>mean in the truncated population</strong>, among units like those sampled; and the <strong>probability of being in the sample</strong> (<a href="#sec-truncatedreg-marginal" class="quarto-xref"><span>Section 12.3.6</span></a>).</p>
+<p><strong>When to use it.</strong> Truncated Regression suits a continuous outcome whose sample was selected on the outcome itself, at a known limit, so that the units beyond it are absent from the data. Other analyses in the Econometrics menu suit neighboring outcomes: Tobit Regression an outcome recorded at a limit when it lies beyond it, with those rows kept in the data; Interval Regression an outcome known only to lie between bounds; and Linear Regression a continuous outcome sampled without regard to its value.</p>
+</section>
+<section id="sec-truncatedreg-assumptions" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-truncatedreg-assumptions"><span class="header-section-number">12.2</span> Its assumptions</h2>
+<ul>
+<li><strong>The latent mean is linear in the terms:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">E(y_i^* \mid x_i) = x_i^{\top}\beta</annotation></semantics></math>. Products, squares and transformed covariates (<a href="#sec-truncatedreg-model-section" class="quarto-xref"><span>Section 12.3.2</span></a>) relax the straight-line form. The link test (<a href="#sec-truncatedreg-diagnostics" class="quarto-xref"><span>Section 12.3.7</span></a>) checks the form in a general way.</li>
+<li><strong>The latent error is normal, with a constant variance:</strong> the estimates use the normal distribution to account for the units never sampled, so unlike in Linear Regression they are inconsistent when the error is not normal or its variance changes with the predictors. Robust standard errors do not repair either failure (<a href="#sec-truncatedreg-se" class="quarto-xref"><span>Section 12.3.4</span></a>), and Truncated Regression offers no test of them.</li>
+<li><strong>The truncation limits are known and the same for every unit,</strong> and the sample was selected on the outcome at those limits alone. When the units beyond the limit are recorded at the limit instead, the data are censored, not truncated.</li>
+<li><strong>Independent units, or independent clusters:</strong> the model-based and robust standard errors assume independent rows, and clustered standard errors assume only that the clusters are independent.</li>
+<li><strong>Enough of the population lies inside the limits:</strong> the less of the distribution the sample covers, the more the estimates rest on the normal model’s shape beyond the limits, and the more imprecise they are. A Notice warns when the fitted model puts on average less than 10% of the population inside the limits.</li>
+</ul>
+<p>As in every regression, the coefficients and marginal effects describe associations. A causal reading needs a design that justifies it.</p>
+</section>
+<section id="sec-truncatedreg-panel" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-truncatedreg-panel"><span class="header-section-number">12.3</span> The options panel</h2>
+<div class="rm-shot">
+<div id="fig-truncatedreg-panel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Truncated Regression options panel scrolled to the truncation limits, assets_k being the dependent variable above the part shown, with the Lower truncation limit ticked with the value 250.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truncatedreg-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/truncatedreg-panel.svg" class="img-fluid figure-img" alt="The Truncated Regression options panel scrolled to the truncation limits, assets_k being the dependent variable above the part shown, with the Lower truncation limit ticked with the value 250.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncatedreg-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Truncated Regression’s options panel, truncated below at 250.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The truncation point: no client with assets below 250 is in the data.</li>
+</ol>
+</div>
+</div>
+<p>The panel has the variable boxes and the <strong>Model</strong> section, followed by the <strong>Truncation Limits</strong>, the standard errors, the confidence interval, the outcome summary and the scale, then the sections <strong>Marginal Effects</strong>, <strong>Diagnostics</strong>, <strong>Tests</strong>, <strong>Plots</strong> and <strong>Save</strong>, which start closed.</p>
+<section id="sec-truncatedreg-variables" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="sec-truncatedreg-variables"><span class="header-section-number">12.3.1</span> The variables</h3>
+<!-- cover: truncatedreg/option/dep truncatedreg/option/covs truncatedreg/option/factors truncatedreg/option/cluster truncatedreg/option/weights -->
+<p><strong>Dependent Variable</strong> holds the outcome, a numeric variable whose every value lies strictly between the truncation limits, and the analysis waits until one is given. A value at or beyond a limit stops the analysis with a message that gives how many values lie there, since a truncated sample cannot contain them: if such values were recorded at the limit, the data are censored, and Tobit Regression is the model for them. An outcome that takes a single value stops the analysis too, since it has no truncated normal fit. A Nominal or Ordinal variable with numeric values is accepted, and a Notice says that its numeric codes were used as the outcome.</p>
+<p><strong>Covariates</strong> holds the numeric predictors. Each covariate enters the model with one coefficient. A product or a square added in the Model section adds coefficients of its own, and a Log or IHS transformation there replaces the covariate by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x)</annotation></semantics></math> without adding one. A covariate must be numeric: the box refuses a Text variable, and a categorical variable whose values happen to be numbers belongs in Factors instead, where each of its values gets its own coefficient. The box is empty when the analysis opens.</p>
+<p><strong>Factors</strong> holds the categorical predictors, Nominal or Ordinal variables. A factor with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> levels enters the model as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L - 1</annotation></semantics></math> indicator variables, one for each level except the first in jamovi’s order of the levels, the <strong>reference level</strong>. Each indicator’s coefficient compares its level with the reference level, holding the other predictors fixed, and a footnote of the Coefficients table names each factor’s reference level. Ordinal factors are coded the same way as Nominal ones. A level with no rows among the rows used is shown as omitted, and a factor left with one level adds no coefficient, each with a Notice. When the first level has no rows, the next level present becomes the reference level, also with a Notice.</p>
+<p><strong>Cluster Variable (Clustered SEs only)</strong> names the variable that identifies the clusters: groups of rows whose errors may be correlated, such as the members of one household or the years of one firm. It can be a numeric, Nominal or ID variable. It is used only when the standard errors are <strong>Clustered</strong>. With any other choice a Notice says that it is not used, and its missing values do not remove rows. With <strong>Clustered</strong> chosen and no cluster variable, the analysis stops with a message, as it does when the rows used fall in fewer than two clusters. With fewer than 30 clusters a Notice warns that clustered standard errors can understate the uncertainty.</p>
+<p><strong>Probability Weights (Robust/Clustered only)</strong> names a numeric variable holding each row’s sampling weight, the inverse of its probability of being sampled, as survey data provide. With weights the estimates describe the population the weights represent rather than the sample. They are allowed with <strong>Robust</strong> and <strong>Clustered</strong> standard errors, which account for the weighting. With <strong>Model-based (OIM)</strong> the analysis stops with a message. Rows with a zero or a negative weight are left out, each kind with a Notice, and a missing weight removes its row like any other missing value. A footnote of the Model Fit table gives the sum of the weights. A variable can be in only one box of the panel, so the weight variable cannot also be a predictor. jamovi’s own <strong>Weights</strong> button on the <strong>Data</strong> tab, which treats a variable as frequency weights, is not used: jamovi says that the analysis does not support those weights, and a Notice points to the <strong>Probability Weights</strong> box.</p>
+<p>Truncated Regression uses only the rows that have a value in every variable of the model: the dependent variable, the covariates, the factors, the probability weight when there is one, and the cluster variable when the standard errors are clustered. A row missing any of them is left out of the whole analysis, and a Notice gives the number of rows left out. An infinite value, such as a computed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(0)</annotation></semantics></math>, counts as missing, with its own Notice. N in the Model Fit table counts the rows used. Rows removed by a filter in jamovi are not counted as missing, since the analysis never sees them.</p>
+</section>
+<section id="sec-truncatedreg-model-section" class="level3" data-number="12.3.2">
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="sec-truncatedreg-model-section"><span class="header-section-number">12.3.2</span> The Model section</h3>
+<!-- cover: truncatedreg/option/modelTerms truncatedreg/option/transforms -->
+<p>The <strong>Model</strong> section is open when the analysis starts. <strong>Model Terms</strong> lists the terms of the model, and <strong>Predictors</strong> beside it lists the variables in Covariates and Factors. When a variable enters its box, its main effect is added to Model Terms, so a model of main effects only needs nothing here. A product of two variables (an interaction) is added by selecting both in Predictors, the second with Ctrl held, and choosing <strong>Interaction</strong> from the menu of the button between the two lists. The square of a covariate is added by raising the covariate’s power to 2 in its small number box in Predictors and choosing <strong>Main Effects</strong> from the same menu. The list below them, headed <strong>Covariate</strong> and <strong>Transformation</strong>, sets each covariate’s transformation: <strong>None</strong> (the default), <strong>Log</strong> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math>, which needs every value used to be above 0, or <strong>IHS</strong> for the inverse hyperbolic sine, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x) = \ln(x + \sqrt{x^2 + 1})</annotation></semantics></math>, which accepts any value. A transformation applies everywhere the covariate appears in the model, products and squares included. A term that appears twice, or a log of a covariate with values at or below 0, stops the analysis with a message. A product without one of its main effects gives a warning, since its coefficient then also carries that variable’s own effect. The marginal effects, margins, turning points, tests and plots below all take every term into account. In Truncated Regression the coefficient of a product describes how one variable’s coefficient on the latent outcome changes with the other. How a statistic of the truncated population changes with one variable at different values of another is read from the conditional marginal effects.</p>
+</section>
+<section id="sec-truncatedreg-limits" class="level3" data-number="12.3.3">
+<h3 data-number="12.3.3" class="anchored" data-anchor-id="sec-truncatedreg-limits"><span class="header-section-number">12.3.3</span> The truncation limits</h3>
+<!-- cover: truncatedreg/option/lowerOn truncatedreg/option/lower truncatedreg/option/upperOn truncatedreg/option/upper -->
+<p>Under <strong>Truncation Limits</strong>, <strong>Lower truncation limit</strong>, ticked when the analysis opens, truncates the sample below the value in its <strong>Lower value</strong> box, 0 by default, and <strong>Upper truncation limit</strong>, unticked when the analysis opens, truncates it above the value in <strong>Upper value</strong>, 1 until changed. Each number box is used only while its checkbox is ticked, and either limit, or both, may be set. A limit must be the value at which units were selected into the sample, such as the firm’s minimum of 250 thousand dollars of assets. With neither limit ticked, nothing is truncated, and the analysis stops with a message: the model is then Linear Regression. A lower limit at or above the upper limit stops it too. The Outcome Summary’s footnote restates the limits as the condition that every unit in the sample meets.</p>
+</section>
+<section id="sec-truncatedreg-se" class="level3" data-number="12.3.4">
+<h3 data-number="12.3.4" class="anchored" data-anchor-id="sec-truncatedreg-se"><span class="header-section-number">12.3.4</span> Standard errors</h3>
+<!-- cover: truncatedreg/option/seType -->
+<p><strong>Standard Errors</strong> chooses how the uncertainty of the estimates is measured. The estimates are the same under every choice, except that with clustered standard errors, rows missing the cluster variable are left out, which can change them. The standard errors change the SE, test statistic, p-value and interval of every table, marginal effects and tests included, and a footnote of the Coefficients table, and of each table of marginal effects, margins and conditional effects, names the choice. The choice is best made from how the data were collected, not from the results: robust standard errors when the rows are independent, clustered ones when rows come in groups whose errors may be correlated. A choice made after seeing which standard errors give smaller p-values makes those p-values invalid.</p>
+<p>Truncated Regression offers three choices, in this order in the panel. <strong>Model-based (OIM)</strong>, the default, takes the standard errors from the observed information of the coefficients and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\ln\sigma</annotation></semantics></math> together. It assumes that the model holds, with a normal latent error of constant variance. <strong>Robust</strong> is the sandwich estimator, with the small-sample adjustment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - 1)</annotation></semantics></math>. It does not assume that the observed information measures the variance of the estimates, and it assumes independent rows. <strong>Clustered</strong> is the cluster-robust estimator, with the adjustment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G/(G - 1)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> is the number of clusters, by the <strong>Cluster Variable</strong>. It allows any correlation within clusters and assumes that the clusters are independent. The Model Fit table then gains a <strong>Clusters</strong> column. Every test is a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test and every interval normal-based, as the footnotes say. Probability weights are allowed with <strong>Robust</strong> and <strong>Clustered</strong> only. Unlike in Linear Regression, where a non-normal error or a changing variance affects only the standard errors, the estimates themselves rely on the normal latent error with a constant variance: if the error is not normal, or its variance changes with the predictors, the coefficients, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> and every marginal effect are inconsistent, whichever standard errors are chosen. Robust and clustered standard errors measure the uncertainty of the fitted model’s estimates without that model’s variance, but they do not correct the estimates, as their footnotes say. Truncated Regression has no test of these two assumptions: its Diagnostics section holds the link test only.</p>
+<p><a href="17-se-weights.html" class="quarto-xref"><span>Chapter 17</span></a> compares the choices across the analyses.</p>
+</section>
+<section id="sec-truncatedreg-ci" class="level3" data-number="12.3.5">
+<h3 data-number="12.3.5" class="anchored" data-anchor-id="sec-truncatedreg-ci"><span class="header-section-number">12.3.5</span> Confidence interval, outcome summary and scale</h3>
+<!-- cover: truncatedreg/option/ci truncatedreg/option/ciWidth truncatedreg/option/outcomeSummary truncatedreg/option/scale -->
+<p><strong>Confidence interval</strong>, ticked when the analysis opens, shows the confidence limits, the <strong>Lower</strong> and <strong>Upper</strong> columns, of every table that has them, at the <strong>Confidence level</strong> in percent: 95 by default, any value from 50 to 99.9. The intervals are built from the standard normal distribution, with the standard errors chosen. A 95% interval comes from a procedure that covers the true value in 95% of samples. It is not a range that holds the true value with 95% probability, and values just outside it are not sharply different from values just inside. Unticking the box hides the columns without changing anything else.</p>
+<p><strong>Outcome summary</strong>, ticked when the analysis opens, adds the <strong>Outcome Summary</strong> table: the number of rows, the mean, the standard deviation, the minimum and the maximum of the outcome among the rows used (<a href="#sec-truncatedreg-results-main" class="quarto-xref"><span>Section 12.4.1</span></a>). Unticking it hides the table without changing anything else.</p>
+<p><strong>Scale (σ)</strong>, ticked when the analysis opens, adds the <strong>Scale</strong> table: the standard deviation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> of the latent error and its logarithm, which the model estimates together with the coefficients. Unticking it hides the table without changing anything else.</p>
+</section>
+<section id="sec-truncatedreg-marginal" class="level3" data-number="12.3.6">
+<h3 data-number="12.3.6" class="anchored" data-anchor-id="sec-truncatedreg-marginal"><span class="header-section-number">12.3.6</span> Marginal Effects</h3>
+<!-- cover: truncatedreg/option/meXb truncatedreg/option/meE truncatedreg/option/mePr truncatedreg/option/meType truncatedreg/option/predMargins truncatedreg/option/cme truncatedreg/option/cmeFocal truncatedreg/option/cmeModerator truncatedreg/option/cmeValues truncatedreg/option/cmeDiff truncatedreg/option/turningPoints truncatedreg/option/eyex truncatedreg/option/dyex truncatedreg/option/eydx truncatedreg/option/elasAt -->
+<p>The <strong>Marginal Effects</strong> section, closed when the analysis opens, expresses the model’s results as effects on statistics of the latent outcome and of the outcome itself. It offers three statistics, <strong>Latent mean, E(y*)</strong>, <strong>Mean in the truncated population, E(y | a &lt; y &lt; b)</strong> and <strong>Probability of being in the sample, Pr(a &lt; y* &lt; b)</strong>, each with its own checkbox, all off by default. Each statistic ticked adds its own table of marginal effects: for a covariate, the derivative of the statistic with respect to that covariate; for a factor level, the change in the statistic when a row is moved from the reference level to that level, its other predictors kept at their values. A covariate’s effect includes every term that contains it: its products, its square and its transformation. <strong>Evaluated</strong> chooses how the effects are computed. <strong>Averaged over the rows (AME)</strong>, the default, computes each effect for every row used and averages them. <strong>At the means (MEM)</strong> computes it once, at a row whose covariates are at their sample means and whose factor indicators are at their shares of the sample, a row that may resemble no actual row. Every effect gets a delta-method standard error, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> tests and normal-based intervals from the standard errors chosen. An effect is a derivative or a difference between rows that differ in one predictor: it describes an association in the data, and it is the effect of changing the predictor only when the design of the study justifies that reading. In what follows, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">\mu_i = x_i^{\top}\beta</annotation></semantics></math> is row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>’s latent mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> are the truncation limits, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\alpha_{ai} = (a - \mu_i)/\sigma</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\alpha_{bi} = (b - \mu_i)/\sigma</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_i = \Phi(\alpha_{bi}) - \Phi(\alpha_{ai})</annotation></semantics></math> is the probability that the latent outcome lies between them, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_i = [\phi(\alpha_{ai}) - \phi(\alpha_{bi})]/P_i</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> the standard normal density and distribution function. A limit that is not set is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">a = -\infty</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">b = +\infty</annotation></semantics></math>: its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> is then 0 or 1, and its density and its limit-times-probability terms vanish.</p>
+<div class="rm-shot">
+<div id="fig-truncatedreg-marginal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truncated Regression, truncated below at 250, with the Marginal Effects section open: the three statistics, with Mean in the truncated population ticked, the Evaluated menu, the other effect types, the Focal variable and Moderator boxes, and, at the bottom, the first two Elasticities checkboxes; the results show the Marginal Effects on the Mean in the Truncated Population table for x1, x2 and the two levels of f1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truncatedreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/truncatedreg-marginal.svg" class="img-fluid figure-img" alt="Truncated Regression, truncated below at 250, with the Marginal Effects section open: the three statistics, with Mean in the truncated population ticked, the Evaluated menu, the other effect types, the Focal variable and Moderator boxes, and, at the bottom, the first two Elasticities checkboxes; the results show the Marginal Effects on the Mean in the Truncated Population table for x1, x2 and the two levels of f1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncatedreg-marginal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: The Marginal Effects section, with the effects on the mean in the truncated population ticked.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Marginal Effects</strong> section.</li>
+<li>The three statistics; <strong>Mean in the truncated population</strong> is ticked.</li>
+<li>Averaged over the rows, or at the means.</li>
+<li>The focal variable of conditional effects.</li>
+<li>The moderator it is conditioned on.</li>
+<li>The elasticities, the first two of them in view.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-truncatedreg-marginal-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truncated Regression results with the options panel hidden and the results widened, scrolled to the Marginal Effects on the Mean in the Truncated Population table: one row for each of x1, x2 and the two levels of f1, with the effect on the mean of assets_k among the units above 250, its SE, z, p and confidence interval, and the table's footnotes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truncatedreg-marginal-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/truncatedreg-marginal-results.svg" class="img-fluid figure-img" alt="Truncated Regression results with the options panel hidden and the results widened, scrolled to the Marginal Effects on the Mean in the Truncated Population table: one row for each of x1, x2 and the two levels of f1, with the effect on the mean of assets_k among the units above 250, its SE, z, p and confidence interval, and the table's footnotes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncatedreg-marginal-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: The Marginal Effects on the Mean in the Truncated Population table, with its footnotes.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The effects on the mean in the truncated population.</li>
+<li>Its footnotes: the standard errors and how the effects were computed.</li>
+</ol>
+</div>
+</div>
+<p><strong>Latent mean, E(y*)</strong> gives the effects on the latent mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">E(y_i^*) = \mu_i = x_i^{\top}\beta</annotation></semantics></math>. Its derivative with respect to a covariate is that covariate’s coefficient, so in a model of main effects only these effects equal the coefficients, and the average effects equal the effects at the means. The table’s footnote says so for that case. With a product, a square or a transformation it says instead that each effect is the derivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>⊤</mi></msup><mi>β</mi></mrow><annotation encoding="application/x-tex">x^{\top}\beta</annotation></semantics></math>, which combines the coefficients of every term containing the covariate, and a second footnote says that a covariate’s effect includes every term containing it; the effects then differ from the coefficients. They answer the question: how does the mean of the latent outcome differ between rows one unit apart in the covariate? In Truncated Regression the latent outcome is the outcome in the whole population, below the truncation point as well as above it, although the units outside the limits are never sampled. These effects describe that whole population.</p>
+<p><strong>Mean in the truncated population, E(y | a &lt; y &lt; b)</strong> gives the effects on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><mi>a</mi><mo>&lt;</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo>&lt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><mi>σ</mi><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E(y_i \mid a &lt; y_i^* &lt; b) = \mu_i + \sigma\lambda_i</annotation></semantics></math>, the mean of the latent outcome among the values that fall between the limits. Its derivative with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>λ</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1 + [\alpha_{ai}\phi(\alpha_{ai}) - \alpha_{bi}\phi(\alpha_{bi})]/P_i - \lambda_i^2</annotation></semantics></math>, which for a normal error always lies between 0 and 1, so these effects are smaller in size than the coefficients: when the latent mean is higher, part of the difference moves values across the limits rather than within them. In Truncated Regression this is the mean among units like those sampled, as the table’s footnote says, the population that the data describe. The effect answers the question: among units inside the truncation limits, how does the mean outcome differ between units one unit apart in the covariate?</p>
+<p><strong>Probability of being in the sample, Pr(a &lt; y* &lt; b)</strong> gives the effects on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_i = \Phi(\alpha_{bi}) - \Phi(\alpha_{ai})</annotation></semantics></math>, the probability that the latent outcome lies between the limits. Its derivative with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>a</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">[\phi(\alpha_{ai}) - \phi(\alpha_{bi})]/\sigma</annotation></semantics></math>, so an effect is in probability units: an effect of 0.04 is a probability higher by 4 percentage points per unit of the covariate. With two limits, a higher latent mean moves rows away from the lower limit and toward the upper one, so the effect is the balance of the two and can be small even when the coefficient is large. In Truncated Regression this is the probability that a unit of the whole population falls inside the truncation limits and so could be in the sample, as the table’s footnote says.</p>
+<p>The three statistics answer different questions about one model. The latent mean describes the whole population, the units the firm never sees included. The mean in the truncated population describes the units like those in the data, and its effects are what a comparison among sampled units would find on average. The probability of being in the sample describes how the chance of passing the limit differs with the predictors. Truncated Regression has no observed mean, the outcome counted at a limit when it lies beyond it, since no unit is recorded at a limit.</p>
+<p><strong>Predictive margins</strong>, off by default, adds the Predictive Margins table: for each level of each factor and for each statistic ticked above, the statistic averaged over the rows used with every row set to that level and its other predictors kept as they are. Each margin is a level of the statistic, not a difference, so the margins of one factor’s levels can be compared directly. With no statistic ticked, or with no factor in the model, there is nothing to show, and a Notice says so.</p>
+<p><strong>Conditional marginal effects</strong> gives the effect of one variable at chosen values of another. <strong>Focal variable</strong> and <strong>Moderator</strong> are each chosen from <strong>Variables in the model</strong>, which lists every variable in the boxes of predictors; each must also be in a term of Model Terms, and the two must differ. The focal variable’s effect, on the statistic, is computed with every row set to each value of the moderator in turn and averaged over the rows. <strong>Moderator values</strong> takes those values, separated by commas or spaces. Left empty, as it is when the analysis opens, it gives the moderator’s mean and one standard deviation either side, both values of a moderator with only two, or every level of a factor moderator. With a factor moderator the box is not used: whatever is typed there is ignored, with a Notice, and the levels are used. For a covariate moderator, a value that is not a number stops the analysis with a message, a value outside the moderator’s observed range gives a Notice that the effect there extrapolates beyond the data, and for a moderator entered as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> a value at or below 0 is left out with a Notice. <strong>Differences between them</strong> adds the difference between the effect at each value and the effect at the first value, with its standard error and test: whether, in these data, the focal variable’s association with the statistic differs across the moderator’s values. Without both a focal variable and a moderator from the model, a Notice says what is missing.</p>
+<p>In Truncated Regression the conditional effects are computed for each statistic ticked above, or for the latent mean when none is, and both tables gain a <strong>Scale</strong> column that names each row’s statistic. On the latent mean, in a model without a product of the two variables, the focal variable’s effect is the same at every value of the moderator, so each difference on it is exactly 0, with an SE of 0 and its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and <strong>p</strong> blank, with a footnote that says why. On the other statistics it differs from one value to another even without a product, since the share of the distribution between the limits changes with the moderator. So a difference between conditional effects on those statistics, not the coefficient of a product, says whether the focal variable’s association with the statistic changes with the moderator.</p>
+<p><strong>Turning points</strong> adds the Turning Points table, for each covariate that enters the model together with its square: the value of the covariate at which the linear predictor stops rising and starts falling, or the reverse, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>b</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-b_1 / (2 b_2)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>1</mn></msub><annotation encoding="application/x-tex">b_1</annotation></semantics></math> is the coefficient of the covariate and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_2</annotation></semantics></math> that of its square. In Truncated Regression the linear predictor is the latent mean, so this is the value at which the latent mean peaks or bottoms out, the other predictors held fixed. The mean in the truncated population rises with the latent mean, so it turns at the same value. Without a squared covariate in the model, a Notice says that there is nothing to compute, and a covariate whose square is joined by another term containing it, such as a product with another variable, has no single turning point and is left out with a Notice.</p>
+<p><strong>Elasticities</strong> gives three kinds of proportional effect of each covariate on each statistic ticked above, each kind with its own checkbox: <strong>Elasticity (ey/ex)</strong>, the percentage change in the statistic for a 1% change in the covariate; <strong>Semi-elasticity (dy/ex)</strong>, the derivative times the covariate, so that dy/ex divided by 100 is the change in the statistic for a 1% change in the covariate; and <strong>Semi-elasticity (ey/dx)</strong>, the derivative divided by the statistic, the proportional change for a one-unit change in the covariate, so that ey/dx times 100 is the percentage change, as the table’s footnote says. All three are off by default. <strong>Other variables</strong> chooses whether each is <strong>Averaged over the rows</strong> (the default) or computed <strong>At the means</strong>. Each statistic ticked gets its own table, titled with the statistic and with how the elasticities were computed, such as <strong>Average Elasticities of the Latent Mean</strong>, and a statistic that is not ticked gets none: the elasticities need at least one statistic ticked as well as one kind. Factors have no elasticity and are not listed, and with factors only, a Notice says so. For a statistic that is at or below 0 in some rows, such as a latent mean below a lower limit of 0, the two kinds that divide by the statistic, ey/ex and ey/dx, are not shown, and a footnote gives the number of such rows.</p>
+</section>
+<section id="sec-truncatedreg-diagnostics" class="level3" data-number="12.3.7">
+<h3 data-number="12.3.7" class="anchored" data-anchor-id="sec-truncatedreg-diagnostics"><span class="header-section-number">12.3.7</span> Diagnostics</h3>
+<!-- cover: truncatedreg/option/linkTest -->
+<p>The <strong>Diagnostics</strong> section, closed when the analysis opens, holds one test, off by default. Truncated Regression has no heteroskedasticity or normality test, unlike Tobit and Interval Regression, although its estimates rely on the same two assumptions.</p>
+<p><strong>Link test</strong>, in the <strong>Diagnostics</strong> section and off by default, checks the form of the model in a general way. It computes each row’s linear predictor, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mover><mi>β</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">x_i^{\top}\hat\beta</annotation></semantics></math>, and refits the model on that predictor and its square alone, with the same rows, weights, standard errors and cluster variable, and with the same truncation limits. When the form of the model is right, the square adds nothing, so the test is of the square’s coefficient against zero. When the refit cannot be estimated, the table’s rows are blank with a footnote that says so, and the rest of the results are unaffected. A model with no predictors has a constant linear predictor, and the table says that the test needs at least one predictor.</p>
+</section>
+<section id="sec-truncatedreg-tests" class="level3" data-number="12.3.8">
+<h3 data-number="12.3.8" class="anchored" data-anchor-id="sec-truncatedreg-tests"><span class="header-section-number">12.3.8</span> Tests</h3>
+<!-- cover: truncatedreg/option/termTests truncatedreg/option/varTests -->
+<p>The <strong>Tests</strong> section, closed when the analysis opens, has two checkboxes, both off by default. <strong>Tests of each term</strong> adds the Tests of Model Terms table: for each term of the model, a joint test that all of its coefficients are zero, a factor’s indicators together. <strong>Tests of each variable with all its terms</strong> adds the Tests of Each Variable table: for each variable, a joint test of its main effect and of every product or square that contains it, which asks whether the variable is associated with the outcome at all in this model. In Truncated Regression each is a likelihood-ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test under <strong>Model-based (OIM)</strong> standard errors without weights, which compares the model with the model refitted without the tested coefficients, and otherwise a Wald <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test with the standard errors chosen, as the footnote says. Its <strong>df</strong> is the number of coefficients tested.</p>
+</section>
+<section id="sec-truncatedreg-plots" class="level3" data-number="12.3.9">
+<h3 data-number="12.3.9" class="anchored" data-anchor-id="sec-truncatedreg-plots"><span class="header-section-number">12.3.9</span> Plots</h3>
+<!-- cover: truncatedreg/option/marginsPlot truncatedreg/option/mpVar truncatedreg/option/mpLines truncatedreg/option/mpLineValues truncatedreg/option/mpAt truncatedreg/option/mpStat truncatedreg/option/mpRange truncatedreg/option/mpMin truncatedreg/option/mpMax truncatedreg/option/mpBand truncatedreg/option/mpRug truncatedreg/option/mpTable truncatedreg/option/mpOpen truncatedreg/option/effectPlot truncatedreg/option/epStat truncatedreg/option/epRange truncatedreg/option/epMin truncatedreg/option/epMax truncatedreg/option/epBand truncatedreg/option/epTable truncatedreg/option/epOpen -->
+<p>The <strong>Plots</strong> section, closed when the analysis opens, has two plots, each off by default.</p>
+<p><strong>Margins plot</strong> draws the statistic chosen under <strong>Statistic</strong> against a covariate. <strong>Horizontal axis</strong> takes the covariate, chosen from <strong>Variables in the model</strong>. Until one is chosen, a Notice asks for it and nothing is drawn. The curve has 50 equally spaced points across the covariate’s range, and at each point the statistic is averaged over the rows used with the covariate set to that value, or, with <strong>Other variables</strong> set to <strong>At the means</strong>, computed at the means of the other predictors. <strong>Lines by</strong> draws one curve for each level of a factor, or for several values of another covariate: its mean and one standard deviation either side, or the numbers typed in <strong>Line values</strong>, separated by commas or spaces (a value that is not a number stops the analysis with a message). <strong>Range</strong> is the covariate’s <strong>Observed range</strong>, or a <strong>Custom</strong> range <strong>From</strong> one value <strong>To</strong> another (0 and 1 until changed). A custom range that goes beyond the observed values gives a Notice that the curve there extrapolates beyond the data, and for a covariate entered as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> the points at or below 0 are left out. <strong>Confidence band</strong>, ticked by default, shades the pointwise confidence interval at the confidence level. <strong>Rug of observed values</strong> marks the covariate’s observed values along the axis, which shows where the curve rests on data. <strong>Table of plotted values</strong> lists every point drawn, and <strong>Open plotted values as data</strong> opens those points as a new data set in jamovi, with the line, the axis value, the estimate, its standard error and its interval as columns.</p>
+<p><strong>Statistic</strong>, below <strong>Other variables</strong>, chooses what the margins plot draws: <strong>Latent mean</strong>, <strong>Mean in the truncated population</strong> or <strong>Probability of being in the sample</strong>, the latent mean by default. The statistic need not be ticked under Marginal Effects. The effect plot has its own <strong>Statistic</strong>, with the same choices, and draws the focal variable’s effect on it.</p>
+<div class="rm-shot">
+<div id="fig-truncatedreg-margins-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truncated Regression with Margins plot ticked in the Plots section, x1 on the horizontal axis and Statistic set to Mean in the truncated population; the results show that mean of assets_k across x1, a rising curve with a shaded confidence band.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truncatedreg-margins-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/truncatedreg-margins-plot.svg" class="img-fluid figure-img" alt="Truncated Regression with Margins plot ticked in the Plots section, x1 on the horizontal axis and Statistic set to Mean in the truncated population; the results show that mean of assets_k across x1, a rising curve with a shaded confidence band.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncatedreg-margins-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: The margins plot of the mean in the truncated population across x1.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Margins plot</strong> option.</li>
+<li>The statistic plotted: here the mean in the truncated population.</li>
+<li>The mean, with its confidence band.</li>
+</ol>
+</div>
+</div>
+<p>On the latent mean, the margins plot is a straight line in a model of main effects only. On the mean in the truncated population it bends, since the truncation removes more of the distribution where the latent mean is close to the limit. For the worked example’s model (<a href="#sec-truncatedreg-example" class="quarto-xref"><span>Section 12.5</span></a>), the margins plot of <code>x1</code> on the mean in the truncated population rises from 339.7 thousand dollars at the smallest <code>x1</code>, −3.43, to 541.3 at the largest, 3.75. Its slope grows from about 13.1 thousand dollars per unit of <code>x1</code> at the left end, where the latent mean lies near or below the limit and the clients sampled are those just above it, to 45.6 at the right end, still below the coefficient of <code>x1</code>, 55.7.</p>
+<p><strong>Effect plot</strong> draws the conditional marginal effect of the <strong>Focal variable</strong> on the statistic across the values of the <strong>Moderator</strong>, the two variables chosen under Marginal Effects. Until both are chosen, a Notice says so and nothing is drawn. A covariate moderator gives a curve over 50 points of its range, a factor moderator a point for each level, and a factor as the focal variable one curve for each level against the reference level. <strong>Range</strong>, <strong>From</strong> and <strong>To</strong> set the moderator’s range as for the margins plot. <strong>Confidence band</strong>, ticked by default, shades the pointwise confidence interval, <strong>Table of plotted values</strong>, off by default, lists every point drawn, and <strong>Open plotted values as data</strong> opens those points as a new data set. A dashed line marks zero.</p>
+</section>
+<section id="sec-truncatedreg-save" class="level3" data-number="12.3.10">
+<h3 data-number="12.3.10" class="anchored" data-anchor-id="sec-truncatedreg-save"><span class="header-section-number">12.3.10</span> Save</h3>
+<!-- cover: truncatedreg/option/xbOV -->
+<p>Each option of the <strong>Save</strong> section, closed and unticked when the analysis opens, writes a new column to the spreadsheet, named after its content and the dependent variable, such as <strong>Linear prediction (assets_k)</strong>. Each value is placed in its own row of the spreadsheet. Rows the model did not use, because of a missing value, a zero or negative weight or a filter, or because their factor level predicts the outcome perfectly and was left out, are left empty.</p>
+<p>Truncated Regression has one such option. <strong>Linear prediction</strong> writes each row’s latent mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mover><mi>β</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">x_i^{\top}\hat\beta</annotation></semantics></math>, the mean of the outcome in the whole population at the row’s predictors, as the column’s description says. It is not the mean among units like those sampled, and it can lie outside the truncation limits.</p>
+</section>
+</section>
+<section id="sec-truncatedreg-results" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-truncatedreg-results"><span class="header-section-number">12.4</span> The results</h2>
+<div class="rm-shot">
+<div id="fig-truncatedreg-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Truncated Regression results: the Model Fit table, the Outcome Summary table with the sample's size, mean, standard deviation, minimum and maximum and a note that units below 250 are not in the data, and the Coefficients table.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truncatedreg-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/truncatedreg-results.svg" class="img-fluid figure-img" alt="Truncated Regression results: the Model Fit table, the Outcome Summary table with the sample's size, mean, standard deviation, minimum and maximum and a note that units below 250 are not in the data, and the Coefficients table.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truncatedreg-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.5: Truncated Regression’s results.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The outcome’s range and the truncation point.</li>
+<li>Coefficients of the untruncated outcome.</li>
+</ol>
+</div>
+</div>
+<section id="sec-truncatedreg-results-main" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="sec-truncatedreg-results-main"><span class="header-section-number">12.4.1</span> Model Fit, Outcome Summary, Coefficients and Scale</h3>
+<!-- cover: truncatedreg/table/modelFit truncatedreg/table/outcomeSummary truncatedreg/table/coefs truncatedreg/table/scale -->
+<p><strong>Model Fit</strong> has one row: <strong>N</strong>, the number of rows used; <strong>Log likelihood</strong>, the maximized log likelihood, titled <strong>Log pseudolikelihood</strong> with probability weights, when it is not a true likelihood; <strong>AIC</strong> and <strong>BIC</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mn>2</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">-2\ell + 2p</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mi>p</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">-2\ell + p\ln N</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> counts the coefficients and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>, which compare models fitted to the same rows (smaller is better) and are not shown with probability weights, as a footnote says; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>, <strong>df</strong> and <strong>p</strong>, the test that all the slopes are zero; and <strong>Clusters</strong>, with clustered standard errors. The test is titled <strong>LR χ²</strong> under <strong>Model-based (OIM)</strong> standard errors without weights, a likelihood-ratio test against the model with the intercept only, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> estimated again, and <strong>Wald χ²</strong> otherwise, a Wald test with the standard errors chosen, as a footnote says. Under clustered standard errors a footnote adds that with few clusters, or clusters of very different sizes, the test can reject too often. The table has no pseudo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>. In Truncated Regression the model with the intercept only is itself a truncated model, and it can have no maximum, or one too close to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\sigma \to \infty</annotation></semantics></math> to fit precisely, even when the full model has one; the likelihood-ratio test’s cells are then blank, with a footnote that says why. Its footnotes define AIC and BIC and name the test. The test shows whether the predictors are jointly associated with the latent outcome, not how well the model predicts each row, and it relies on the normal model with a constant variance like every other result.</p>
+<p><strong>Outcome Summary</strong> has one row, for the rows used, with <strong>N</strong>, the <strong>Mean</strong>, the <strong>SD</strong>, the <strong>Minimum</strong> and the <strong>Maximum</strong> of the outcome; with probability weights it gains a second row, <strong>Weighted</strong>, and a first column that labels the two rows <strong>Rows used</strong> and <strong>Weighted</strong>. In the weighted row N, Minimum and Maximum are blank, since they are not weighted, as a footnote says. Its first footnote states the truncation as the condition every unit in the sample meets, such as “assets_k &gt; 250 (no upper limit)”, and that units outside the limits are not in the data. The table describes the sample, which is not the population the coefficients describe: its mean is higher than the population’s when the truncation is below, and its standard deviation smaller than the population’s, since the truncation removes one tail. That standard deviation is not comparable with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>, the spread among units with the same predictors: it also includes the spread of the predictors. A minimum just above a lower limit is what truncation at that limit looks like.</p>
+<p><strong>Coefficients</strong> has one row per term, with its <strong>Estimate</strong>, <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> statistic, <strong>p</strong> and confidence interval (<strong>Lower</strong> and <strong>Upper</strong>). A term dropped as collinear, or a factor level left out, reads “omitted”, with a footnote that says why. The table’s footnotes write out the model, with the dependent variable’s name and the truncation limits, name the standard errors and give each factor’s reference level. A coefficient is a difference in the latent mean, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>y</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(y_i^*)</annotation></semantics></math>, in the whole population, the units below the truncation point included: a covariate’s estimate is the difference in the population’s mean outcome between units one unit apart in that covariate, and a factor level’s the difference from the reference level, holding the other predictors fixed, as the model footnote says. It is not a difference among the units the data hold, which the Marginal Effects section gives as the mean in the truncated population. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is the estimate divided by its SE, and <strong>p</strong> the probability of a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> at least as far from zero if the true coefficient were zero. A small p-value says that the data are hard to reconcile with a zero coefficient, not that the association is large.</p>
+<p><strong>Scale</strong> has two rows, <strong>ln σ</strong> and <strong>σ</strong>, each with its <strong>Estimate</strong>, <strong>SE</strong> and interval, and no test, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> is always above 0. The model estimates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\ln\sigma</annotation></semantics></math>. The SE of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> comes from the delta method, and its interval is the exponential of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\ln\sigma</annotation></semantics></math>’s, as a footnote says, so it is not symmetric. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> is the standard deviation of the latent error, in the outcome’s units: the spread of the latent outcome around its mean among rows with the same predictors. It enters every marginal effect other than the latent mean’s, since it sets how much of the distribution lies beyond each limit. It does not measure how well the model fits, and it is the latent error’s spread, not the spread of the outcome as recorded.</p>
+</section>
+<section id="sec-truncatedreg-results-me" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="sec-truncatedreg-results-me"><span class="header-section-number">12.4.2</span> Marginal effects and elasticities</h3>
+<!-- cover: truncatedreg/table/meXb truncatedreg/table/meE truncatedreg/table/mePr truncatedreg/table/meCompare truncatedreg/table/predMargins truncatedreg/table/cme truncatedreg/table/cmeDiff truncatedreg/table/turningPoints truncatedreg/table/elXb truncatedreg/table/elE truncatedreg/table/elPr -->
+<p>Each table appears when its option is ticked, with delta-method standard errors and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> tests that use the standard errors chosen.</p>
+<p>Each marginal-effects table is titled with its statistic, written with the dependent variable, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> in Interval Regression, and, where they apply, the limits, such as <strong>Marginal Effects on the Mean in the Truncated Population, E(assets_k | assets_k &gt; 250)</strong>. It has one row for each covariate and each factor level after the reference level, and no intercept, with the <strong>Effect</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. Its footnotes say whether the effects are averaged over the rows or computed at the means, what the statistic is, and which standard errors were used. Each effect is in the units of its statistic: the latent mean’s and the other means’ in the outcome’s units, the probability’s in probability units. An effect measures how the statistic differs between rows that differ in one predictor, the others held fixed. A small p-value says only that the data are hard to reconcile with an effect of zero, not that the effect is large.</p>
+<p><strong>Comparison of Marginal Effects</strong>, shown when two or more statistics are ticked, puts each term’s effects side by side, one column for each statistic ticked, headed by its short name: <strong>Latent mean</strong>, <strong>E(y | a &lt; y &lt; b)</strong> and <strong>Pr(a &lt; y* &lt; b)</strong>. It holds the effects only, and their standard errors and tests are in each statistic’s own table. Its footnotes say that each column answers a different question about the same model, and whether the effects are averaged over the rows or at the means. The columns are in different units, so a size compares only within a column. In a model of main effects only, the latent mean’s column equals the coefficients, and the columns of the other means are smaller in size, because only part of the distribution lies in the sample. The probability’s column is in probability units and does not compare with a coefficient. None of the columns is the right one in general: the right one is the one that answers the question being asked.</p>
+<p><strong>Predictive Margins</strong> has one row for each factor level and statistic, with the level in <strong>Term</strong> and the statistic in <strong>Scale</strong>, written as the marginal-effects tables’ titles write it, then the <strong>Predicted value</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. The margins of a factor’s levels on one statistic describe how that statistic differs across the levels with the other predictors as they are in the data, and the difference between a level’s margin and the reference level’s is that level’s average marginal effect on that statistic. The test of a margin against zero is rarely of interest.</p>
+<p><strong>Conditional Marginal Effects</strong> has a row for each value of the moderator, and for a factor focal variable a row for each of its levels at each value: the <strong>Effect of</strong> column names the focal variable, <strong>At</strong> the moderator’s value, then the <strong>Effect</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. Its footnotes name the standard errors, and say which values were used and that each effect is averaged over the sample with the moderator set to that value. <strong>Differences Between Conditional Effects</strong> has a row for each value after the first, its <strong>Difference</strong> column naming the two values compared, with the difference, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. A difference whose interval excludes zero says that the focal variable’s association with the statistic differs at those two values of the moderator, in these data. It does not say why.</p>
+<p><strong>Turning Points</strong> has one row per squared covariate: its <strong>Kind</strong>, <strong>Maximum</strong> or <strong>Minimum</strong>; the <strong>Turning point</strong>, on the covariate’s scale in the model, with its delta-method <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and interval; and <strong>In units of x</strong>, the turning point in the covariate’s own units when the covariate enters as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x)</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x)</annotation></semantics></math>, blank otherwise. The footnote warns that the interval is unreliable when the square’s coefficient is close to zero, since the turning point then moves far with small changes in it. A turning point outside the covariate’s observed range gets a footnote: the curve does not turn within the data, and the value is an extrapolation. The test of a turning point against zero is rarely of interest, and its interval is the useful part.</p>
+<p>Each elasticities table has a row for each covariate and kind ticked: <strong>Variable</strong>, <strong>Kind</strong> (ey/ex, dy/ex or ey/dx), the <strong>Estimate</strong>, its <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, <strong>p</strong> and the interval. Its footnotes define the three kinds, say whether they are averaged over the rows or computed at the means, and say that factors are not listed. An elasticity describes a proportional association at the covariate’s values in the data. Since a covariate’s values can be of either sign, an elasticity averaged over the rows can even have the opposite sign to the covariate’s marginal effect, and it is not the elasticity at the averages. Neither says what would happen if the covariate were changed.</p>
+</section>
+<section id="sec-truncatedreg-results-tests" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="sec-truncatedreg-results-tests"><span class="header-section-number">12.4.3</span> Tests</h3>
+<!-- cover: truncatedreg/table/termTests truncatedreg/table/varTests -->
+<p><strong>Tests of Model Terms</strong> has one row per term and <strong>Tests of Each Variable</strong> one row per variable, each with its test statistic (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>), its degrees of freedom and <strong>p</strong>, and a footnote that names the kind of test. In Truncated Regression each is a likelihood-ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test under <strong>Model-based (OIM)</strong> standard errors without weights, which compares the model with the model refitted without the tested coefficients, and otherwise a Wald <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> test with the standard errors chosen, as the footnote says. Its <strong>df</strong> is the number of coefficients tested. A row whose test cannot be computed is blank, with a footnote that says why. A small p-value says that the data are hard to reconcile with all of the tested coefficients being zero. It does not say how large the variable’s association is, which the marginal effects show, and a large p-value does not show that the variable has no association.</p>
+</section>
+<section id="sec-truncatedreg-results-diag" class="level3" data-number="12.4.4">
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="sec-truncatedreg-results-diag"><span class="header-section-number">12.4.4</span> Diagnostics</h3>
+<!-- cover: truncatedreg/table/linkTest -->
+<p><strong>Link Test</strong> has two rows, <strong>Linear predictor</strong> and <strong>Linear predictor²</strong>, each with its <strong>Estimate</strong>, <strong>SE</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and <strong>p</strong> from the refit, with the standard errors chosen. The first estimate is close to 1 when the model fits, since the refit then reproduces the model. The row to read is the square’s: the null hypothesis is that its coefficient is zero. A coefficient far from zero, with a small p-value, suggests a wrong link or missing terms, such as a product or a square, without saying which, as the footnote says. A large p-value does not show that the form is right: the test detects only the departures that the square of the linear predictor can capture.</p>
+</section>
+<section id="sec-truncatedreg-results-plots" class="level3" data-number="12.4.5">
+<h3 data-number="12.4.5" class="anchored" data-anchor-id="sec-truncatedreg-results-plots"><span class="header-section-number">12.4.5</span> Plots and their values</h3>
+<!-- cover: truncatedreg/plot/marginsPlot truncatedreg/table/mpTable truncatedreg/plot/effectPlot truncatedreg/table/epTable -->
+<p>The <strong>Margins Plot</strong> draws the statistic chosen under <strong>Statistic</strong> against the covariate on the horizontal axis, with its confidence band when <strong>Confidence band</strong> is ticked, and its vertical axis is labeled with what is plotted. The <strong>Effect Plot</strong> draws the focal variable’s effect across the moderator, with a dashed line at zero. Each has a <strong>Plotted Values</strong> table under it when <strong>Table of plotted values</strong> is ticked, with one row per point drawn: the line (when there are lines), the value on the horizontal axis, the estimate (the effect, in the effect plot), its standard error and its interval. The bands are pointwise: at each point they cover the value there with the confidence level chosen, and they are not bands for the curve as a whole, as the effect plot’s footnote says. A curve shows the model’s predictions, which follow the form the model imposes, so a straight or S-shaped curve is the model’s shape, not evidence about the shape in the data.</p>
+</section>
+</section>
+<section id="sec-truncatedreg-example" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-truncatedreg-example"><span class="header-section-number">12.5</span> A worked example</h2>
+<p>The bundled <strong>Simulated advisory clients</strong> hold, for 2,000 clients of an advisory firm, their investable assets in thousands of dollars, <code>assets_k</code>, the predictors <code>x1</code>, <code>x2</code> and the income factor <code>f1</code>, a cluster identifier and a weight. The firm accepts no client with assets below 250 thousand dollars, so the data were simulated from a population in which about a third of households lie below that minimum and never appear. The example fits <code>assets_k</code> on <code>x1</code>, <code>x2</code> and <code>f1</code> with the lower truncation limit at 250, the default model-based standard errors, the three marginal effects averaged over the rows, the predictive margins and the link test. The outcome summary and the scale are on by default. As jamovi’s syntax mode writes it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">truncatedreg</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> assets_k,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">lowerOn =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="dv">250</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">upperOn =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="dv">1</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">meXb =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">meE =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mePr =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">predMargins =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">linkTest =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Model Fit">
+<table class="rm-table">
+<caption>
+Model Fit
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+N
+</th>
+<th style="text-align:right;">
+Log likelihood
+</th>
+<th style="text-align:right;">
+AIC
+</th>
+<th style="text-align:right;">
+BIC
+</th>
+<th style="text-align:right;">
+LR χ²
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+2000
+</td>
+<td style="text-align:right;">
+−11839
+</td>
+<td style="text-align:right;">
+23689
+</td>
+<td style="text-align:right;">
+23723
+</td>
+<td style="text-align:right;">
+292
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Outcome Summary">
+<table class="rm-table">
+<caption>
+Outcome Summary
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+N
+</th>
+<th style="text-align:right;">
+Mean
+</th>
+<th style="text-align:right;">
+SD
+</th>
+<th style="text-align:right;">
+Minimum
+</th>
+<th style="text-align:right;">
+Maximum
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+2000
+</td>
+<td style="text-align:right;">
+406
+</td>
+<td style="text-align:right;">
+115
+</td>
+<td style="text-align:right;">
+251
+</td>
+<td style="text-align:right;">
+872
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients">
+<table class="rm-table">
+<caption>
+Coefficients
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+269.4
+</td>
+<td style="text-align:right;">
+13.85
+</td>
+<td style="text-align:right;">
+19.46
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+242.3
+</td>
+<td style="text-align:right;">
+296.6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+55.7
+</td>
+<td style="text-align:right;">
+5.46
+</td>
+<td style="text-align:right;">
+10.20
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+45.0
+</td>
+<td style="text-align:right;">
+66.4
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−46.8
+</td>
+<td style="text-align:right;">
+4.20
+</td>
+<td style="text-align:right;">
+−11.15
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−55.1
+</td>
+<td style="text-align:right;">
+−38.6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+55.5
+</td>
+<td style="text-align:right;">
+11.99
+</td>
+<td style="text-align:right;">
+4.63
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+32.0
+</td>
+<td style="text-align:right;">
+79.0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+78.7
+</td>
+<td style="text-align:right;">
+13.07
+</td>
+<td style="text-align:right;">
+6.02
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+53.1
+</td>
+<td style="text-align:right;">
+104.3
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Scale">
+<table class="rm-table">
+<caption>
+Scale
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Parameter
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+ln σ
+</td>
+<td style="text-align:right;">
+5.04
+</td>
+<td style="text-align:right;">
+0.0342
+</td>
+<td style="text-align:right;">
+4.98
+</td>
+<td style="text-align:right;">
+5.11
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+σ
+</td>
+<td style="text-align:right;">
+154.82
+</td>
+<td style="text-align:right;">
+5.2946
+</td>
+<td style="text-align:right;">
+144.78
+</td>
+<td style="text-align:right;">
+165.55
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Outcome Summary shows a sample whose smallest value, 251, sits just above the limit, with a mean of 406 and a standard deviation of 115 thousand dollars. The likelihood-ratio test of the four slopes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">\chi^2 =</annotation></semantics></math> 292 on 4 degrees of freedom with p &lt; .001, shows that the predictors are jointly associated with the latent assets.</p>
+<p>The coefficient of <code>x1</code>, 55.7, says that in the whole population of households, those one unit apart in <code>x1</code>, with the same <code>x2</code> and income group, differ by about 55.7 thousand dollars in mean assets, the households below the firm’s minimum included. The scale, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">\sigma =</annotation></semantics></math> 154.82, is the standard deviation of assets among households with the same predictors in that whole population, a different quantity from the sample’s standard deviation of 115, which mixes the spread of the predictors with that of the error and is narrowed by the truncation.</p>
+<p><strong>The three marginal effects.</strong></p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Marginal Effects on the Mean in the Truncated Population, E(assets_k | assets_k > 250)">
+<table class="rm-table">
+<caption>
+Marginal Effects on the Mean in the Truncated Population, E(assets_k | assets_k &gt; 250)
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Effect
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+26.4
+</td>
+<td style="text-align:right;">
+2.39
+</td>
+<td style="text-align:right;">
+11.07
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+21.8
+</td>
+<td style="text-align:right;">
+31.1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−22.2
+</td>
+<td style="text-align:right;">
+1.80
+</td>
+<td style="text-align:right;">
+−12.32
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−25.8
+</td>
+<td style="text-align:right;">
+−18.7
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+25.4
+</td>
+<td style="text-align:right;">
+5.43
+</td>
+<td style="text-align:right;">
+4.67
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+14.7
+</td>
+<td style="text-align:right;">
+36.0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+37.4
+</td>
+<td style="text-align:right;">
+6.23
+</td>
+<td style="text-align:right;">
+6.01
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+25.2
+</td>
+<td style="text-align:right;">
+49.7
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Comparison of Marginal Effects">
+<table class="rm-table">
+<caption>
+Comparison of Marginal Effects
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Latent mean
+</th>
+<th style="text-align:right;">
+E(y | a &lt; y &lt; b)
+</th>
+<th style="text-align:right;">
+Pr(a &lt; y* &lt; b)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+55.7
+</td>
+<td style="text-align:right;">
+26.4
+</td>
+<td style="text-align:right;">
+0.1167
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−46.8
+</td>
+<td style="text-align:right;">
+−22.2
+</td>
+<td style="text-align:right;">
+−0.0981
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+55.5
+</td>
+<td style="text-align:right;">
+25.4
+</td>
+<td style="text-align:right;">
+0.1196
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+78.7
+</td>
+<td style="text-align:right;">
+37.4
+</td>
+<td style="text-align:right;">
+0.1654
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Predictive Margins">
+<table class="rm-table">
+<caption>
+Predictive Margins
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:left;">
+Scale
+</th>
+<th style="text-align:right;">
+Predicted value
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+f1: Low income
+</td>
+<td style="text-align:left;">
+E(assets_k*)
+</td>
+<td style="text-align:right;">
+274.689
+</td>
+<td style="text-align:right;">
+13.6275
+</td>
+<td style="text-align:right;">
+20.2
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+247.980
+</td>
+<td style="text-align:right;">
+301.399
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:left;">
+E(assets_k*)
+</td>
+<td style="text-align:right;">
+330.165
+</td>
+<td style="text-align:right;">
+12.0138
+</td>
+<td style="text-align:right;">
+27.5
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+306.619
+</td>
+<td style="text-align:right;">
+353.712
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:left;">
+E(assets_k*)
+</td>
+<td style="text-align:right;">
+353.384
+</td>
+<td style="text-align:right;">
+12.3275
+</td>
+<td style="text-align:right;">
+28.7
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+329.223
+</td>
+<td style="text-align:right;">
+377.546
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Low income
+</td>
+<td style="text-align:left;">
+E(assets_k | assets_k &gt; 250)
+</td>
+<td style="text-align:right;">
+388.219
+</td>
+<td style="text-align:right;">
+3.4583
+</td>
+<td style="text-align:right;">
+112.3
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+381.441
+</td>
+<td style="text-align:right;">
+394.997
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:left;">
+E(assets_k | assets_k &gt; 250)
+</td>
+<td style="text-align:right;">
+413.574
+</td>
+<td style="text-align:right;">
+4.1822
+</td>
+<td style="text-align:right;">
+98.9
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+405.377
+</td>
+<td style="text-align:right;">
+421.771
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:left;">
+E(assets_k | assets_k &gt; 250)
+</td>
+<td style="text-align:right;">
+425.667
+</td>
+<td style="text-align:right;">
+5.1831
+</td>
+<td style="text-align:right;">
+82.1
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+415.509
+</td>
+<td style="text-align:right;">
+435.826
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Low income
+</td>
+<td style="text-align:left;">
+Pr(assets_k* &gt; 250)
+</td>
+<td style="text-align:right;">
+0.556
+</td>
+<td style="text-align:right;">
+0.0322
+</td>
+<td style="text-align:right;">
+17.3
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.493
+</td>
+<td style="text-align:right;">
+0.619
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:left;">
+Pr(assets_k* &gt; 250)
+</td>
+<td style="text-align:right;">
+0.676
+</td>
+<td style="text-align:right;">
+0.0292
+</td>
+<td style="text-align:right;">
+23.2
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.619
+</td>
+<td style="text-align:right;">
+0.733
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:left;">
+Pr(assets_k* &gt; 250)
+</td>
+<td style="text-align:right;">
+0.722
+</td>
+<td style="text-align:right;">
+0.0286
+</td>
+<td style="text-align:right;">
+25.2
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.666
+</td>
+<td style="text-align:right;">
+0.778
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Among clients like those in the data, with assets above 250, the mean differs by 26.4 thousand dollars per unit of <code>x1</code>, less than half the coefficient: within the sample, part of the population’s difference is hidden, because the households that would fall below the minimum are missing from the data. The probability of being in the sample, of a household’s assets lying above 250, differs by 0.1167 per unit of <code>x1</code>, about 11.7 percentage points. The predictive margins of that probability, at each income level with the other predictors as in the data, rise from 0.556 for low income to 0.722 for high income, and the difference between the middle and the low level, 0.120, is the middle level’s marginal effect on that probability. The comparison table’s three columns answer three questions: for the population of households, the latent mean; for the firm’s clients, the mean in the truncated population; for which households have assets above the minimum, the probability. All of them are associations in these data, not the effects of changing <code>x1</code> or income.</p>
+<p>In the link test the square of the linear predictor has a coefficient of 0.000236 with p = .617: the test finds no sign of a missing term or a wrong form, which does not show that the form is right.</p>
+</section>
+<section id="sec-truncatedreg-limitations" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-truncatedreg-limitations"><span class="header-section-number">12.6</span> Limitations</h2>
+<p>With probability weights, AIC and BIC are not shown, since the log likelihood is then a pseudo-likelihood. The truncation limits are numbers set in the panel; limits that vary from row to row are not offered. The model assumes normal errors with a constant variance, on which its estimates depend; no model that relaxes them is offered. When the fitted model puts on average less than a tenth of the population within the truncation limits, a warning says that the estimates are imprecise and depend heavily on the normal model. jamovi’s importers can change the order of a factor’s levels: a CSV file’s text levels are sorted alphabetically, and a column of whole numbers set to Nominal may list its levels from highest to lowest. The reference level is the first level present among the rows used, which the coefficient table’s footnote names; check it, and reorder the levels in the variable’s setup if needed. For a factor outcome the same order sets Ordered Regression’s order of the categories, and it can change Binary Regression’s default event and Multinomial Regression’s default base outcome. A square, product or log computed as a new column of the data set is a variable of its own to the analysis, so the marginal effects, margins and tests of the original variable leave it out. Build squares and products in the Model section and logs and inverse hyperbolic sines in the Transformations list, which the analysis accounts for. A term holds at most two variables: a product of two variables, or a covariate’s square. The Model section’s builder can make a product of three variables or a higher power, but a model with such a term stops with a message that names the term, and a factor’s square stops with a message of its own. Probability weights need robust or clustered standard errors: with model-based standard errors the analysis stops. When an analysis is run from R with a formula for its terms (<code>modelTerms</code>), write an interaction with a colon, as in <code>~ x1 + x2 + x1:x2</code>: a formula written with an asterisk, such as <code>~ x1*x2</code>, silently loses the interaction.</p>
+<p>Truncated Regression does not offer tests of heteroskedasticity and normality. The link test is offered. No analysis of the module offers the following:</p>
+<ul>
+<li>survey designs with strata and primary sampling units</li>
+<li>frequency and analytic weights</li>
+<li>clustering on more than one variable</li>
+<li>bootstrap standard errors</li>
+<li>instrumental variables</li>
+</ul>
+<p>The <strong>Weights</strong> button on jamovi’s <strong>Data</strong> tab is ignored.</p>
+</section>
+<section id="sec-truncatedreg-messages" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-truncatedreg-messages"><span class="header-section-number">12.7</span> Messages</h2>
+<p>Truncated Regression can give the messages below, the shared features’ included. Each entry gives the message as jamovi shows it, with a description in italics where the message names a variable, a value or a count, then what it means and what to do.</p>
+<p><strong>Messages that stop the analysis:</strong></p>
+<ul>
+<li><span id="msg-limits_none"></span>“Set a lower truncation limit, an upper one or both. Without a limit the model is linear regression.” (Stops the analysis.) No limit is set: in Tobit Regression neither Lower limit nor Upper limit is ticked, so nothing is censored; in Truncated Regression neither Lower truncation limit nor Upper truncation limit is ticked, so nothing is truncated. Either way the model would be Linear Regression. Tick the limit, in Tobit Regression the value at which the outcome is recorded when it lies beyond it, in Truncated Regression the value at which units were selected into the sample, and set its value.</li>
+<li><span id="msg-limits_order"></span>“The lower limit (<em>a</em>) must be below the upper limit (<em>b</em>).” (Stops the analysis.) The lower limit is at or above the upper limit, so no value could lie between them. Check the two values under Limits, or under Truncation Limits in Truncated Regression. The lower one must be below the upper one.</li>
+<li><span id="msg-dep_not_numeric"></span>“The dependent variable ‘<em>the variable’s name</em>’ must be numeric.” (Stops the analysis.) The dependent variable holds text or categories rather than numbers. jamovi’s Dependent Variable box accepts only numeric variables here, so this usually comes from a call in R. In Fractional Regression the outcome must also lie between 0 and 1, and when its values are only 0 and 1 the message adds that Binary Regression fits it too; in Poisson and Negative Binomial Regression it must be a count, 0, 1, 2 and so on, or in Poisson Regression any value at or above 0.</li>
+<li><span id="msg-dep_constant"></span>“The dependent variable ‘<em>the variable’s name</em>’ takes only one value in the rows used, so the model cannot be estimated.” (Stops the analysis.) The dependent variable takes only one value in the rows used, so there is no variation to model and the analysis cannot be estimated. Check the outcome’s coding, or a filter that leaves only one value. (Linear Regression shows a constant outcome differently, as a Notice with the slopes omitted.)</li>
+<li><span id="msg-dep_beyond_truncation"></span>“<em>n</em> observations have values of ‘<em>the outcome</em>’ at or beyond a truncation limit (<em>the counts at each limit</em>).” (Stops the analysis.) Some values of the outcome lie at or beyond a truncation limit. A truncated sample holds only units strictly inside the limits, so it cannot contain them. Either the limit is wrong, or the data are not truncated there. If the units beyond the limit were recorded at the limit, the data are censored, and Tobit Regression is the model for them. The message gives how many values lie at or beyond each limit.</li>
+<li><span id="msg-perfect_fit"></span>“The values of ‘<em>the outcome</em>’ between the limits are an exact linear function of the predictors, so σ would be 0 and the model cannot be estimated.” (Stops the analysis.) The values the model sees exactly lie on a linear function of the predictors, so the estimate of σ would be 0 and the likelihood has no maximum. In Tobit Regression these are the values between the limits, with the censored rows on the right side of the function. In Truncated Regression it is every value of the outcome. In Interval Regression it is the exact values, with every other row’s bounds containing the function. This usually means that the outcome was computed from the predictors, or that a predictor duplicates it. Check the variables in the model.</li>
+<li><span id="msg-truncated_no_maximum"></span>“The values of ‘<em>the outcome</em>’ are more spread out than a truncated normal distribution allows, so the likelihood has no maximum (σ grows without bound) and the model cannot be estimated.” (Stops the analysis.) The values of the outcome are more spread out than any truncated normal distribution allows, given the predictors, so the likelihood keeps rising as σ grows without bound and has no maximum. The analysis checks this before fitting, with an exact condition, and in the rare case where that check cannot be completed, after the fit. It happens with heavy truncation and few rows, or when the values inside the limits are spread out away from the limit, more like an exponential or a uniform distribution than like the tail of a normal one. Check the truncation limit. With these data the normal model may not suit the outcome.</li>
+<li><span id="msg-maximum_near_boundary"></span>“The likelihood has a maximum, but it lies close to the boundary σ → ∞ (σ about <em>r</em> times the standard deviation of ‘<em>the outcome</em>’), and the estimates did not converge to the required precision after <em>n</em> iterations. …” (Stops the analysis.) The likelihood has a maximum, but it lies so close to the edge where σ grows without bound that the estimates did not reach the required precision within the iteration limit. The message gives σ at the stop as a multiple of the outcome’s standard deviation, or in Interval Regression of the bounds’ standard deviation, and the number of iterations. The data are almost as spread out as the model allows, so even a converged estimate would be very imprecise. In Truncated Regression, check the truncation limit and the model’s terms. In Interval Regression, where every row has a bound on one side only, bounds that vary more from row to row, or some rows with both bounds, carry more information on the spread.</li>
+<li><span id="msg-information_singular"></span>“The maximum exists, but its standard errors cannot be computed: the information matrix is singular at the estimate.” (Stops the analysis.) The maximum of the likelihood exists, but the information matrix, from which the standard errors come, cannot be inverted at the estimate, so no standard errors, tests or intervals can be computed. This happens when a coefficient is nearly unidentified, such as a factor level with a single row, or when the maximum lies close to the edge where σ grows without bound. Removing or combining sparse factor levels, or simplifying the model, usually helps.</li>
+<li><span id="msg-not_converged"></span>“The estimates did not converge after <em>n</em> iterations. Check for predictors that have very large values; rescaling them can help.” (Stops the analysis.) The iterative estimation did not reach a solution within its iteration limit, or found that the estimates are not unique. This usually means that some predictors nearly predict the outcome perfectly, or have very large values. In Tobit Regression the predictors may nearly predict censoring, and in Interval Regression which rows are open. In Truncated Regression, which has no censored rows, the message that the estimates are not unique points to predictors that are nearly collinear, or nearly constant, in the truncated sample. Rescaling such a predictor (income in thousands rather than in dollars, for example) or removing it often helps.</li>
+<li><span id="msg-cluster_missing"></span>“Clustered standard errors need a cluster variable. Choose one, or choose another type of standard errors.” (Stops the analysis.) Clustered standard errors are selected, but no cluster variable is given. Put the variable that identifies the clusters in the Cluster Variable box, or choose another type of standard errors.</li>
+<li><span id="msg-too_few_clusters"></span>“Clustered standard errors need at least two clusters in the estimation sample.” (Stops the analysis.) Clustered standard errors need at least two clusters among the rows used, and the rows used fall in only one. Check the cluster variable and any filter, or choose another type of standard errors.</li>
+<li><span id="msg-weights_se_not_allowed"></span>“Probability weights require Robust or Clustered standard errors.” (Stops the analysis.) Probability weights are in use with standard errors that the analysis does not compute with them. The model-based (or classical) formula treats the weighted fit as if the weights were part of the model, not the result of how the sample was drawn, so with probability weights the analysis accepts only the choices the message names: in Linear Regression, Robust (HC1) or Clustered (CR1), since Robust (HC3) is not computed with weights either; in Panel Regression, which has no robust choice, cluster-robust standard errors; in the other analyses, Robust or Clustered. The other choices stay in the panel, and choosing one with weights gives this message. Choose one of those named, or remove the weights.</li>
+<li><span id="msg-no_rows"></span>“There are no complete rows: every row has a missing value in at least one variable in the model.” (Stops the analysis.) No row can be used. Either every row has a missing value in at least one variable of the model, or, with probability weights, every complete row has a weight that is zero, negative or missing. Look for a variable that is empty, a filter that excludes every row, or a weight variable with the wrong values.</li>
+<li><span id="msg-too_few_observations"></span>“The model has <em>k</em> coefficients but only <em>n</em> complete rows, so it cannot be estimated.” (Stops the analysis.) The model has at least as many coefficients as complete rows, so it cannot be estimated: no degrees of freedom are left. The message gives both numbers. Use fewer predictors or factor levels, or find out why so many rows have missing values.</li>
+<li><span id="msg-log_domain"></span>“ln(<em>the covariate</em>) needs values above 0, but <em>n</em> rows used have <em>the covariate</em> at or below 0. Use the inverse hyperbolic sine (IHS), which accepts any value, or choose rows with <em>the covariate</em> above 0.” (Stops the analysis.) A covariate whose transformation is Log has a value at or below 0 in some rows used, where the logarithm is not defined. Choose IHS for that covariate in the Transformations list, which accepts any value, or keep only rows where it is above 0 with a filter. The message gives the number of such rows.</li>
+<li><span id="msg-term_repeated"></span>“The term <em>the term</em> is in the model twice. Remove one of them.” (Stops the analysis.) The same term appears twice in Model Terms: a main effect, a square, or a product of the same two variables in either order. That would put two identical columns in the model. Remove one of them from Model Terms.</li>
+<li><span id="msg-factor_square"></span>“<em>the factor</em> is a factor, so it has no square or higher power: a power above 1 applies to covariates only. Set its power to 1.” (Stops the analysis.) A factor was given a power above 1 in the Model Builder, which makes a term of the factor with itself. A square, or a higher power, is a term of a covariate only: a factor enters through its levels’ indicators, and the square of an indicator is the indicator itself. The analysis stops. Set the factor’s power back to 1.</li>
+<li><span id="msg-term_too_many"></span>“<em>the term</em> is a product of more than two variables, but a term holds at most two: a product of two variables, or a covariate’s square. Remove the term from the model.” (Stops the analysis.) A term holds more than two variables: a product of three or more variables, or a covariate given a power of 3 or more, both of which jamovi’s Model Builder can make. A term holds at most two variables, a product of two variables or a covariate’s square, so the analysis stops. The message names the term, a power written as a superscript. Remove the term from the model, or set the covariate’s power to 2 or less. The same holds for a term in the inflation equation’s Model Builder and in Vary across thresholds (terms).</li>
+<li><span id="msg-cme_value_unreadable"></span>“Under Marginal Effects, the moderator values must be numbers, but ‘<em>the value typed</em>’ is not one. Enter numbers separated by commas or spaces, or leave the box empty for the defaults.” (Stops the analysis.) Moderator values, under Marginal Effects, holds something that is not a number, such as a word or a misplaced character. Type numbers separated by commas or spaces, or empty the box to use the defaults: the moderator’s mean and one standard deviation either side, both values of a moderator with only two, or each level of a factor. With a factor as the Moderator the box is not read: the factor’s levels are always used, and whatever is typed there is ignored, with a Notice.</li>
+<li><span id="msg-mp_value_unreadable"></span>“Under Plots, the line values must be numbers, but ‘<em>the value typed</em>’ is not one. Enter numbers separated by commas or spaces, or leave the box empty for the defaults.” (Stops the analysis.) Line values, under Plots, holds something that is not a number. Type numbers separated by commas or spaces, or empty the box to draw lines at the mean of the Lines by covariate and one standard deviation either side, or at both its values when it has only two. For a covariate entered as ln(x), a value at or below 0 is left out with a Notice.</li>
+<li><span id="msg-cov_not_numeric"></span>“The covariate ‘<em>the covariate’s name</em>’ must be numeric. Move it to Factors if it is categorical.” (Stops the analysis.) A covariate holds text rather than numbers. jamovi’s Covariates box accepts only numeric variables, so this usually comes from a call in R. A categorical variable belongs in Factors.</li>
+<li><span id="msg-weights_not_numeric"></span>“The probability weight ‘<em>the weight variable’s name</em>’ must be numeric.” (Stops the analysis.) The probability weight variable holds text rather than numbers. Weights must be numeric. jamovi’s box accepts only numeric variables, so this usually comes from a call in R.</li>
+<li><span id="msg-variable_not_found"></span>“raidermetrics: variable_not_found” (Stops the analysis.) A variable named in the call is not in the data frame, often a misspelled name. It comes only from R: an analysis function such as ols() stops first with jmvcore’s own message (“Argument ‘covs’ contains ‘zz’ which is not present in the dataset”), and an estimator function such as ols_fit() stops with “raidermetrics: variable_not_found”. Check the name against names() of the data frame.</li>
+<li><span id="msg-variable_repeated"></span>“Each variable can appear only once in the model: <em>the variable’s name</em>.” (Stops the analysis.) The same variable is named twice among the dependent variable, the covariates and the factors (in Panel Regression also the Unit and Time variables). Each variable can enter the model once. In jamovi a variable moved into one box leaves the list of available variables, so this usually comes from a call in R.</li>
+<li><span id="msg-non_finite"></span>“The variable ‘<em>the variable’s name</em>’ contains infinite values.” (Stops the analysis.) A variable holds an infinite value. The analyses treat infinite values as missing before this check, with a Notice that names the variable and the number of rows, so this message is a safeguard and is not expected in practice.</li>
+<li><span id="msg-bad_argument"></span>“raidermetrics: bad_argument” (Stops the analysis.) Raised when an estimator function, such as ols_fit() or binreg_fit() (<a href="22-syntax-r.html#sec-syntax-estimators" class="quarto-xref"><span>Section 22.6</span></a>), is called from R with an argument of the wrong kind or value, such as a confidence level that is not between 0 and 100, or a type of standard errors the estimator does not have. The analysis functions, such as ols(), check their arguments first and stop with jmvcore’s own message instead, for example “ciWidth must be between 50 and 99.9 (is 40)”. jamovi’s options panel does not produce it: a term with more than two variables, which the Model Builder can make, stops with its own message (term_too_many), values typed in Moderator values for a factor moderator are ignored with a Notice (moderator_values_ignored), and a factor given a power of 2 stops with its own message (factor_square).</li>
+</ul>
+<p><strong>Notices and footnotes about the sample and the model:</strong></p>
+<ul>
+<li><span id="msg-rows_dropped"></span>“<em>n</em> rows were excluded because they have missing values.” (Shown with the results.) A Notice: rows with a missing value in any variable of the model were left out (listwise deletion), and the message gives their number. N in the Model Fit table counts the rows used. The cluster variable counts only when the standard errors are clustered, and the weight only when weights are in use; in Panel Regression the unit and the time variable always count.</li>
+<li><span id="msg-infinite_as_missing"></span>“<em>n</em> rows have an infinite value in ‘<em>the variable’s name</em>’ (for example ln(0) is −∞). They are treated as missing.” (Shown with the results.) A Notice: a variable holds infinite values (a computed ln(0), for example), which are treated as missing, so those rows are left out with the other rows that have missing values. The message names the variable and the number of rows. In Interval Regression’s bound variables, a lower bound of −∞ or an upper bound of +∞ is read as a missing bound, no bound on that side, and the row is left out only when both of its bounds are missing.</li>
+<li><span id="msg-negative_weights_dropped"></span>“<em>n</em> rows were excluded because their probability weights are negative.” (Shown with the results.) A warning Notice: rows whose probability weight is negative were left out, and the message gives their number. A negative weight has no meaning as a sampling weight, so check the weight variable.</li>
+<li><span id="msg-zero_weights_dropped"></span>“<em>n</em> rows were excluded because their probability weights are zero.” (Shown with the results.) A Notice: rows whose probability weight is 0 were left out, since they would carry no weight in the estimates. They are not counted in N.</li>
+<li><span id="msg-factor_single_level"></span>“<em>the factor</em> has only one level in the estimation sample, so it adds no coefficients.” (Shown with the results.) A warning Notice: a factor has only one level among the rows used, so there is no contrast to estimate and it adds no coefficients. The rest of the model is estimated.</li>
+<li><span id="msg-levels_absent"></span>“Levels of <em>the factor</em> with no observations in the estimation sample are shown as omitted: <em>the levels</em>.” (Shown with the results.) A warning Notice: some levels of a factor have no rows in the estimation sample, because of missing values or a filter. Their rows in the Coefficients table read “omitted”.</li>
+<li><span id="msg-reference_changed"></span>“The first level of <em>the factor</em> has no observations in the estimation sample, so <em>the next level</em> is the reference level.” (Shown with the results.) A Notice: the factor’s first level, normally the reference level, is not in the estimation sample (it has no rows there, or, in some analyses, it was left out because it predicts the outcome perfectly), so the next level present is the reference. The Coefficients table’s footnote names the reference level in use.</li>
+<li><span id="msg-collinear_omitted"></span>“Omitted because of perfect collinearity with earlier terms: <em>the terms</em>.” (Shown with the results.) A warning Notice: some terms are exact linear combinations of terms listed before them (a covariate that is the sum of two others, for example), so they cannot be estimated separately. They are dropped, read “omitted” in the Coefficients table, and the rest of the model is estimated.</li>
+<li><span id="msg-hierarchy"></span>“<em>the term</em> is in the model without the main effect of <em>the variable</em>. This is usually a mistake: the term’s coefficient then also carries <em>the variable</em>’s own effect. Add <em>the variable</em> unless you mean to leave it out.” (Shown with the results.) A product or square is in the model without the main effect of one of its variables. The product’s coefficient then also carries that variable’s own association with the outcome, so it no longer measures how one variable’s slope changes with the other. This is rarely intended. Add the main effect to Model Terms unless a design calls for leaving it out.</li>
+<li><span id="msg-term_variable_missing"></span>“<em>the term</em> was left out: <em>the variable</em> is not among the covariates or factors.” (Shown with the results.) A term in Model Terms names a variable that is no longer in Covariates or Factors, usually because the variable was moved out of its box after the term was built. The term is left out of the model. Put the variable back, or remove the term.</li>
+<li><span id="msg-cell_empty"></span>“<em>the covariate</em> is 0 in every row used with <em>the factor</em> = <em>the level</em>, so <em>the term</em> cannot be estimated. Omitted.” (Shown with the results.) A product needs its column to be other than 0 in some row used. For a product of two factors, no row used has the combination of levels named. For a product of a factor and a covariate, the level named does have rows, but the covariate is 0 in every one of them (for a log covariate, ln(x) is 0, so x is 1), as the message says. Either way the product’s column is 0 in every row used, so its coefficient cannot be estimated and is shown as omitted, with the footnote “Omitted: this term is 0 in every row used.” The rest of the model is estimated as usual, and any margin that would set rows into that combination is left blank.</li>
+<li><span id="msg-heavy_truncation"></span>“The fitted model puts on average only <em>p</em>% of the population within the truncation limits. With so little of the distribution observed, the estimates are imprecise and depend heavily on the normal model.” (Shown with the results.) A warning Notice. The fitted model puts on average less than 10% of the population inside the truncation limits, so the sample covers only a sliver of the distribution. The estimates then rest heavily on the normal model’s shape beyond the limits, which the data cannot check, and they are imprecise. The message gives the average percentage. Treat the coefficients with caution, the latent mean’s effects most of all.</li>
+<li><span id="msg-ll0_no_maximum"></span>“The model with the intercept only has no maximum here, so the likelihood-ratio test cannot be computed.” (Shown with the results.) A footnote of the Model Fit table. The model with the intercept only, against which the likelihood-ratio test compares the model, has no maximum on these data, although the full model has one, so the test’s cells are blank. The coefficients and their own tests are unaffected. Under robust or clustered standard errors, or with weights, the test is a Wald test, which needs no such model.</li>
+<li><span id="msg-ll0_not_converged"></span>“The model with the intercept only could not be fitted precisely enough (its maximum lies very close to σ → ∞), so the likelihood-ratio test cannot be computed.” (Shown with the results.) A footnote of the Model Fit table. The model with the intercept only has a maximum, but so close to the edge where σ grows without bound that it could not be fitted precisely, so the likelihood-ratio test of the slopes is blank. The coefficients and their own tests are unaffected.</li>
+<li><span id="msg-few_clusters"></span>“There are only <em>G</em> clusters. With fewer than 30 clusters, clustered standard errors can understate uncertainty, so treat the p-values and confidence intervals with caution.” (Shown with the results.) A warning Notice: there are fewer than 30 clusters. Cluster-robust standard errors rest on the number of clusters being large, and with few clusters they tend to be too small, so the p-values and confidence intervals can overstate precision.</li>
+<li><span id="msg-no_slopes"></span>“With no predictors there is no slope coefficient to test.” (Shown with the results.) A footnote of the Model Fit table: the model has no predictors, so there is no slope to test. The test’s statistic is shown as 0 on 0 degrees of freedom (Linear Regression’s F, and the likelihood-ratio χ² under Model-based standard errors) or left blank (a Wald test, under Robust or Clustered standard errors), and its p is blank.</li>
+<li><span id="msg-wald_unavailable_rank"></span>“The Wald test is not available: with <em>G</em> clusters the clustered variance matrix has rank <em>r</em>, less than the <em>k</em> coefficients, so the slopes cannot be tested jointly.” (Shown with the results.) A footnote of the Model Fit table: the Wald test of the slopes cannot be computed, because the robust or clustered variance matrix is not of full rank. With clustered standard errors this happens when there are no more clusters than coefficients, the intercept included: the clustered matrix has rank at most one less than the number of clusters. The coefficients’ own tests are still shown.</li>
+</ul>
+<p><strong>Notices and footnotes of the marginal effects, tests and elasticities:</strong></p>
+<ul>
+<li><span id="msg-cme_unused"></span>“Conditional marginal effects need a focal variable and a moderator from the model, different from each other.” (Shown with the results.) Conditional marginal effects are ticked, or an effect plot asked for, but the Focal variable and the Moderator are not both chosen from the variables in the model, or they are the same variable. Choose two different variables in the Focal variable and Moderator boxes under Marginal Effects. The table or plot appears once they are set. The margins plot gives its own message, “The margins plot needs a covariate of the model on the horizontal axis, and in Lines by a factor or another covariate of the model, or nothing.”, when the variable in Horizontal axis is not a covariate of the model, or the variable in Lines by is the same variable or is not in the model. Put a covariate of the model in Horizontal axis, and a different factor or covariate of the model, or nothing, in Lines by; the plot and its table are hidden until then.</li>
+<li><span id="msg-moderator_extrapolates"></span>“The values <em>v</em> lie outside the observed range of <em>the moderator</em> (<em>a</em> to <em>b</em>). Effects there extrapolate beyond the data.” (Shown with the results.) A value typed in Moderator values lies outside the range the moderator takes in the rows used. The effect there is computed from the model’s form, not from rows near that value, so it rests on the model being right beyond the data. Values inside the observed range rest on the data.</li>
+<li><span id="msg-moderator_values_ignored"></span>“<em>the moderator</em> is a factor, so its conditional effects are shown at each of its levels; the values in Moderator values are not used.” (Shown with the results.) A Notice. Conditional marginal effects are ticked with a factor as the Moderator, and something is typed in Moderator values. A factor moderator always uses its levels, so the box is not read: the conditional effects are shown at each level of the factor, as with the box empty. Empty the box to remove the Notice, or choose a covariate as the Moderator to use the values typed.</li>
+<li><span id="msg-moderator_value_dropped"></span>“The value <em>v</em> of <em>the moderator</em> is not above 0, so ln(<em>the moderator</em>) is not defined there. It is left out.” (Shown with the results.) The moderator enters the model as ln(x), and one of its values, typed or the default mean minus one standard deviation, is at or below 0, where the logarithm is not defined. That value is left out of the conditional effects, and the others are computed as usual. Type values above 0 to replace it.</li>
+<li><span id="msg-effect_not_identified"></span>“Some margins set rows into a combination of levels that is not identified. They are left blank.” (Shown with the results.) A margin or effect would set rows into a combination of factor levels that no row used has, such as a level absent from the sample or an empty cell of a product of factors. The model has no estimate for that combination, so the margin is left blank, with this note, and the others are computed as usual. In Panel Regression, under Fixed effects or First differences, a covariate that does not vary within units and enters a product has no coefficient of its own, so its own average and conditional effects are not identified and are left blank; the effect of the variable it interacts with, at each value of that covariate, is still estimated. In a plot, such points are left out, and a footnote of its table of plotted values says so.</li>
+<li><span id="msg-turning_point_none"></span>“Turning points need a covariate together with its square in the model.” (Shown with the results.) Turning points are ticked, but no covariate enters the model together with its square, so there is no turning point to compute. Add the square of a covariate in the Model section to see one.</li>
+<li><span id="msg-turning_point_depends"></span>“The turning point of <em>the covariate</em> depends on <em>the other variables</em>, because <em>the covariate</em> also enters <em>the other terms</em>; it is not shown.” (Shown with the results.) The covariate enters the model with its square and also in another term, such as a product with a second variable. Its turning point then depends on the value of that second variable, so no single turning point exists, and the row is not shown. Conditional marginal effects or the effect plot show how its effect changes instead.</li>
+<li><span id="msg-turning_point_outside"></span>“The turning point of <em>the covariate</em> (<em>t</em>) lies outside the observed range of <em>the covariate or its transformation</em>, <em>a</em> to <em>b</em>. It extrapolates beyond the data.” (Shown with the results.) The estimated turning point lies outside the range the covariate takes in the rows used. Within the data the curve only rises or only falls, and the turning point is a projection of the model’s quadratic form beyond the data. It describes the fitted curve, not an observed turn.</li>
+<li><span id="msg-turning_point_units_blank"></span>“The turning point of <em>the covariate</em> in units of <em>the covariate</em> is too large to compute (<em>ln or asinh</em>(<em>the covariate</em>) = <em>t</em>); it is shown on the <em>log or inverse hyperbolic sine</em> scale only.” (Shown with the results.) The covariate enters as ln(x) or asinh(x), and the turning point on that scale is too large to convert back to the covariate’s own units without overflowing. The turning point is shown on the transformed scale only. A value this large usually means the curve does not turn within any plausible range of the covariate.</li>
+<li><span id="msg-term_test_unavailable"></span>“The likelihood-ratio test of <em>the term</em> is not available: the model without it could not be estimated.” (Shown with the results.) A likelihood-ratio test compares the model with the model refitted without the term. That refit could not be completed, which is rare: removing a term cannot make another predictor predict the outcome perfectly when none does in the full model. The row is blank. The Wald test, under robust or clustered standard errors, does not need the refit.</li>
+<li><span id="msg-wald_rank"></span>“Not available: the variance of the tested coefficients is not of full rank.” (Shown with the results.) The test’s variance matrix of the tested coefficients is not of full rank, so the joint test cannot be formed. With clustered standard errors this happens when there are no more clusters than coefficients tested, or when a tested term does not vary within enough clusters. The row is blank. More clusters, or fewer coefficients in the term, make the test possible.</li>
+<li><span id="msg-elas_factors"></span>“Factors have no elasticity and are not listed.” (Shown with the results.) An elasticity is a percentage change for a percentage or one-unit change in a covariate, which a factor does not have, so factors are not listed in the elasticities table. With only factors in the model there is no table, and a Notice says so. A factor’s predictive margins describe how the prediction differs across its levels.</li>
+<li><span id="msg-elas_domain"></span>“Elasticities that divide by the prediction (ey/ex, ey/dx) are not shown: <em>n</em> predictions are at or below 0. dy/ex is shown.” (Shown with the results.) Two of the elasticities, ey/ex and ey/dx, divide by the prediction, and some rows have a predicted value at or below 0, where a percentage change of the prediction is not defined. Those two kinds are not shown, and dy/ex, which does not divide by the prediction, is. The message gives the number of such rows.</li>
+</ul>
+<p><strong>Footnotes of the link test:</strong></p>
+<ul>
+<li><span id="msg-link_fit_failed"></span>“The link test is not available: the model on the linear predictor and its square could not be estimated.” (Shown with the results.) A footnote of the link test: the test refits the model on its linear predictor and its square, and that fit could not be estimated, so the test is not available. The model’s own results are unaffected.</li>
+<li><span id="msg-diag_no_regressors"></span>“Not computed: the test needs at least one predictor.” (Shown with the results.) A footnote of a diagnostic test: the test needs at least one predictor, and the model has none.</li>
+</ul>
+<p><strong>Notices and footnotes of the plots:</strong></p>
+<ul>
+<li><span id="msg-grid_extrapolates"></span>“The range <em>a</em> to <em>b</em> extends beyond the observed values of <em>the covariate</em> (<em>c</em> to <em>d</em>). The curve there extrapolates beyond the data.” (Shown with the results.) The margins plot’s or effect plot’s Custom range, set in From and To, extends beyond the values the covariate takes in the rows used. The curve there is computed from the model’s form, not from rows near those values, so it rests on the model being right beyond the data. Rug of observed values shows where the data are.</li>
+<li><span id="msg-grid_log_domain"></span>“Points of the range at or below 0 are left out: ln(<em>the covariate</em>) is not defined there.” (Shown with the results.) The covariate on the plot’s horizontal axis enters the model as ln(x), and the Custom range includes values at or below 0, where the logarithm is not defined. Those points are left out of the curve and its table. A range starting above 0 avoids it.</li>
+<li><span id="msg-effect_band_pointwise"></span>“The band is pointwise: where it excludes zero, a test at that value of <em>the moderator</em> rejects a zero effect at the band’s level. …” (Shown with the results.) The effect plot’s band is a confidence interval at each point separately. Where it excludes zero, a test of a zero effect at that moderator value rejects at the band’s level. Points found by scanning the curve for such places overstate the evidence, since many values are tested at once, and the band does not cover the whole curve with the stated confidence, so it is not a test of the curve’s shape.</li>
+</ul>
+<p>Some messages have no code of their own. They say that the cluster variable is not used because the standard errors are not clustered; that a dependent variable set to Nominal or Ordinal was read through its numeric codes; that probability weights go in the <strong>Probability Weights</strong> box, when jamovi’s own weights are set; that predictive margins need a statistic ticked under Marginal Effects; that with no predictors there are no marginal effects, or with no factors no predictive margins; that the margins plot needs a covariate on its horizontal axis; and, in R only, that plotted values open as a new data set only in jamovi.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/11-tobitreg.html" class="pagination-link" aria-label="Tobit Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/13-intreg.html" class="pagination-link" aria-label="Interval Regression">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Diagnostics – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/19-plots.html" rel="next">
+<link href="../chapters/17-se-weights.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/18-diagnostics.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-diag-which" id="toc-sec-diag-which" class="nav-link active" data-scroll-target="#sec-diag-which"><span class="header-section-number">18.1</span> Which analysis has which test</a></li>
+  <li><a href="#sec-diag-reading" id="toc-sec-diag-reading" class="nav-link" data-scroll-target="#sec-diag-reading"><span class="header-section-number">18.2</span> Reading a test</a></li>
+  <li><a href="#sec-diag-het" id="toc-sec-diag-het" class="nav-link" data-scroll-target="#sec-diag-het"><span class="header-section-number">18.3</span> The variance of the errors</a></li>
+  <li><a href="#sec-diag-form" id="toc-sec-diag-form" class="nav-link" data-scroll-target="#sec-diag-form"><span class="header-section-number">18.4</span> The form of the mean</a></li>
+  <li><a href="#sec-diag-normality" id="toc-sec-diag-normality" class="nav-link" data-scroll-target="#sec-diag-normality"><span class="header-section-number">18.5</span> Normality</a></li>
+  <li><a href="#sec-diag-vif" id="toc-sec-diag-vif" class="nav-link" data-scroll-target="#sec-diag-vif"><span class="header-section-number">18.6</span> Collinearity</a></li>
+  <li><a href="#sec-diag-binary" id="toc-sec-diag-binary" class="nav-link" data-scroll-target="#sec-diag-binary"><span class="header-section-number">18.7</span> Fit and discrimination in Binary Regression</a></li>
+  <li><a href="#sec-diag-other" id="toc-sec-diag-other" class="nav-link" data-scroll-target="#sec-diag-other"><span class="header-section-number">18.8</span> Other checks of the model</a></li>
+  <li><a href="#sec-diag-notshown" id="toc-sec-diag-notshown" class="nav-link" data-scroll-target="#sec-diag-notshown"><span class="header-section-number">18.9</span> When a test is not shown</a></li>
+  <li><a href="#sec-diag-choosing" id="toc-sec-diag-choosing" class="nav-link" data-scroll-target="#sec-diag-choosing"><span class="header-section-number">18.10</span> Choosing among the tests</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/18-diagnostics.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-diagnostics" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Several analyses offer diagnostic tests, most of them in a <strong>Diagnostics</strong> section that starts closed, every test off until ticked. Each analysis chapter explains the tests of its analysis. This chapter compares them across the analyses: what each test’s null hypothesis is, what a rejection shows and what it does not, what it implies for the estimates as opposed to the standard errors, how to choose among the tests, and when a test is not shown.</p>
+<p>The examples use the bundled Simulated OLS data with Linear Regression, <code>y</code> on <code>x1</code>, <code>x2</code> and <code>f1</code>, and the Simulated binary data with the logit of Binary Regression’s chapter.</p>
+<section id="sec-diag-which" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-diag-which"><span class="header-section-number">18.1</span> Which analysis has which test</h2>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The diagnostic tests of each analysis">
+<table class="rm-table">
+<caption>
+The diagnostic tests of each analysis
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Analysis
+</th>
+<th style="text-align:left;">
+Tests
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Linear Regression
+</td>
+<td style="text-align:left;">
+Breusch–Pagan, White, variance inflation factors, RESET, skewness and kurtosis, Shapiro–Wilk; the residual and normal Q-Q plots
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Binary Regression
+</td>
+<td style="text-align:left;">
+area under the ROC curve and the ROC curve, Hosmer–Lemeshow, the link test
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ordered Regression
+</td>
+<td style="text-align:left;">
+the Brant test, the link test; the test of the proportional odds constraints in the generalized model
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Multinomial Regression
+</td>
+<td style="text-align:left;">
+the tests across outcomes (each predictor, combining outcomes); no Diagnostics section
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Fractional Regression
+</td>
+<td style="text-align:left;">
+the link test
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Poisson Regression
+</td>
+<td style="text-align:left;">
+goodness of fit, the link test; the plot of observed and predicted counts; the test of zero inflation
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Negative Binomial Regression
+</td>
+<td style="text-align:left;">
+the test of overdispersion, the link test, the score test for zero inflation; the counts plot; the test of zero inflation
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+the zero-inflated models
+</td>
+<td style="text-align:left;">
+the test of zero inflation; the counts plot
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tobit and Interval Regression
+</td>
+<td style="text-align:left;">
+the heteroskedasticity test, the normality test, the link test
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Truncated Regression
+</td>
+<td style="text-align:left;">
+the link test
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Panel Regression
+</td>
+<td style="text-align:left;">
+Wooldridge’s test for serial correlation, among the specification tests
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some gaps are deliberate. Multinomial Regression has no test of the independence of irrelevant alternatives, because simulation studies find that the usual tests of it perform poorly even in large samples (Cheng and Long 2007, <em>Sociological Methods &amp; Research</em> 35(4), 583–600). The link test needs a single linear predictor, so the multinomial and zero-inflated models, and the generalized ordered model when coefficients vary across thresholds, have none. Truncated Regression has no heteroskedasticity or normality test.</p>
+</section>
+<section id="sec-diag-reading" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="sec-diag-reading"><span class="header-section-number">18.2</span> Reading a test</h2>
+<p>Every test here has a <strong>null hypothesis</strong>: the assumption it checks, such as a constant error variance or normal errors. The p-value is the probability of a statistic at least as far from what the null predicts as the one observed, if the null were true. Four points hold for all of them:</p>
+<ul>
+<li><strong>A small p-value says that the data are hard to reconcile with the null</strong>, not how far from it they are, nor whether the departure matters. In a large sample a test can reject a departure too small to matter for anything the analysis reports.</li>
+<li><strong>A large p-value does not show that the assumption holds.</strong> A test may have little power against the departure present, especially in a small sample, or may not look at it at all.</li>
+<li><strong>A rejection names an assumption, not a remedy.</strong> Some tests react to more than one kind of departure. White’s test reacts to a variance that changes and to a mean that is wrong, and the link test to a wrong link and to omitted terms.</li>
+<li><strong>What a rejection implies depends on the analysis.</strong> In Linear Regression, a variance that changes affects only the standard errors, and robust standard errors already allow for it. In the Tobit family, the estimates themselves rely on normal errors of constant variance, so the same departure affects the coefficients and every effect computed from them.</li>
+</ul>
+<p><strong>Do not choose the standard errors by a test.</strong> The robust standard errors are the default in Linear Regression because they hold whether or not the variance changes. Testing first and switching to classical standard errors when the test does not reject makes the later inference depend on the pre-test, and the intervals then cover less often than they claim. The heteroskedasticity tests describe the data. They are not a step before the standard errors (<a href="17-se-weights.html#sec-se-choosing" class="quarto-xref"><span>Section 17.4</span></a>).</p>
+</section>
+<section id="sec-diag-het" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="sec-diag-het"><span class="header-section-number">18.3</span> The variance of the errors</h2>
+<p><strong>Breusch–Pagan</strong> (Linear Regression). Its null hypothesis is that the error variance does not change with the fitted values, or, with <strong>Breusch–Pagan variables</strong> set to <strong>Predictors</strong>, with the predictors. It is the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">nR^2</annotation></semantics></math> form, the regression of the squared residuals on those variables, which does not assume normal errors. <strong>White’s test</strong> (Linear Regression) regresses the squared residuals on the predictors, their squares and their products, so it can detect a variance that changes in more ways, and it also reacts to a mean that is wrong. A rejection of either says that the variance changes. It does not make the coefficients biased, and robust and clustered standard errors are valid either way.</p>
+<p><strong>The heteroskedasticity test</strong> of Tobit and Interval Regression has the null hypothesis that the latent error’s standard deviation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> is constant, against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>i</mi></msub><mo>=</mo><mi>σ</mi><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>z</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>γ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma_i = \sigma\exp(z_i^{\top}\gamma)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> the predictors. It is a likelihood-ratio test under model-based standard errors without weights, and a Wald test otherwise. Here a rejection matters for the estimates: unlike in Linear Regression, the Tobit model’s estimates are inconsistent when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> is not constant, and robust standard errors do not repair that.</p>
+<p><strong>The example.</strong> Linear Regression’s tests on <code>y</code> on <code>x1</code>, <code>x2</code> and <code>f1</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">seType =</span> <span class="st">"classical"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">bpTest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">whiteTest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">vif =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">reset =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">normTests =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Heteroskedasticity Tests (both Breusch–Pagan forms)">
+<table class="rm-table">
+<caption>
+Heteroskedasticity Tests (both Breusch–Pagan forms)
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Test
+</th>
+<th style="text-align:right;">
+χ²
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Breusch–Pagan, fitted values
+</td>
+<td style="text-align:right;">
+6.15
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+.013
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+White
+</td>
+<td style="text-align:right;">
+250.61
+</td>
+<td style="text-align:right;">
+11
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Breusch–Pagan, predictors
+</td>
+<td style="text-align:right;">
+15.91
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+.003
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Breusch–Pagan on the fitted values gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">\chi^2 =</annotation></semantics></math> 6.15 with p = .013, on the predictors 15.91 with p = .003, and White’s test 250.61 with p &lt; .001. The three tests ask about different shapes of the variance. White’s adds the squares of the predictors, and in these data the squared residuals grow with the square of <code>x1</code>’s distance from its mean, a pattern those squares capture directly, and the fitted values and the predictors in levels only in part. That is the same pattern that makes the robust standard error of <code>x1</code> larger than its classical one (<a href="17-se-weights.html#sec-se-example" class="quarto-xref"><span>Section 17.3</span></a>). Since the RESET test below finds no sign of a wrong mean, the variance is the likelier reason for White’s rejection here. None of this changes the coefficients, and the default robust standard errors already allow for it.</p>
+</section>
+<section id="sec-diag-form" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="sec-diag-form"><span class="header-section-number">18.4</span> The form of the mean</h2>
+<p><strong>RESET</strong> (Linear Regression) adds the second to fourth powers of the fitted values to the model and tests them together with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> test. Its null hypothesis is that the mean is linear in the model’s terms. A rejection suggests a missing term or a nonlinearity, but not which: it is a general check of functional form, not a test of any one alternative.</p>
+<p><strong>The link test</strong> (Binary, Ordered, Fractional, Poisson, Negative Binomial, Tobit, Truncated and Interval Regression) refits the model on its own linear predictor, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>η</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\hat\eta_i</annotation></semantics></math>, and its square, with the analysis’s standard errors, weights and limits. An exposure or offset is already in the linear predictor. Its null hypothesis is that the square’s coefficient is zero. A small p-value for the square suggests a link function that does not fit, or omitted terms, and like RESET it is a general check. The linear predictor’s own coefficient is close to 1 in a model that fits, and its test is not of interest.</p>
+<p>In both cases a rejection bears on the estimates, since a wrong mean makes the coefficients describe the wrong curve, while the standard errors may still describe the uncertainty of that wrong curve correctly.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="RESET">
+<table class="rm-table">
+<caption>
+RESET
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Test
+</th>
+<th style="text-align:right;">
+F
+</th>
+<th style="text-align:right;">
+df1
+</th>
+<th style="text-align:right;">
+df2
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+RESET
+</td>
+<td style="text-align:right;">
+0.743
+</td>
+<td style="text-align:right;">
+3
+</td>
+<td style="text-align:right;">
+1992
+</td>
+<td style="text-align:right;">
+.527
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>RESET gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">F =</annotation></semantics></math> 0.743 with p = .527: no sign that powers of the fitted values add to the model. It does not show that the mean is right, only that this check finds nothing.</p>
+</section>
+<section id="sec-diag-normality" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="sec-diag-normality"><span class="header-section-number">18.5</span> Normality</h2>
+<p><strong>Skewness and kurtosis</strong> and <strong>Shapiro–Wilk</strong> (Linear Regression, under <strong>Normality of the residuals</strong>) test the null hypothesis that the errors are normal, from the residuals. The first combines a test of the skewness and one of the kurtosis, each with its own p-value, into one <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> on 2 degrees of freedom, and needs at least 8 rows. Shapiro–Wilk compares the ordered residuals with the values a normal sample would have, and its p-value comes from Royston’s normal approximation, the algorithm of R’s <code>shapiro.test()</code>, which its author states for up to 5,000 rows; a footnote marks a model outside 4 to 2,000 rows, a more cautious range, since the approximation was first published for it, and gives the algorithm’s own range. The <strong>normal Q-Q plot</strong> shows the same comparison: the sorted residuals against normal quantiles, on a straight line if the residuals are normal.</p>
+<p>In Linear Regression, a rejection matters little in a large sample: inference on the coefficients does not rely on normal errors there, and the tests reject departures that do not matter. In a small sample the tests have little power, just when normality would matter more.</p>
+<p><strong>The normality test</strong> of Tobit and Interval Regression is a conditional-moment test of the latent error’s third and fourth moments (Pagan and Vella 1989, <em>Journal of Applied Econometrics</em> 4(S1), S29–S59; Skeels and Vella 1999, <em>Journal of Econometrics</em> 92(2), 275–294). Here the estimates themselves rely on normal errors, so a rejection bears on the coefficients and every effect, not only on the standard errors. Its p-value comes from a parametric bootstrap, by default 499 replicates with seed 12345, set beside the test, since the asymptotic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> p-value rejects too often in samples of ordinary size. The same seed and replicates always give the same p-value, and more replicates give a steadier one.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Normality of the Residuals">
+<table class="rm-table">
+<caption>
+Normality of the Residuals
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Test
+</th>
+<th style="text-align:right;">
+χ²
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+W
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p (skewness)
+</th>
+<th style="text-align:right;">
+p (kurtosis)
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Skewness and kurtosis
+</td>
+<td style="text-align:right;">
+91.8
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+.217
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shapiro–Wilk
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+0.977
+</td>
+<td style="text-align:right;">
+8.40
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both tests reject, p &lt; .001 and &lt; .001, and the separate p-values put the departure in the kurtosis (p &lt; .001) rather than the skewness (p = .217): the residuals have heavier or lighter tails than a normal distribution’s. With 2,000 rows, the coefficients’ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> tests and intervals do not rely on normal errors, so this rejection says something about the distribution of the errors, not about the reliability of the reported inference.</p>
+</section>
+<section id="sec-diag-vif" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="sec-diag-vif"><span class="header-section-number">18.6</span> Collinearity</h2>
+<p><strong>Variance inflation factors</strong> (Linear Regression) are not a test. Each column’s VIF, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1 - R^2_j)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_j</annotation></semantics></math> from regressing that column on the others, says how much its correlation with the other columns inflates its coefficient’s variance compared with uncorrelated columns. No cutoff is a test, and the cost of collinearity is already in the standard errors. Products, squares and the levels of a factor in a product have large VIFs by construction, since they are built from other columns, and a footnote says so. Centering the covariates of a product near their means lowers the VIFs of their main effects and of the product: the VIF of each main effect depends on where the other covariate is centered. Centering changes what the main effects’ coefficients mean, and with them their rows in the Coefficients table and in Tests of Model Terms; the fit, the product’s coefficient, the marginal effects, the margins and the tests of each variable stay as they were (<a href="15-terms.html#sec-terms-meaning" class="quarto-xref"><span>Section 15.3</span></a>).</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Variance Inflation Factors">
+<table class="rm-table">
+<caption>
+Variance Inflation Factors
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+VIF
+</th>
+<th style="text-align:right;">
+Tolerance
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+1.001
+</td>
+<td style="text-align:right;">
+0.999
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+1.001
+</td>
+<td style="text-align:right;">
+0.999
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+1.204
+</td>
+<td style="text-align:right;">
+0.831
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+1.204
+</td>
+<td style="text-align:right;">
+0.831
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mean VIF
+</td>
+<td style="text-align:right;">
+1.102
+</td>
+<td style="text-align:right;">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Here every VIF is close to 1: the covariates are nearly uncorrelated with each other and with <code>f1</code>, and the two levels of <code>f1</code>, at 1.204, are correlated only with each other, as the indicators of one factor are.</p>
+</section>
+<section id="sec-diag-binary" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="sec-diag-binary"><span class="header-section-number">18.7</span> Fit and discrimination in Binary Regression</h2>
+<p><strong>The area under the ROC curve</strong> is not a test of fit. It is the probability that a randomly chosen event gets a higher predicted probability than a randomly chosen non-event, ties counted one half, with DeLong’s standard error and an interval clipped to 0 and 1. A high area says that the model separates events from non-events, not that its probabilities are right: multiplying every predicted probability by one half would leave the area unchanged. <strong>The ROC curve</strong> draws the true positive rate against the false positive rate at every cutoff.</p>
+<p><strong>Hosmer–Lemeshow</strong> sorts the rows by their predicted probability into groups, 10 by default, and compares each group’s observed number of events with the sum of its predicted probabilities. Its null hypothesis is that the predicted probabilities match the observed event rates, and its statistic is a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> on the number of groups minus 2. Its result depends on the number of groups, and it has low power: a large p-value is weak evidence of fit.</p>
+<div class="rm-shot">
+<div id="fig-diagnostics-section" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Binary Regression with the Diagnostics section open and the area under the ROC curve with its SE, the Hosmer–Lemeshow test and the link test ticked; the results show the Hosmer–Lemeshow Test table and the Link Test table.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagnostics-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/diagnostics-section.svg" class="img-fluid figure-img" alt="Binary Regression with the Diagnostics section open and the area under the ROC curve with its SE, the Hosmer–Lemeshow test and the link test ticked; the results show the Hosmer–Lemeshow Test table and the Link Test table.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagnostics-section-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.1: The Diagnostics section of Binary Regression.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The <strong>Diagnostics</strong> section.</li>
+<li>The Hosmer–Lemeshow test.</li>
+<li>The link test.</li>
+</ol>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">binreg</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> ybin_f,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">eventLevel =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">rocArea =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">hlTest =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">linkTest =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Area Under the ROC Curve">
+<table class="rm-table">
+<caption>
+Area Under the ROC Curve
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Area
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+0.6650
+</td>
+<td style="text-align:right;">
+0.0131
+</td>
+<td style="text-align:right;">
+0.6393
+</td>
+<td style="text-align:right;">
+0.6906
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Hosmer–Lemeshow Test">
+<table class="rm-table">
+<caption>
+Hosmer–Lemeshow Test
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+χ²
+</th>
+<th style="text-align:right;">
+df
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Groups
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+8.18
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+.416
+</td>
+<td style="text-align:right;">
+10
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Link Test">
+<table class="rm-table">
+<caption>
+Link Test
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+z
+</th>
+<th style="text-align:right;">
+p
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Linear predictor
+</td>
+<td style="text-align:right;">
+0.9333
+</td>
+<td style="text-align:right;">
+0.193
+</td>
+<td style="text-align:right;">
+4.845
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Linear predictor²
+</td>
+<td style="text-align:right;">
+−0.0419
+</td>
+<td style="text-align:right;">
+0.109
+</td>
+<td style="text-align:right;">
+−0.386
+</td>
+<td style="text-align:right;">
+.700
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The area under the ROC curve, 0.665, says that a randomly chosen Yes gets the higher predicted probability than a randomly chosen No about 66 times in 100: the predictors separate the two outcomes only modestly. Hosmer–Lemeshow, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo></mrow><annotation encoding="application/x-tex">\chi^2 =</annotation></semantics></math> 8.18 on 8 degrees of freedom with p = .416, and the link test’s square, p = .700, find no sign that the probabilities or the link are off. The three answer different questions: a model can separate the outcomes poorly and still have well-calibrated probabilities, or separate them well with probabilities that are systematically too high. Here the separation is modest, and neither check of the probabilities finds a sign that they are off.</p>
+</section>
+<section id="sec-diag-other" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="sec-diag-other"><span class="header-section-number">18.8</span> Other checks of the model</h2>
+<p>Some analyses have checks of their own, explained in their chapters:</p>
+<ul>
+<li><strong>The Brant test</strong> (Ordered Regression) tests, predictor by predictor and overall, whether the proportional odds assumption holds, from binary logits at each threshold. It needs the logit link, model-based standard errors and no weights. A rejection suggests letting that predictor vary across thresholds, and the <strong>test of the proportional odds constraints</strong> of the generalized model compares the two models directly (<a href="06-ordreg.html#sec-ordreg-vary" class="quarto-xref"><span>Section 6.3.3</span></a>).</li>
+<li><strong>The overdispersion test</strong> (Negative Binomial Regression) tests <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha = 0</annotation></semantics></math>, that the counts’ variance equals their mean, on the boundary of the parameter space, so its p-value is half the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\chi^2(1)</annotation></semantics></math> tail. A rejection says that the Poisson model’s model-based standard errors would understate the uncertainty. Poisson Regression’s robust standard errors allow for overdispersion either way.</li>
+<li><strong>Goodness of fit</strong> (Poisson Regression), the deviance and Pearson tests, checks the Poisson assumption that the variance of the count given the predictors equals its mean. A rejection says that the counts vary more, or less, than that, which robust standard errors already allow for, or that the mean is wrong.</li>
+<li><strong>The zero-inflation tests</strong> (Poisson and Negative Binomial Regression) compare the model with and without zero inflation, and the <strong>score test</strong> of Negative Binomial Regression asks whether the zeros depart from what the model without zero inflation predicts, more of them or fewer, without fitting the zero-inflated model. Excess zeros against a Poisson model can also be overdispersion.</li>
+<li><strong>Wooldridge’s test for serial correlation</strong> (Panel Regression, among the specification tests) has the null hypothesis of no first-order serial correlation in the idiosyncratic errors, from the regression in first differences, with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>G</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(1, G - 1)</annotation></semantics></math> statistic, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> the units used. It is computed whatever the estimator. The default cluster-robust standard errors are valid whether or not there is serial correlation, so a rejection says that model-based standard errors would misstate the uncertainty.</li>
+<li><strong>The Hausman, Mundlak, Breusch–Pagan LM and unit-effects tests</strong> (Panel Regression) compare the panel estimators, which <a href="14-panelreg.html#sec-panelreg-panel" class="quarto-xref"><span>Section 14.3</span></a> explains.</li>
+</ul>
+</section>
+<section id="sec-diag-notshown" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="sec-diag-notshown"><span class="header-section-number">18.9</span> When a test is not shown</h2>
+<p>Some tests assume independent rows or a true likelihood, and are not shown when the analysis has neither, each with a footnote:</p>
+<ul>
+<li><strong>With probability weights:</strong> Breusch–Pagan, White, both normality tests and the normal Q-Q plot, the Tobit family’s normality test, Hosmer–Lemeshow, the ROC area and curve, and Wooldridge’s test. The variance inflation factors, RESET, the link test and the Tobit family’s heteroskedasticity test are computed with the weights.</li>
+<li><strong>Under clustered standard errors:</strong> Breusch–Pagan, White and the Tobit family’s normality test, which assume independent rows. The other tests are computed, the link test with the clustered standard errors.</li>
+<li><strong>Under robust standard errors,</strong> Breusch–Pagan and White are shown, with the values of the classical fit, since they describe the residuals, not the standard errors.</li>
+</ul>
+<p>A test that needs an auxiliary fit, such as the refit of the link test or of the heteroskedasticity test, leaves only its own row blank, with a footnote, when that fit fails. The rest of the analysis is shown.</p>
+</section>
+<section id="sec-diag-choosing" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="sec-diag-choosing"><span class="header-section-number">18.10</span> Choosing among the tests</h2>
+<p>The tests are descriptions of the data under the model, not a sequence of gates. A few principles follow from what each one checks:</p>
+<ul>
+<li>Choose the standard errors by the design (<a href="17-se-weights.html#sec-se-choosing" class="quarto-xref"><span>Section 17.4</span></a>), not by a heteroskedasticity test.</li>
+<li>Give most attention to the tests that bear on the estimates in the analysis at hand: the form of the mean everywhere (RESET, the link test), and in the Tobit family the heteroskedasticity and normality tests too.</li>
+<li>Read a rejection together with the size of what it detects: in a large sample, look at the plots (the residuals against the fitted values, the normal Q-Q plot, the observed and predicted counts) to see whether the departure is large enough to matter.</li>
+<li>Read a non-rejection as the absence of evidence from that check, not as evidence that the model is right.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-se-weights.html" class="pagination-link" aria-label="Standard errors and weights">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/19-plots.html" class="pagination-link" aria-label="Plots">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

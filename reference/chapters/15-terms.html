@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Interactions, squares, logs and IHS – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/16-margins.html" rel="next">
+<link href="../chapters/14-panelreg.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/15-terms.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-terms-builder" id="toc-sec-terms-builder" class="nav-link active" data-scroll-target="#sec-terms-builder"><span class="header-section-number">15.1</span> The Model Builder in depth</a>
+  <ul class="collapse">
+  <li><a href="#an-interaction" id="toc-an-interaction" class="nav-link" data-scroll-target="#an-interaction"><span class="header-section-number">15.1.1</span> An interaction</a></li>
+  <li><a href="#a-square" id="toc-a-square" class="nav-link" data-scroll-target="#a-square"><span class="header-section-number">15.1.2</span> A square</a></li>
+  <li><a href="#removing-a-term-and-the-order-of-terms" id="toc-removing-a-term-and-the-order-of-terms" class="nav-link" data-scroll-target="#removing-a-term-and-the-order-of-terms"><span class="header-section-number">15.1.3</span> Removing a term, and the order of terms</a></li>
+  <li><a href="#sec-terms-defect" id="toc-sec-terms-defect" class="nav-link" data-scroll-target="#sec-terms-defect"><span class="header-section-number">15.1.4</span> The square after a product: a defect of jamovi’s Model Builder</a></li>
+  </ul></li>
+  <li><a href="#sec-terms-labels" id="toc-sec-terms-labels" class="nav-link" data-scroll-target="#sec-terms-labels"><span class="header-section-number">15.2</span> How the labels read</a></li>
+  <li><a href="#sec-terms-meaning" id="toc-sec-terms-meaning" class="nav-link" data-scroll-target="#sec-terms-meaning"><span class="header-section-number">15.3</span> What terms do to the coefficients and the effects</a>
+  <ul class="collapse">
+  <li><a href="#a-product-of-two-covariates" id="toc-a-product-of-two-covariates" class="nav-link" data-scroll-target="#a-product-of-two-covariates"><span class="header-section-number">15.3.1</span> A product of two covariates</a></li>
+  <li><a href="#a-factor-and-a-covariate" id="toc-a-factor-and-a-covariate" class="nav-link" data-scroll-target="#a-factor-and-a-covariate"><span class="header-section-number">15.3.2</span> A factor and a covariate</a></li>
+  <li><a href="#a-square-1" id="toc-a-square-1" class="nav-link" data-scroll-target="#a-square-1"><span class="header-section-number">15.3.3</span> A square</a></li>
+  <li><a href="#a-term-without-its-main-effect-and-an-empty-cell" id="toc-a-term-without-its-main-effect-and-an-empty-cell" class="nav-link" data-scroll-target="#a-term-without-its-main-effect-and-an-empty-cell"><span class="header-section-number">15.3.4</span> A term without its main effect, and an empty cell</a></li>
+  <li><a href="#why-the-terms-must-be-built-here" id="toc-why-the-terms-must-be-built-here" class="nav-link" data-scroll-target="#why-the-terms-must-be-built-here"><span class="header-section-number">15.3.5</span> Why the terms must be built here</a></li>
+  </ul></li>
+  <li><a href="#sec-terms-log-ihs" id="toc-sec-terms-log-ihs" class="nav-link" data-scroll-target="#sec-terms-log-ihs"><span class="header-section-number">15.4</span> Logs and the inverse hyperbolic sine</a></li>
+  <li><a href="#sec-terms-outcomes" id="toc-sec-terms-outcomes" class="nav-link" data-scroll-target="#sec-terms-outcomes"><span class="header-section-number">15.5</span> Outcomes with zeros or negative values</a></li>
+  <li><a href="#sec-terms-compared" id="toc-sec-terms-compared" class="nav-link" data-scroll-target="#sec-terms-compared"><span class="header-section-number">15.6</span> How terms enter each analysis</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/15-terms.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-terms" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The <strong>Model</strong> section of every analysis builds the model’s terms: products of two variables (interactions), squares of covariates, and the logarithm or the inverse hyperbolic sine (IHS) of a covariate. Each analysis chapter explains the section in full for its analysis. This chapter goes further: how the Model Builder works step by step, how the terms read in the tables, a defect of jamovi’s Model Builder and its workaround, how to choose between a log and the IHS, what to do with an outcome that has zeros or negative values, and how terms enter each of the eleven analyses. Nothing in it is needed to run an analysis.</p>
+<p>The examples use the bundled Simulated OLS data and Linear Regression, <code>y</code> on <code>x1</code>, <code>x2</code> and <code>f1</code> with the default robust (HC1) standard errors, because in a linear model a term’s coefficient can be read directly. <a href="#sec-terms-compared" class="quarto-xref"><span>Section 15.6</span></a> says what changes in the other analyses.</p>
+<section id="sec-terms-builder" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-terms-builder"><span class="header-section-number">15.1</span> The Model Builder in depth</h2>
+<p>The Model section sits below the variable boxes and is open when an analysis starts. It has three parts:</p>
+<ul>
+<li><strong>Predictors</strong>, on the left, lists the variables in the Covariates and Factors boxes. A selected predictor shows a small number box, its power, which is 1 unless changed. Only a covariate’s power can usefully be raised: a factor has no square.</li>
+<li><strong>Model Terms</strong>, on the right, lists the terms the model is fitted with. When a variable enters the Covariates or Factors box, its main effect is added here, so a model of main effects only needs nothing in this section.</li>
+<li>The transformations list, below the two lists and headed <strong>Covariate</strong> and <strong>Transformation</strong>, has one row per covariate, with a menu set to <strong>None</strong>, <strong>Log</strong> or <strong>IHS</strong>.</li>
+</ul>
+<p>Between Predictors and Model Terms are two buttons. The upper one moves the selected variables as main effects. The lower one has a menu, with <strong>Interaction</strong> among its choices.</p>
+<section id="an-interaction" class="level3" data-number="15.1.1">
+<h3 data-number="15.1.1" class="anchored" data-anchor-id="an-interaction"><span class="header-section-number">15.1.1</span> An interaction</h3>
+<p>To add the product of two variables, select the first in Predictors, hold Ctrl and select the second, then choose <strong>Interaction</strong> from the lower button’s menu. The term appears at the end of Model Terms as the two names joined by a star, and in the results as the two labels joined by a multiplication sign. Interactions are of two variables only.</p>
+<div class="rm-shot">
+<div id="fig-terms-interaction" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel with the Model section open: the Predictors list on the left and the Model Terms box holding x1, x2, f1 and the interaction x1 by f1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-interaction.svg" class="img-fluid figure-img" alt="The Linear Regression options panel with the Model section open: the Predictors list on the left and the Model Terms box holding x1, x2, f1 and the interaction x1 by f1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: An interaction of x1 and f1, built in the Model section.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The predictors; select two, then choose <strong>Interaction</strong> from the arrow’s menu.</li>
+<li>The model’s terms, the interaction last.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-terms-interaction-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table of y on x1, x2, f1 and the interaction of x1 and f1, whose last two rows are the interaction's, one for each non-reference level of f1, with the table's footnotes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-interaction-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-interaction-results.svg" class="img-fluid figure-img" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table of y on x1, x2, f1 and the interaction of x1 and f1, whose last two rows are the interaction's, one for each non-reference level of f1, with the table's footnotes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-interaction-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: The Coefficients table with the interaction’s two rows.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>One coefficient of the interaction per non-reference level of f1.</li>
+</ol>
+</div>
+</div>
+<p>How many coefficients a product adds depends on its variables:</p>
+<ul>
+<li>two covariates give one column, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1 x_2</annotation></semantics></math>, and one coefficient;</li>
+<li>a factor and a covariate give one column for each level of the factor other than its reference level, each the covariate times that level’s indicator. With <code>f1</code>, whose reference level is Low income, the product <code>x1</code> × <code>f1</code> adds the two rows of the screenshot, <strong>x1 × f1: Middle income</strong> and <strong>x1 × f1: High income</strong>;</li>
+<li>two factors give one column for each pair of levels that are not reference levels, with the first factor’s levels varying slowest.</li>
+</ul>
+</section>
+<section id="a-square" class="level3" data-number="15.1.2">
+<h3 data-number="15.1.2" class="anchored" data-anchor-id="a-square"><span class="header-section-number">15.1.2</span> A square</h3>
+<p>To add the square of a covariate, select it in Predictors, raise its power box to 2, and move it to Model Terms with the upper button, or with <strong>Main Effects</strong> in the lower button’s menu. The term appears as the variable with a raised 2, in Model Terms and in the results.</p>
+<div class="rm-shot">
+<div id="fig-terms-square" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel with the Model section open and the square of x2 added to the Model Terms box, and x2's power box back at 1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-square.svg" class="img-fluid figure-img" alt="The Linear Regression options panel with the Model section open and the square of x2 added to the Model Terms box, and x2's power box back at 1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: A square of x2, added with the power box, which was then set back to 1.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>x2², added through the power box.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-terms-square-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table of y on x1, x2, f1 and the square of x2, with a row for x2 squared and the table's footnotes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-square-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-square-results.svg" class="img-fluid figure-img" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table of y on x1, x2, f1 and the square of x2, with a row for x2 squared and the table's footnotes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-square-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.4: The Coefficients table with the row of x2 squared.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The squared term’s coefficient.</li>
+</ol>
+</div>
+</div>
+<p>The power box keeps its value after the square is added. Set it back to 1 before building an interaction of the same variable.</p>
+</section>
+<section id="removing-a-term-and-the-order-of-terms" class="level3" data-number="15.1.3">
+<h3 data-number="15.1.3" class="anchored" data-anchor-id="removing-a-term-and-the-order-of-terms"><span class="header-section-number">15.1.3</span> Removing a term, and the order of terms</h3>
+<p>To remove a term, select it in Model Terms and move it out with the arrow button, which points back toward Predictors while a term is selected. Removing a variable from the Covariates or Factors box removes every term that contains it. A term whose variable is not in the Covariates or Factors box, which can happen in a call written in R, is left out with a Notice.</p>
+<p>The rows of the results follow a fixed order, whatever the order of Model Terms: the intercept, then the main effects, covariates before factors, each in the order of its box, then the products and squares in the order they were added. So the main effects always lead, in the same order as in a model without terms.</p>
+</section>
+<section id="sec-terms-defect" class="level3" data-number="15.1.4">
+<h3 data-number="15.1.4" class="anchored" data-anchor-id="sec-terms-defect"><span class="header-section-number">15.1.4</span> The square after a product: a defect of jamovi’s Model Builder</h3>
+<p>In jamovi 2.7.41 and 28.14, the Model Builder refuses a square without any message once a product with the same variable in second place is in Model Terms. With <code>x1</code> ✻ <code>x2</code> in the list, moving <code>x2</code> with its power at 2 adds nothing, while the square of <code>x1</code> can still be added. The same happens in every analysis, and in the inflation equation’s Model Builder of the zero-inflated count models. The defect is in jamovi’s Model Builder, not in the module, and there are two ways around it:</p>
+<ul>
+<li>add the square before the product; or</li>
+<li>when building the product, select first the variable whose square is wanted, so that the product reads <code>x2</code> ✻ <code>x1</code>.</li>
+</ul>
+<p>The order of the two variables in a product changes nothing in the model or its results.</p>
+</section>
+</section>
+<section id="sec-terms-labels" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-terms-labels"><span class="header-section-number">15.2</span> How the labels read</h2>
+<p>The tables label each column of the model from its variables, so that a product’s label repeats the labels of its main effects:</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The labels of the model's columns">
+<table class="rm-table">
+<caption>
+The labels of the model’s columns
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Label in the tables
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+a covariate
+</td>
+<td style="text-align:left;">
+x1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+a factor level
+</td>
+<td style="text-align:left;">
+f1: High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+covariate × covariate
+</td>
+<td style="text-align:left;">
+x1 × x2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+covariate × factor level
+</td>
+<td style="text-align:left;">
+x1 × f1: High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+factor level × factor level
+</td>
+<td style="text-align:left;">
+f1: High income × f2: B
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+a square
+</td>
+<td style="text-align:left;">
+x2²
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+a log or IHS covariate
+</td>
+<td style="text-align:left;">
+ln(income), asinh(x1)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+the square of a log covariate
+</td>
+<td style="text-align:left;">
+ln(income)²
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The tables of effects and margins and <strong>Tests of Each Variable</strong> do not use these column labels. They have one row per variable, or per factor level, because they answer questions about variables, not about columns (<a href="#sec-terms-meaning" class="quarto-xref"><span>Section 15.3</span></a>). <strong>Tests of Model Terms</strong> has one row per term and the <strong>Turning Points</strong> table one row per square, each labeled as above.</p>
+</section>
+<section id="sec-terms-meaning" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-terms-meaning"><span class="header-section-number">15.3</span> What terms do to the coefficients and the effects</h2>
+<section id="a-product-of-two-covariates" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="a-product-of-two-covariates"><span class="header-section-number">15.3.1</span> A product of two covariates</h3>
+<p>With a product of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>, the linear model of the outcome is</p>
+<p><span alt="The expected value of y sub i given x sub i equals beta 0 plus beta 1 times x 1 i plus beta 2 times x 2 i plus beta 1 2 times x 1 i times x 2 i, plus the other terms."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>12</mn></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>+</mo><mi>…</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E(y_i \mid x_i) = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \beta_{12}\, x_{1i} x_{2i} + \dots ,
+</annotation></semantics></math></span></p>
+<p>so the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>, the difference in the expected outcome between rows one unit apart in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>12</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\beta_1 + \beta_{12} x_2</annotation></semantics></math>. It depends on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>. Three readings follow:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>12</mn></msub><annotation encoding="application/x-tex">\beta_{12}</annotation></semantics></math> is the difference in the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> between rows one unit apart in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>, and, by symmetry, the difference in the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> between rows one unit apart in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\beta_1</annotation></semantics></math> is the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_2 = 0</annotation></semantics></math>, which may lie far from the data. It is not the average slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>;</li>
+<li>the average slope, over the rows, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>12</mn></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\beta_1 + \beta_{12}\bar x_2</annotation></semantics></math>, which is what the <strong>Average marginal effects</strong> table reports for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> (<a href="16-margins.html" class="quarto-xref"><span>Chapter 16</span></a>).</li>
+</ul>
+<p><strong>Centering.</strong> Covariates are used as they are, and nothing is centered for you. Centering <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> before the product, for example as <code>x2 - 30</code> computed in jamovi, changes what <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\beta_1</annotation></semantics></math> means, the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">x_2 = 30</annotation></semantics></math>, and so changes the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> and the intercept, with their standard errors, tests and intervals, and the row of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> in <strong>Tests of Model Terms</strong>. The elasticities of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>, which multiply by its values, change too. It leaves the fit, the product’s coefficient, every average and conditional marginal effect, every margin and every test of each variable as they were.</p>
+</section>
+<section id="a-factor-and-a-covariate" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="a-factor-and-a-covariate"><span class="header-section-number">15.3.2</span> A factor and a covariate</h3>
+<p>The product of a covariate and a factor lets the covariate’s slope differ across the factor’s levels. In the first example, <code>y</code> on <code>x1</code>, <code>x2</code>, <code>f1</code> and <code>x1</code> × <code>f1</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">modelTerms =</span> <span class="sc">~</span> x1 <span class="sc">+</span> x2 <span class="sc">+</span> f1 <span class="sc">+</span> x1<span class="sc">:</span>f1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients, with the product of x1 and f1">
+<table class="rm-table">
+<caption>
+Coefficients, with the product of x1 and f1
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.95904
+</td>
+<td style="text-align:right;">
+0.0526
+</td>
+<td style="text-align:right;">
+18.2182
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.856
+</td>
+<td style="text-align:right;">
+1.0623
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.55476
+</td>
+<td style="text-align:right;">
+0.0741
+</td>
+<td style="text-align:right;">
+7.4863
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.409
+</td>
+<td style="text-align:right;">
+0.7001
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.25867
+</td>
+<td style="text-align:right;">
+0.0247
+</td>
+<td style="text-align:right;">
+−10.4582
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.307
+</td>
+<td style="text-align:right;">
+−0.2102
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.36029
+</td>
+<td style="text-align:right;">
+0.0775
+</td>
+<td style="text-align:right;">
+4.6502
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.208
+</td>
+<td style="text-align:right;">
+0.5122
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.76728
+</td>
+<td style="text-align:right;">
+0.0904
+</td>
+<td style="text-align:right;">
+8.4849
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.590
+</td>
+<td style="text-align:right;">
+0.9446
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1 × f1: Middle income
+</td>
+<td style="text-align:right;">
+−0.15569
+</td>
+<td style="text-align:right;">
+0.1109
+</td>
+<td style="text-align:right;">
+−1.4038
+</td>
+<td style="text-align:right;">
+.161
+</td>
+<td style="text-align:right;">
+−0.373
+</td>
+<td style="text-align:right;">
+0.0618
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1 × f1: High income
+</td>
+<td style="text-align:right;">
+−0.00273
+</td>
+<td style="text-align:right;">
+0.1226
+</td>
+<td style="text-align:right;">
+−0.0223
+</td>
+<td style="text-align:right;">
+.982
+</td>
+<td style="text-align:right;">
+−0.243
+</td>
+<td style="text-align:right;">
+0.2378
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The coefficient of <code>x1</code>, 0.555, is its slope at the reference level, Low income. Each product’s coefficient is the difference between that level’s slope and the reference level’s, so the slope of <code>x1</code> is 0.555 at Low income, 0.399 at Middle income and 0.552 at High income. The two differences, −0.156 (p = .161) and −0.003 (p = .982), are each small next to their standard errors: the data are consistent with the same slope at every level, and they do not show that the slopes are equal. <strong>Tests of each term</strong>, in the Tests section, tests the two products together, and <strong>Conditional marginal effects</strong> gives the slope at each level with its own standard error (<a href="16-margins.html" class="quarto-xref"><span>Chapter 16</span></a>).</p>
+<p>The coefficients of the levels change meaning too. With the product in the model, <strong>f1: High income</strong> is the difference in the expected outcome between High and Low income at <code>x1</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>, not on average.</p>
+</section>
+<section id="a-square-1" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="a-square-1"><span class="header-section-number">15.3.3</span> A square</h3>
+<p>A square lets a covariate’s slope change with the covariate itself. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>, the slope of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>β</mi><mn>2</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\beta_1 + 2\beta_2 x</annotation></semantics></math>, which rises or falls along <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and the expected outcome has a turning point, a maximum or a minimum, at</p>
+<p><span alt="x star equals minus beta 1 over 2 beta 2."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mi>−</mi><mfrac><msub><mi>β</mi><mn>1</mn></msub><mrow><mn>2</mn><msub><mi>β</mi><mn>2</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x^{*} = -\frac{\beta_1}{2\beta_2} .
+</annotation></semantics></math></span></p>
+<p>In the second example, <code>y</code> on <code>x1</code>, <code>x2</code>, <code>f1</code> and the square of <code>x2</code>, with the average marginal effects and the turning points ticked:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ame =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">modelTerms =</span> <span class="sc">~</span> x1 <span class="sc">+</span> x2 <span class="sc">+</span> f1 <span class="sc">+</span> <span class="fu">I</span>(x2<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">turningPoints =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients, with the square of x2">
+<table class="rm-table">
+<caption>
+Coefficients, with the square of x2
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.94262
+</td>
+<td style="text-align:right;">
+0.0587
+</td>
+<td style="text-align:right;">
+16.057
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.8275
+</td>
+<td style="text-align:right;">
+1.0578
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.49885
+</td>
+<td style="text-align:right;">
+0.0481
+</td>
+<td style="text-align:right;">
+10.374
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.4045
+</td>
+<td style="text-align:right;">
+0.5932
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.25305
+</td>
+<td style="text-align:right;">
+0.0250
+</td>
+<td style="text-align:right;">
+−10.136
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.3020
+</td>
+<td style="text-align:right;">
+−0.2041
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.36621
+</td>
+<td style="text-align:right;">
+0.0779
+</td>
+<td style="text-align:right;">
+4.702
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.2135
+</td>
+<td style="text-align:right;">
+0.5190
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.76509
+</td>
+<td style="text-align:right;">
+0.0912
+</td>
+<td style="text-align:right;">
+8.390
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.5863
+</td>
+<td style="text-align:right;">
+0.9439
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2²
+</td>
+<td style="text-align:right;">
+0.00816
+</td>
+<td style="text-align:right;">
+0.0122
+</td>
+<td style="text-align:right;">
+0.669
+</td>
+<td style="text-align:right;">
+.503
+</td>
+<td style="text-align:right;">
+−0.0158
+</td>
+<td style="text-align:right;">
+0.0321
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Average Marginal Effects">
+<table class="rm-table">
+<caption>
+Average Marginal Effects
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Effect
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.499
+</td>
+<td style="text-align:right;">
+0.0481
+</td>
+<td style="text-align:right;">
+10.37
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.405
+</td>
+<td style="text-align:right;">
+0.593
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.256
+</td>
+<td style="text-align:right;">
+0.0246
+</td>
+<td style="text-align:right;">
+−10.42
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.304
+</td>
+<td style="text-align:right;">
+−0.208
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.366
+</td>
+<td style="text-align:right;">
+0.0779
+</td>
+<td style="text-align:right;">
+4.70
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.213
+</td>
+<td style="text-align:right;">
+0.519
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.765
+</td>
+<td style="text-align:right;">
+0.0912
+</td>
+<td style="text-align:right;">
+8.39
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.586
+</td>
+<td style="text-align:right;">
+0.944
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Turning Points">
+<table class="rm-table">
+<caption>
+Turning Points
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Kind
+</th>
+<th style="text-align:right;">
+Turning point
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x2²
+</td>
+<td style="text-align:right;">
+Minimum
+</td>
+<td style="text-align:right;">
+15.5
+</td>
+<td style="text-align:right;">
+23.5
+</td>
+<td style="text-align:right;">
+0.660
+</td>
+<td style="text-align:right;">
+.509
+</td>
+<td style="text-align:right;">
+−30.6
+</td>
+<td style="text-align:right;">
+61.6
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The square’s coefficient is 0.0082, with p = .503, close to zero next to its standard error, so the slope of <code>x2</code> barely changes along <code>x2</code>. The average marginal effect of <code>x2</code>, −0.256, takes the square into account, and so differs from the coefficient of <code>x2</code>, −0.253, which is the slope at <code>x2</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>. The turning point is a minimum at <code>x2</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>=</mo><annotation encoding="application/x-tex">=</annotation></semantics></math> 15.51, far outside the observed values of <code>x2</code>, −4.28 to 4.60, with an interval of −30.6 to 61.6. Its footnotes say both things: that it lies outside the data, and that its interval is unreliable when the square’s coefficient is close to zero, as here, because the ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>β</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\beta_1/(2\beta_2)</annotation></semantics></math> is unstable when its denominator can be near zero. A turning point outside the data says that the curve does not turn within the data, not where it would turn beyond them.</p>
+<p>Turning points are shown only for a covariate that enters with its square and in no other term. When it also enters a product, the turning point depends on the other variable, and a Notice says so instead.</p>
+</section>
+<section id="a-term-without-its-main-effect-and-an-empty-cell" class="level3" data-number="15.3.4">
+<h3 data-number="15.3.4" class="anchored" data-anchor-id="a-term-without-its-main-effect-and-an-empty-cell"><span class="header-section-number">15.3.4</span> A term without its main effect, and an empty cell</h3>
+<p>A product or square whose variable is not also a main effect is estimated as declared, with a warning that this is usually a mistake: the term’s coefficient then also carries the missing main effect. A factor in a product always keeps its reference level, even without its own main effect: the product has one column for each level other than the reference. Without the covariate’s main effect, the reference level’s slope is then fixed at zero.</p>
+<p>When no row used has a particular combination of two factors’ levels, the product column for that cell is zero in every row and cannot be estimated. It is omitted, with a warning that names the combination, and any margin that would set rows into that cell is left blank, since the model says nothing about it.</p>
+</section>
+<section id="why-the-terms-must-be-built-here" class="level3" data-number="15.3.5">
+<h3 data-number="15.3.5" class="anchored" data-anchor-id="why-the-terms-must-be-built-here"><span class="header-section-number">15.3.5</span> Why the terms must be built here</h3>
+<p>A product, square or log could be computed in jamovi as a new variable, such as <code>x1sq = x1^2</code> or <code>lninc = LN(income)</code>, and put in Covariates. The coefficients would be the same. But the analysis would not know that the new variable moves with <code>x1</code> or <code>income</code>, so the marginal effects, margins, turning points, tests of each variable and plots would treat it as a separate variable, and they would be wrong. Built in the Model section, the term is known for what it is, and every effect takes it into account.</p>
+<p>A computed column can hold infinite values: jamovi’s <code>LN(0)</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>. Every analysis treats an infinite value in any variable it uses as missing, drops the row, and says so in a Notice that names the variable and the number of rows.</p>
+</section>
+</section>
+<section id="sec-terms-log-ihs" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-terms-log-ihs"><span class="header-section-number">15.4</span> Logs and the inverse hyperbolic sine</h2>
+<p>The transformations list (headed <strong>Covariate</strong> and <strong>Transformation</strong>) replaces a covariate by its logarithm or by its inverse hyperbolic sine,</p>
+<p><span alt="The inverse hyperbolic sine of x equals the natural log of x plus the square root of x squared plus 1."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\text{asinh}(x) = \ln\left(x + \sqrt{x^2 + 1}\right),
+</annotation></semantics></math></span></p>
+<p>everywhere it appears: in its main effect, in its products and in its square, labeled <code>ln(x)</code> or <code>asinh(x)</code>.</p>
+<div class="rm-shot">
+<div id="fig-terms-transformations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression's Model section with the Predictors and Model Terms lists and, below them, the list of covariates and their transformations, x1's menu set to IHS and x2's to None.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-transformations.svg" class="img-fluid figure-img" alt="Linear Regression's Model section with the Predictors and Model Terms lists and, below them, the list of covariates and their transformations, x1's menu set to IHS and x2's to None.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-transformations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.5: The Transformations list: x1 entered as its inverse hyperbolic sine.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>Each covariate’s transformation: None, Log or IHS.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-terms-transformations-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table, whose row for x1 is labeled asinh(x1), with the table's footnotes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-transformations-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-transformations-results.svg" class="img-fluid figure-img" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table, whose row for x1 is labeled asinh(x1), with the table's footnotes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-transformations-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.6: The Coefficients table, with the row labeled asinh(x1).
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The label shows the transformation.</li>
+</ol>
+</div>
+</div>
+<p><strong>The log needs every value above 0</strong> among the rows used. In the bundled data <code>x1</code> has 1,016 of its 2,000 values at or below 0, so choosing <strong>Log</strong> for it stops the analysis with the message</p>
+<blockquote class="blockquote">
+<p>ln(x1) needs values above 0, but 1016 rows used have x1 at or below 0. Use the inverse hyperbolic sine (IHS), which accepts any value, or choose rows with x1 above 0.</p>
+</blockquote>
+<p><strong>The IHS accepts any value.</strong> Near zero it is close to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> itself, and for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> it is close to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(2|x|)</annotation></semantics></math> with the sign of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, so for large positive values it behaves like a log shifted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\ln 2</annotation></semantics></math>. In the third example <code>x1</code> enters as its IHS:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ame =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">transforms =</span> <span class="fu">list</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">var=</span><span class="st">"x1"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">fn=</span><span class="st">"ihs"</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">list</span>(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">var=</span><span class="st">"x2"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">fn=</span><span class="st">"none"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Coefficients, with x1 as its inverse hyperbolic sine">
+<table class="rm-table">
+<caption>
+Coefficients, with x1 as its inverse hyperbolic sine
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.956
+</td>
+<td style="text-align:right;">
+0.0528
+</td>
+<td style="text-align:right;">
+18.10
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.853
+</td>
+<td style="text-align:right;">
+1.060
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+asinh(x1)
+</td>
+<td style="text-align:right;">
+0.627
+</td>
+<td style="text-align:right;">
+0.0577
+</td>
+<td style="text-align:right;">
+10.86
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.513
+</td>
+<td style="text-align:right;">
+0.740
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.255
+</td>
+<td style="text-align:right;">
+0.0246
+</td>
+<td style="text-align:right;">
+−10.35
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.303
+</td>
+<td style="text-align:right;">
+−0.207
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.368
+</td>
+<td style="text-align:right;">
+0.0778
+</td>
+<td style="text-align:right;">
+4.72
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.215
+</td>
+<td style="text-align:right;">
+0.520
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.759
+</td>
+<td style="text-align:right;">
+0.0912
+</td>
+<td style="text-align:right;">
+8.32
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.580
+</td>
+<td style="text-align:right;">
+0.938
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Average Marginal Effects (2)">
+<table class="rm-table">
+<caption>
+Average Marginal Effects
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Effect
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.493
+</td>
+<td style="text-align:right;">
+0.0454
+</td>
+<td style="text-align:right;">
+10.86
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.404
+</td>
+<td style="text-align:right;">
+0.582
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.255
+</td>
+<td style="text-align:right;">
+0.0246
+</td>
+<td style="text-align:right;">
+−10.35
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.303
+</td>
+<td style="text-align:right;">
+−0.207
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.368
+</td>
+<td style="text-align:right;">
+0.0778
+</td>
+<td style="text-align:right;">
+4.72
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.215
+</td>
+<td style="text-align:right;">
+0.520
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.759
+</td>
+<td style="text-align:right;">
+0.0912
+</td>
+<td style="text-align:right;">
+8.32
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.580
+</td>
+<td style="text-align:right;">
+0.938
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The coefficient of <strong>asinh(x1)</strong>, 0.627, is per unit of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x_1)</annotation></semantics></math>. The average marginal effect of <code>x1</code>, 0.493, is per unit of <code>x1</code> itself: the effects tables always report a transformed covariate’s effect in the units of the covariate, by the chain rule, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">b/x</annotation></semantics></math> for a log and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>/</mi><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">b/\sqrt{x^2 + 1}</annotation></semantics></math> for the IHS in a linear model, averaged over the rows. The average is smaller than the coefficient here because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{x^2 + 1}</annotation></semantics></math> is below 1 for every value except 0. At the means, a transformed covariate is set to the log or IHS of its mean, not to the mean of its logs.</p>
+<p><strong>Choosing between them.</strong></p>
+<ul>
+<li><strong>When every value is above 0, the log</strong> is the usual choice. Its coefficient has a reading of its own: in a linear model, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">\beta/100</annotation></semantics></math> is, approximately, the difference in the expected outcome for a 1% higher <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and in a model of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(y)</annotation></semantics></math> it is the elasticity.</li>
+<li><strong>When the covariate has zeros or negative values, the IHS</strong> keeps every row. Its coefficient has no simple reading of its own, so read the average marginal effects, in the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and the elasticities (<a href="16-margins.html" class="quarto-xref"><span>Chapter 16</span></a>). The IHS is not the same curve in other units: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>100</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x/100)</annotation></semantics></math> is not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(x)</annotation></semantics></math> shifted by a constant, so the fit, and the effects, can change when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is rescaled. Near zero the IHS is close to linear, and for large values close to a log, so the units decide which of the two shapes the data are fitted with.</li>
+<li><strong>Adding a constant before the log</strong>, as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(x + 1)</annotation></semantics></math> computed in jamovi, has the same dependence on units, and the analysis cannot then report the effect in units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. The IHS in the transformations list avoids that second problem.</li>
+</ul>
+</section>
+<section id="sec-terms-outcomes" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-terms-outcomes"><span class="header-section-number">15.5</span> Outcomes with zeros or negative values</h2>
+<p>Linear and Panel Regression also offer an <strong>Outcome transformation</strong>, which fits the model to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(y)</annotation></semantics></math> or to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(y)</annotation></semantics></math>. Household-finance outcomes often have many zeros, such as debt, contributions and transfers, or negative values, such as net worth. The log cannot take them, and the two common fixes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(y + 1)</annotation></semantics></math> and the IHS, give effects that depend on the units in which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is measured. Chen and Roth (2024, <em>Quarterly Journal of Economics</em> 139(2), 891–936) show that when the outcome has zeros, effects estimated from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(y + 1)</annotation></semantics></math> or the IHS can be made almost any size by changing the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Aihounton and Henningsen (2021, <em>Econometrics Journal</em> 24(2), 334–351) show how IHS estimates change with the units of measurement, and Mullahy and Norton (2024, <em>Oxford Bulletin of Economics and Statistics</em> 86(2), 417–447) set out the pitfalls of such transformed regressions when the outcome has a mass at zero. The module offers the IHS of the outcome because it appears in published work, and it checks the units for you.</p>
+<p><strong>The Units Check.</strong> With <strong>IHS</strong> as the outcome transformation, Linear and Panel Regression add two tables: <strong>Elasticities</strong>, the elasticities of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> at the means of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> following Bellemare and Wichman (2020, <em>Oxford Bulletin of Economics and Statistics</em> 82(1), 50–61), with a percentage change from the mean of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> for each factor level; and <strong>Units Check</strong>, the same elasticities after refitting the model with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> divided by 100. A change of more than 10%, or a change of sign, draws a warning: the elasticity then says more about the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> than about the data. In the bundled data <code>y</code> has 369 of its 2,000 values at or below 0 and none exactly 0. The fourth example fits its IHS:</p>
+<div class="rm-shot">
+<div id="fig-terms-units-check" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression with Outcome transformation set to IHS; the results are scrolled to the Units Check table, which refits the model with y divided by 100 and gives each term's elasticity as given and in hundreds, with the percentage change between them.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-terms-units-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terms-units-check.svg" class="img-fluid figure-img" alt="Linear Regression with Outcome transformation set to IHS; the results are scrolled to the Units Check table, which refits the model with y divided by 100 and gives each term's elasticity as given and in hundreds, with the percentage change between them.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-terms-units-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.7: The Units Check table, shown with an IHS outcome.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The outcome’s transformation.</li>
+<li>The Units Check.</li>
+</ol>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">depTransform =</span> <span class="st">"ihs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Elasticities">
+<table class="rm-table">
+<caption>
+Elasticities
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:left;">
+Kind
+</th>
+<th style="text-align:right;">
+Effect
+</th>
+<th style="text-align:right;">
+SE
+</th>
+<th style="text-align:right;">
+t
+</th>
+<th style="text-align:right;">
+p
+</th>
+<th style="text-align:right;">
+Lower
+</th>
+<th style="text-align:right;">
+Upper
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+Elasticity
+</td>
+<td style="text-align:right;">
+−0.0184
+</td>
+<td style="text-align:right;">
+0.00169
+</td>
+<td style="text-align:right;">
+−10.88
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+−0.0217
+</td>
+<td style="text-align:right;">
+−0.0151
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+Elasticity
+</td>
+<td style="text-align:right;">
+0.0343
+</td>
+<td style="text-align:right;">
+0.00319
+</td>
+<td style="text-align:right;">
+10.73
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+0.0280
+</td>
+<td style="text-align:right;">
+0.0405
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:left;">
+% change from the mean
+</td>
+<td style="text-align:right;">
+32.0023
+</td>
+<td style="text-align:right;">
+7.16236
+</td>
+<td style="text-align:right;">
+4.47
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+17.9558
+</td>
+<td style="text-align:right;">
+46.0488
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:left;">
+% change from the mean
+</td>
+<td style="text-align:right;">
+63.3928
+</td>
+<td style="text-align:right;">
+9.52889
+</td>
+<td style="text-align:right;">
+6.65
+</td>
+<td style="text-align:right;">
+&lt; .001
+</td>
+<td style="text-align:right;">
+44.7052
+</td>
+<td style="text-align:right;">
+82.0804
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Units Check">
+<table class="rm-table">
+<caption>
+Units Check
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+As given
+</th>
+<th style="text-align:right;">
+In hundreds
+</th>
+<th style="text-align:right;">
+Change (%)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+−0.0184
+</td>
+<td style="text-align:right;">
+−0.0194
+</td>
+<td style="text-align:right;">
+−5.403
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+0.0343
+</td>
+<td style="text-align:right;">
+0.0340
+</td>
+<td style="text-align:right;">
+−0.784
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+32.0023
+</td>
+<td style="text-align:right;">
+28.3790
+</td>
+<td style="text-align:right;">
+−11.322
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+63.3928
+</td>
+<td style="text-align:right;">
+59.2960
+</td>
+<td style="text-align:right;">
+−6.463
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The coefficient of <code>x1</code> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">asinh</mtext><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{asinh}(y)</annotation></semantics></math> is 0.290, yet its elasticity at the means is −0.0184, of the opposite sign. An elasticity at the means multiplies the slope by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>/</mi><mover><mi>y</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\bar x / \bar y</annotation></semantics></math> and a factor for the transformation, and the mean of <code>x1</code> is −0.050, slightly below zero, so the elasticity is negative and close to zero: it describes the association at an average row whose <code>x1</code> is about zero, where a 1% change in <code>x1</code> is almost no change at all. In the Units Check, the elasticities of the covariates move by 5.4% and 0.8%, and the percentage change for f1: Middle income by 11.3%, more than the 10% that draws the warning. The same data in other units would have given a different answer, which is the problem the papers above describe.</p>
+<p><strong>What to use instead.</strong></p>
+<ul>
+<li><strong>An outcome that is zero or positive</strong> (spending, debt, hours, a count): Poisson Regression with robust standard errors. It estimates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>⊤</mi></msup><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(y \mid x) = \exp(x^{\top}\beta)</annotation></semantics></math> consistently whenever that mean is right, for any outcome that is zero or positive, whole numbers or not. Its coefficients are proportional differences in the mean, read through the incidence-rate ratios (a ratio of 1.10 is a mean 10% higher), and its marginal effects are in the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Its coefficients other than the intercept, and so the ratios, do not depend on the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, and its marginal effects change in exact proportion when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is rescaled, which is not true of the IHS. For an outcome that is not a whole number, the analysis says that it was fitted by pseudo-maximum likelihood and asks for robust standard errors.</li>
+<li><strong>An outcome with negative values, such as net worth.</strong> No single model gives a proportional effect, so look at the outcome from several sides:
+<ul>
+<li>its <strong>percentile rank</strong>, computed in jamovi (<a href="23-formula-syntax.html" class="quarto-xref"><span>Chapter 23</span></a>) and modeled with Linear Regression: the association with a household’s position in the distribution, which no rescaling changes;</li>
+<li>its <strong>components, each modeled with Poisson Regression</strong>: net worth is assets minus debts, both zero or positive, so each has a proportional effect of its own;</li>
+<li>the <strong>probability of a positive value</strong>, with Binary Regression on a variable that is 1 when net worth is above 0;</li>
+<li>the <strong>IHS, compared across several scales</strong>: fit the IHS of net worth in dollars, in hundreds and in thousands, as computed variables, and report the elasticities only if they agree.</li>
+</ul></li>
+<li><strong>A mean that is not above 0.</strong> An elasticity at the mean divides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>, so when the mean of the outcome is at or below 0, as net worth’s can be, the Elasticities and Units Check tables are not shown, and a Notice says so. The coefficients are shown.</li>
+</ul>
+<p>Every IHS outcome also carries a Notice that its results depend on the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and that Poisson Regression with robust standard errors gives effects that do not. A log outcome carries a Notice that effects on the mean of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> in its own units are not estimated from a model of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(y)</annotation></semantics></math>: the predictions and margins stay on the log scale.</p>
+</section>
+<section id="sec-terms-compared" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-terms-compared"><span class="header-section-number">15.6</span> How terms enter each analysis</h2>
+<p>The Model section is the same in every analysis, and so is the way a term is built into columns. What differs is the scale on which a term’s coefficient acts, and a few rules particular to one analysis.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="How terms enter each analysis">
+<table class="rm-table">
+<caption>
+How terms enter each analysis
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Analysis
+</th>
+<th style="text-align:left;">
+A term’s coefficient acts on
+</th>
+<th style="text-align:left;">
+Particular to the analysis
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Linear Regression
+</td>
+<td style="text-align:left;">
+the expected outcome, or ln(y) or asinh(y) under an outcome transformation
+</td>
+<td style="text-align:left;">
+a product’s coefficient is the difference in a slope
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Binary and Fractional Regression
+</td>
+<td style="text-align:left;">
+the linear index (the log odds for the logit)
+</td>
+<td style="text-align:left;">
+the effect on the probability or the mean share also depends on the density at each row’s index
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ordered Regression
+</td>
+<td style="text-align:left;">
+the latent index
+</td>
+<td style="text-align:left;">
+products and squares can vary across thresholds in the generalized model; no turning points
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Multinomial Regression
+</td>
+<td style="text-align:left;">
+each outcome’s index against the base outcome
+</td>
+<td style="text-align:left;">
+a product has one coefficient per outcome; no turning points
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Poisson and Negative Binomial Regression
+</td>
+<td style="text-align:left;">
+the log of the expected count
+</td>
+<td style="text-align:left;">
+terms can enter the inflation equation too, and a transformation applies in both equations
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tobit, Truncated and Interval Regression
+</td>
+<td style="text-align:left;">
+the mean of the latent or untruncated outcome
+</td>
+<td style="text-align:left;">
+the effects on the other statistics follow through the model’s formulas
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Panel Regression
+</td>
+<td style="text-align:left;">
+the expected outcome, or ln(y) or asinh(y) under an outcome transformation
+</td>
+<td style="text-align:left;">
+fixed effects and first differences transform each product as a column
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>In the models other than the linear ones, a product’s coefficient is not the interaction on the scale of the prediction.</strong> In a logit, the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1 x_2</annotation></semantics></math> is the difference in the slope of the log odds. The slope of the probability, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>12</mn></msub><msub><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(\eta_i)(\beta_1 + \beta_{12} x_{2i})</annotation></semantics></math>, also depends on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(\eta_i)</annotation></semantics></math>, the density at the row’s index, which itself changes with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>. So the effect of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math> on the probability can change with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>12</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta_{12} = 0</annotation></semantics></math>, and stay the same when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>12</mn></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta_{12} \ne 0</annotation></semantics></math> (Ai and Norton 2003, <em>Economics Letters</em> 80(1), 123–129; Mize 2019, <em>Sociological Science</em> 6(4), 81–117). The question whether the effect on the probability differs with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math> is answered by <strong>Conditional marginal effects</strong> and their <strong>Differences between them</strong>, which <a href="16-margins.html" class="quarto-xref"><span>Chapter 16</span></a> explains. The same holds for every analysis whose prediction is not linear in the index: Binary, Fractional, Ordered, Multinomial, the count models and the effects of the Tobit family on any statistic other than the latent mean.</p>
+<p><strong>Ordered and Multinomial Regression</strong> give no turning points, and a Notice says why. In Ordered Regression every category’s probability is level where the index turns, but a middle category’s probability can turn at other values too, so one value does not describe the categories. In Multinomial Regression each outcome has its own index, and a turning point of one index is in general not a turning point of any probability. In the generalized ordered model, a main effect varies across thresholds through the <strong>Vary across thresholds</strong> box, and since version 1.3.0 a product or a square can vary too, in the box of varying terms below it (<a href="06-ordreg.html#sec-ordreg-vary" class="quarto-xref"><span>Section 6.3.3</span></a>).</p>
+<p><strong>The zero-inflated count models</strong> have a second Model Builder, for the inflation equation, built in the same way from the inflation predictors. A covariate’s transformation in the Transformations list applies in both equations, wherever the covariate appears, and a variable’s marginal effect on the expected count runs through both equations (<a href="09-poissonreg.html#sec-poissonreg-panel" class="quarto-xref"><span>Section 9.3</span></a> and <a href="10-nbreg.html#sec-nbreg-panel" class="quarto-xref"><span>Section 10.3</span></a>).</p>
+<p><strong>Panel Regression</strong> builds each product from the data before the estimator’s transformation, so fixed effects demean the product and first differences difference it, never multiplying demeaned or differenced columns. A product of two variables that do not change within units does not change either, and is omitted under fixed effects and first differences. When a moderator does not change within units, its own main effect is absorbed by the unit effects, so its average marginal effect, and the conditional effects with it as the focal variable, are left blank with a warning. The conditional effects of another variable at values of such a moderator are identified and shown.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/14-panelreg.html" class="pagination-link" aria-label="Panel Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/16-margins.html" class="pagination-link" aria-label="Margins, marginal effects and elasticities">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix E — The bundled data sets – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/license.html" rel="next">
+<link href="../chapters/d-changes.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/a-cite.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/e-datasets.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-datasets-ols" id="toc-sec-datasets-ols" class="nav-link active" data-scroll-target="#sec-datasets-ols"><span class="header-section-number">E.1</span> Simulated OLS data</a></li>
+  <li><a href="#sec-datasets-binary" id="toc-sec-datasets-binary" class="nav-link" data-scroll-target="#sec-datasets-binary"><span class="header-section-number">E.2</span> Simulated binary data</a></li>
+  <li><a href="#sec-datasets-ordinal" id="toc-sec-datasets-ordinal" class="nav-link" data-scroll-target="#sec-datasets-ordinal"><span class="header-section-number">E.3</span> Simulated ordinal data</a></li>
+  <li><a href="#sec-datasets-multinomial" id="toc-sec-datasets-multinomial" class="nav-link" data-scroll-target="#sec-datasets-multinomial"><span class="header-section-number">E.4</span> Simulated multinomial data</a></li>
+  <li><a href="#sec-datasets-fractional" id="toc-sec-datasets-fractional" class="nav-link" data-scroll-target="#sec-datasets-fractional"><span class="header-section-number">E.5</span> Simulated stock shares</a></li>
+  <li><a href="#sec-datasets-count" id="toc-sec-datasets-count" class="nav-link" data-scroll-target="#sec-datasets-count"><span class="header-section-number">E.6</span> Simulated late payments</a></li>
+  <li><a href="#sec-datasets-tobit" id="toc-sec-datasets-tobit" class="nav-link" data-scroll-target="#sec-datasets-tobit"><span class="header-section-number">E.7</span> Simulated 401(k) contributions</a></li>
+  <li><a href="#sec-datasets-truncated" id="toc-sec-datasets-truncated" class="nav-link" data-scroll-target="#sec-datasets-truncated"><span class="header-section-number">E.8</span> Simulated advisory clients</a></li>
+  <li><a href="#sec-datasets-panel" id="toc-sec-datasets-panel" class="nav-link" data-scroll-target="#sec-datasets-panel"><span class="header-section-number">E.9</span> Simulated household panel</a></li>
+  <li><a href="#sec-datasets-panel-unbal" id="toc-sec-datasets-panel-unbal" class="nav-link" data-scroll-target="#sec-datasets-panel-unbal"><span class="header-section-number">E.10</span> Simulated unbalanced household panel</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/a-cite.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/e-datasets.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-datasets" class="quarto-section-identifier">Appendix E — The bundled data sets</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The module installs ten simulated data sets with itself, which jamovi lists under <strong>raidermetrics</strong> in its Data Library (<a href="02-first-analysis.html#sec-first-open" class="quarto-xref"><span>Section 2.1</span></a>). Every worked example in this Reference Manual and in the Quick Start Guide runs on them. Each was drawn in R, with parameters set in advance, by a script of the module’s validation, so that the analyses’ estimates could be compared with known values; the scripts are in the validation repository (<a href="b-checking.html#sec-checking-where" class="quarto-xref"><span>Section B.7</span></a>). Where a script’s header gives a rule for its random seed, fixed before any draw, the data set is the draw from the first seed, counting up from a set start, whose estimates lie close to their average over many redraws, so that it is a typical draw rather than an unusual one.</p>
+<p>For each data set this appendix gives what it holds, its columns with their values, read from the bundled file when this book is built, and how it was drawn, with the lines of the simulation script that set its numbers, read from the script at the same build. The predictors <code>x1</code>, <code>x2</code> and <code>f1</code>, the clusters and the weight of the cross-sectional data sets are the same rows in each: they were drawn once, for the Simulated OLS data, and each later script draws only its own outcome on them.</p>
+<section id="sec-datasets-ols" class="level2" data-number="E.1">
+<h2 data-number="E.1" class="anchored" data-anchor-id="sec-datasets-ols"><span class="header-section-number">E.1</span> Simulated OLS data</h2>
+<p><code>sim_ols.omv</code>: 2,000 rows, 40 clusters. The linear outcome of Linear Regression’s examples, with predictors that every other cross-sectional data set shares.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated OLS data">
+<table class="rm-table">
+<caption>
+The columns of Simulated OLS data
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+y
+</td>
+<td style="text-align:left;">
+the outcome
+</td>
+<td style="text-align:left;">
+−7.20 to 9.96
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> The clusters have unequal sizes, each at least a minimum. x1 is standard normal; x2 adds a normal cluster component to a normal draw; the income group is drawn independently of both. The error has a standard deviation that grows with the size of x1, so it is heteroskedastic, and a normal cluster effect is added to it. The weight is the inverse of an inclusion probability that falls as x1 rises, so the weight rises with x1. The values were drawn by two scripts and the file was then saved in jamovi. The lines of the script that set its numbers:</p>
+<p>From <code>validation/00_simulate_data.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>min_size <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>c_g <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(G)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>a_g <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(G, <span class="at">sd =</span> <span class="fl">0.5</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> c_g[cluster_id] <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>f1_code <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.40</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.5</span> <span class="sc">+</span> <span class="fu">abs</span>(x1))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> a_g[cluster_id] <span class="sc">+</span> e</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> x1 <span class="sc">-</span> <span class="fl">0.3</span> <span class="sc">*</span> x2 <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> (f1_code <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> (f1_code <span class="sc">==</span> <span class="dv">3</span>) <span class="sc">+</span> u</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>From <code>validation/07_simulate_pweights.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>p_incl <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> <span class="fu">plogis</span>(<span class="sc">-</span>base<span class="sc">$</span>x1 <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> v)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p_incl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-binary" class="level2" data-number="E.2">
+<h2 data-number="E.2" class="anchored" data-anchor-id="sec-datasets-binary"><span class="header-section-number">E.2</span> Simulated binary data</h2>
+<p><code>sim_binary.omv</code>: 2,000 rows, 40 clusters. A binary outcome, for Binary Regression, in two forms, with the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated binary data">
+<table class="rm-table">
+<caption>
+The columns of Simulated binary data
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ybin
+</td>
+<td style="text-align:left;">
+the event, coded 0 and 1
+</td>
+<td style="text-align:left;">
+0 to 1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+ybin_f
+</td>
+<td style="text-align:left;">
+the same event as a factor, No and Yes
+</td>
+<td style="text-align:left;">
+No, Yes
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> A latent logit index: fixed slopes on the predictors, a normal cluster effect, an intercept solved so that the expected share of events has a set value, and a standard logistic error; the event occurs when the index is positive. The lines of the script that set its numbers:</p>
+<p>From <code>validation/14_simulate_binary.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.45</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="fl">0.33</span>, <span class="at">Middle =</span> <span class="fl">0.40</span>, <span class="at">High =</span> <span class="fl">0.95</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>a_g <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(G, <span class="at">sd =</span> <span class="fl">0.5</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>b0 <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(<span class="cf">function</span>(b) <span class="fu">mean</span>(<span class="fu">plogis</span>(b <span class="sc">+</span> index)) <span class="sc">-</span> <span class="fl">0.30</span>, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>), <span class="at">tol =</span> <span class="fl">1e-12</span>)<span class="sc">$</span>root</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">rlogis</span>(n)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">ybin =</span> <span class="fu">as.integer</span>(b0 <span class="sc">+</span> index <span class="sc">+</span> e <span class="sc">&gt;</span> <span class="dv">0</span>), <span class="at">b0 =</span> b0)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-ordinal" class="level2" data-number="E.3">
+<h2 data-number="E.3" class="anchored" data-anchor-id="sec-datasets-ordinal"><span class="header-section-number">E.3</span> Simulated ordinal data</h2>
+<p><code>sim_ordinal.omv</code>: 2,000 rows, 40 clusters. An ordered outcome of five categories of agreement, for Ordered Regression, with the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated ordinal data">
+<table class="rm-table">
+<caption>
+The columns of Simulated ordinal data
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+y_ord
+</td>
+<td style="text-align:left;">
+the category, as its code
+</td>
+<td style="text-align:left;">
+1 to 5
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+y_ord_f
+</td>
+<td style="text-align:left;">
+the same category as an ordered factor
+</td>
+<td style="text-align:left;">
+Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> An ordered logit with proportional odds: the slopes are the same at every threshold, and the thresholds are solved so that the expected cumulative shares of the categories have set values. Rows of a cluster are correlated through a Gaussian copula: a normal cluster effect and a normal error combined with a set correlation. The lines of the script that set its numbers:</p>
+<p>From <code>validation/20_simulate_ordinal.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cum_shares <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.65</span>, <span class="fl">0.90</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.45</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="fl">0.33</span>, <span class="at">Middle =</span> <span class="fl">0.40</span>, <span class="at">High =</span> <span class="fl">0.95</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fu">sqrt</span>(rho) <span class="sc">*</span> a_g[base<span class="sc">$</span>cluster_id] <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho) <span class="sc">*</span> e)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>L <span class="sc">+</span> <span class="fu">as.integer</span>(<span class="fu">rowSums</span>(U <span class="sc">&gt;</span> <span class="fu">cum_prob</span>(kappa, B)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-multinomial" class="level2" data-number="E.4">
+<h2 data-number="E.4" class="anchored" data-anchor-id="sec-datasets-multinomial"><span class="header-section-number">E.4</span> Simulated multinomial data</h2>
+<p><code>sim_multinomial.omv</code>: 2,000 rows, 40 clusters. A travel mode among four, for Multinomial Regression, with the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated multinomial data">
+<table class="rm-table">
+<caption>
+The columns of Simulated multinomial data
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+mode
+</td>
+<td style="text-align:left;">
+the travel mode, a factor
+</td>
+<td style="text-align:left;">
+Car, Bus, Train, Walk
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+mode_code
+</td>
+<td style="text-align:left;">
+the same mode, as a factor of codes
+</td>
+<td style="text-align:left;">
+1, 2, 3, 4
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> A multinomial logit with Car as the base outcome: a set of slopes for each other mode, and intercepts solved so that the modes’ average probabilities have set values. Rows of a cluster are correlated through a Gaussian copula, as in the Simulated ordinal data. The lines of the script that set its numbers:</p>
+<p>From <code>validation/29_simulate_multinomial.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>target <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.40</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">Bus =</span> <span class="fu">c</span>(<span class="fl">0.50</span>, <span class="sc">-</span><span class="fl">0.40</span>, <span class="fl">0.30</span>, <span class="fl">0.60</span>), <span class="at">Train =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.30</span>, <span class="fl">0.50</span>, <span class="fl">0.50</span>, <span class="sc">-</span><span class="fl">0.40</span>), <span class="at">Walk =</span> <span class="fu">c</span>(<span class="fl">0.80</span>, <span class="fl">0.30</span>, <span class="sc">-</span><span class="fl">0.30</span>, <span class="fl">0.40</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fu">sqrt</span>(rho) <span class="sc">*</span> a_g[base<span class="sc">$</span>cluster_id] <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho) <span class="sc">*</span> e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-fractional" class="level2" data-number="E.5">
+<h2 data-number="E.5" class="anchored" data-anchor-id="sec-datasets-fractional"><span class="header-section-number">E.5</span> Simulated stock shares</h2>
+<p><code>sim_fractional.omv</code>: 2,000 rows, 40 clusters. The share of a household’s financial assets held in stocks, for Fractional Regression, with exact zeros and ones, and the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated stock shares">
+<table class="rm-table">
+<caption>
+The columns of Simulated stock shares
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+stock_share
+</td>
+<td style="text-align:left;">
+the share held in stocks, from 0 to 1
+</td>
+<td style="text-align:left;">
+0 to 1.00
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> The mean is a logit of the predictors, with an intercept solved so that the average mean has a set value. Each row is drawn from one of two branches: with a set probability, a 0 or 1 whose probability of 1 is the mean, which gives the exact zeros and ones; otherwise a beta value with that mean and a set precision. Each branch’s draws are correlated within clusters through a Gaussian copula. The expected value of every row is the mean, so the fractional logit model is correct. The lines of the script that set its numbers:</p>
+<p>From <code>validation/37_simulate_fractional.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>pi_b <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>phi <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.5</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">Middle =</span> <span class="fl">0.3</span>, <span class="at">High =</span> <span class="fl">0.6</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(<span class="fu">mean</span>(<span class="fu">plogis</span>(a <span class="sc">+</span> eta_s)) <span class="sc">-</span> <span class="fl">0.25</span>) <span class="sc">&lt;</span> <span class="fl">1e-15</span>, <span class="fu">abs</span>(a <span class="sc">-</span> (<span class="sc">-</span><span class="fl">1.5253981433</span>)) <span class="sc">&lt;</span> <span class="fl">1e-9</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>yb <span class="ot">&lt;-</span> <span class="fu">qbeta</span>(U2, phi <span class="sc">*</span> mu, phi <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> mu))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ifelse</span>(M <span class="sc">&lt;</span> pi_b, <span class="fu">as.numeric</span>(U1 <span class="sc">&lt;=</span> mu), yb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-count" class="level2" data-number="E.6">
+<h2 data-number="E.6" class="anchored" data-anchor-id="sec-datasets-count"><span class="header-section-number">E.6</span> Simulated late payments</h2>
+<p><code>sim_count.omv</code>: 2,000 rows, 40 clusters. Counts of late payments over a varying number of months observed, for Poisson and Negative Binomial Regression, in two forms, without and with excess zeros, and the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated late payments">
+<table class="rm-table">
+<caption>
+The columns of Simulated late payments
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+late_payments
+</td>
+<td style="text-align:left;">
+the count of late payments
+</td>
+<td style="text-align:left;">
+0 to 37
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+late_payments_zi
+</td>
+<td style="text-align:left;">
+the same count with excess zeros
+</td>
+<td style="text-align:left;">
+0 to 37
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+months_observed
+</td>
+<td style="text-align:left;">
+the months each household was observed, the exposure
+</td>
+<td style="text-align:left;">
+6 to 36
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> The months observed are whole numbers drawn uniformly over a range. The expected count is the months times the exponential of a linear index, with an intercept set from the average rate. The count is Poisson with that mean times a gamma factor, which makes it negative binomial (NB2) given the cluster, and times a lognormal cluster factor of mean 1, which adds further overdispersion. The second form sets a count to zero with a probability that follows a logit of x2 and the High income group. The lines of the script that set its numbers:</p>
+<p>From <code>validation/44_simulate_count.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sigma_c <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.5</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="fl">0.4</span>, <span class="at">Middle =</span> <span class="fl">0.3</span>, <span class="at">High =</span> <span class="fl">0.6</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>zi_coef <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">(Intercept)</span><span class="st">`</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">x2 =</span> <span class="fl">0.6</span>, <span class="at">High =</span> <span class="sc">-</span><span class="fl">0.5</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span> <span class="sc">/</span> (<span class="dv">21</span> <span class="sc">*</span> <span class="fu">mean</span>(es)))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">31</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="dv">5</span>L</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fu">runif</span>(n), <span class="at">shape =</span> <span class="dv">1</span> <span class="sc">/</span> alpha, <span class="at">scale =</span> alpha)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>cg <span class="ot">&lt;-</span> <span class="fu">exp</span>(sigma_c <span class="sc">*</span> a_g[base<span class="sc">$</span>cluster_id] <span class="sc">-</span> sigma_c<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">qpois</span>(U, mu <span class="sc">*</span> g <span class="sc">*</span> cg)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">months =</span> months, <span class="at">mu =</span> mu, <span class="at">y =</span> <span class="fu">as.integer</span>(y), <span class="at">y_zi =</span> <span class="fu">as.integer</span>(<span class="fu">ifelse</span>(M <span class="sc">&lt;</span> pi_zi, <span class="dv">0</span>, y)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-tobit" class="level2" data-number="E.7">
+<h2 data-number="E.7" class="anchored" data-anchor-id="sec-datasets-tobit"><span class="header-section-number">E.7</span> Simulated 401(k) contributions</h2>
+<p><code>sim_tobit.omv</code>: 2,000 rows, 40 clusters. Employees’ 401(k) contributions as a percentage of salary, for Tobit Regression, censored at both ends of the allowed range, and the same contributions as survey bands, for Interval Regression, with the predictors, clusters and weight of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated 401(k) contributions">
+<table class="rm-table">
+<caption>
+The columns of Simulated 401(k) contributions
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+contrib_pct
+</td>
+<td style="text-align:left;">
+the contribution, percent of salary
+</td>
+<td style="text-align:left;">
+0 to 15.0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+contrib_lo
+</td>
+<td style="text-align:left;">
+the band’s lower bound, missing when the contribution is at the lower limit
+</td>
+<td style="text-align:left;">
+0 to 15; 583 missing
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+contrib_hi
+</td>
+<td style="text-align:left;">
+the band’s upper bound, missing when the contribution is at the upper limit
+</td>
+<td style="text-align:left;">
+0 to 15; 171 missing
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> A latent normal outcome with fixed slopes, an intercept and a standard deviation solved so that the expected shares of rows at each limit have set values, and an error that combines a cluster effect with a row’s own draw. The contribution is the latent value clipped at the two limits. The bands come from the contribution itself, with set cut points; a row at a limit has a bound on one side only. The lines of the script that set its numbers:</p>
+<p>From <code>validation/56_simulate_tobit.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>slopes_t <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">2.0</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="fl">1.6</span>, <span class="at">Middle =</span> <span class="fl">1.2</span>, <span class="at">High =</span> <span class="fl">2.4</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>sol <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">6</span>), <span class="cf">function</span>(p) <span class="fu">sum</span>((<span class="fu">shares</span>(p) <span class="sc">-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.10</span>))<span class="sc">^</span><span class="dv">2</span>), <span class="at">method =</span> <span class="st">"Nelder-Mead"</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">reltol =</span> <span class="fl">1e-16</span>, <span class="at">maxit =</span> <span class="dv">5000</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>ys <span class="ot">&lt;-</span> mu_t <span class="sc">+</span> sigma_t <span class="sc">*</span> (<span class="fl">0.5</span> <span class="sc">*</span> a_g[base<span class="sc">$</span>cluster_id] <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="fl">0.75</span>) <span class="sc">*</span> u)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(ys, <span class="dv">0</span>), <span class="dv">15</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>lo <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">0</span>, <span class="cn">NA</span>, <span class="fu">ifelse</span>(y <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="dv">15</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">3</span>, <span class="dv">0</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">6</span>, <span class="dv">3</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">10</span>)))))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>hi <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">0</span>, <span class="dv">0</span>, <span class="fu">ifelse</span>(y <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="cn">NA</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">3</span>, <span class="dv">3</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">6</span>, <span class="dv">6</span>, <span class="fu">ifelse</span>(y <span class="sc">&lt;=</span> <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">15</span>)))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-truncated" class="level2" data-number="E.8">
+<h2 data-number="E.8" class="anchored" data-anchor-id="sec-datasets-truncated"><span class="header-section-number">E.8</span> Simulated advisory clients</h2>
+<p><code>sim_truncated.omv</code>: 2,000 rows, 40 clusters. The investable assets of an advisory firm’s clients, in thousands of dollars, for Truncated Regression: the firm takes only clients above a minimum of 250 thousand dollars, so no row lies below it. The predictors, clusters and weight are those of the Simulated OLS data.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated advisory clients">
+<table class="rm-table">
+<caption>
+The columns of Simulated advisory clients
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+assets_k
+</td>
+<td style="text-align:left;">
+the client’s assets, thousands of dollars
+</td>
+<td style="text-align:left;">
+251 to 872
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:left;">
+a continuous predictor
+</td>
+<td style="text-align:left;">
+−3.43 to 3.75
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:left;">
+a continuous predictor that varies partly between clusters
+</td>
+<td style="text-align:left;">
+−4.28 to 4.60
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1
+</td>
+<td style="text-align:left;">
+income group, a factor
+</td>
+<td style="text-align:left;">
+Low income, Middle income, High income
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cluster_id
+</td>
+<td style="text-align:left;">
+the cluster each row belongs to
+</td>
+<td style="text-align:left;">
+1 to 40
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+w
+</td>
+<td style="text-align:left;">
+a probability weight
+</td>
+<td style="text-align:left;">
+1.13 to 9.60
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> A normal outcome with fixed slopes and standard deviation, and an intercept solved so that a set share of the population falls below the minimum; each row is drawn from that normal distribution truncated below at the minimum, by the inverse of its distribution function. It has no cluster effect. The lines of the script that set its numbers:</p>
+<p>From <code>validation/56_simulate_tobit.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>slopes_r <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="dv">60</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="dv">48</span>, <span class="at">Middle =</span> <span class="dv">36</span>, <span class="at">High =</span> <span class="dv">72</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tau <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>c_r <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(<span class="cf">function</span>(cc) <span class="fu">mean</span>(<span class="fu">pnorm</span>((<span class="dv">250</span> <span class="sc">-</span> cc <span class="sc">-</span> lin_r) <span class="sc">/</span> tau)) <span class="sc">-</span> <span class="fl">0.35</span>, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2000</span>, <span class="dv">2000</span>), <span class="at">tol =</span> <span class="fl">1e-13</span>)<span class="sc">$</span>root</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>assets <span class="ot">&lt;-</span> mu_r <span class="sc">+</span> tau <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fu">pnorm</span>(al) <span class="sc">+</span> ut <span class="sc">*</span> <span class="fu">pnorm</span>(al, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-panel" class="level2" data-number="E.9">
+<h2 data-number="E.9" class="anchored" data-anchor-id="sec-datasets-panel"><span class="header-section-number">E.9</span> Simulated household panel</h2>
+<p><code>sim_panel.omv</code>: 900 rows, 150 households, 2019 to 2024. A balanced panel of households surveyed each year, for Panel Regression: one row per household and year.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated household panel">
+<table class="rm-table">
+<caption>
+The columns of Simulated household panel
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+household
+</td>
+<td style="text-align:left;">
+the household, a factor
+</td>
+<td style="text-align:left;">
+150 levels, 1 to 150
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+year
+</td>
+<td style="text-align:left;">
+the survey year
+</td>
+<td style="text-align:left;">
+2019 to 2024
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+savings_pct
+</td>
+<td style="text-align:left;">
+the outcome, savings as a percentage of income
+</td>
+<td style="text-align:left;">
+−2.73 to 38.2
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+income_k
+</td>
+<td style="text-align:left;">
+income, thousands of dollars
+</td>
+<td style="text-align:left;">
+6.04 to 85.5
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+debt_ratio
+</td>
+<td style="text-align:left;">
+the ratio of debt to income
+</td>
+<td style="text-align:left;">
+0 to 0.660
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+educ_yrs
+</td>
+<td style="text-align:left;">
+years of education, fixed within a household
+</td>
+<td style="text-align:left;">
+8 to 20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+employment
+</td>
+<td style="text-align:left;">
+employment status, a factor that can change from year to year
+</td>
+<td style="text-align:left;">
+Unemployed, Part-time, Full-time
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+region
+</td>
+<td style="text-align:left;">
+the region, a factor fixed within a household
+</td>
+<td style="text-align:left;">
+Northeast, Midwest, South, West
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hh_weight
+</td>
+<td style="text-align:left;">
+a survey weight, constant within a household
+</td>
+<td style="text-align:left;">
+0.506 to 2.99
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> Each household has a normal unit effect, which enters both the outcome and income, so that fixed and random effects differ. The error follows a first-order autoregression within each household, and the outcome has a common trend over the years. Region and the weight are drawn once per household; employment comes from a latent value that depends on the unit effect. The lines of the script that set its numbers:</p>
+<p>From <code>validation/68_simulate_panel.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>years <span class="ot">&lt;-</span> <span class="dv">2019</span><span class="sc">:</span><span class="dv">2024</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>draw_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">yrs =</span> years, <span class="at">keep =</span> <span class="dv">1</span>, <span class="at">sd_a =</span> <span class="dv">3</span>, <span class="at">unit_effect =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>region <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">4</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="fl">0.5</span>, <span class="dv">3</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>income_k <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> ai <span class="sc">+</span> <span class="dv">12</span> <span class="sc">*</span> v</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>debt_ratio <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(<span class="fl">0.3</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> u, <span class="dv">0</span>), <span class="dv">1</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>educ_yrs <span class="ot">&lt;-</span> (<span class="dv">14</span> <span class="sc">+</span> <span class="fu">round</span>(<span class="fl">0.3</span> <span class="sc">*</span> a <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> g))[d<span class="sc">$</span>household]</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>employment <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(s <span class="sc">&lt;</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="dv">1</span>L, <span class="fu">ifelse</span>(s <span class="sc">&lt;</span> <span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">2</span>L, <span class="dv">3</span>L))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (r <span class="cf">in</span> <span class="fu">seq_len</span>(N)) e[r] <span class="ot">&lt;-</span> <span class="cf">if</span> (d<span class="sc">$</span>year[r] <span class="sc">==</span> yrs[<span class="dv">1</span>]) <span class="dv">4</span> <span class="sc">*</span> m[r] <span class="cf">else</span> <span class="fl">0.5</span> <span class="sc">*</span> e[r <span class="sc">-</span> <span class="dv">1</span>] <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fl">0.75</span>) <span class="sc">*</span> m[r]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>savings_pct <span class="ot">&lt;-</span> <span class="dv">6</span> <span class="sc">+</span> <span class="fl">0.08</span> <span class="sc">*</span> d<span class="sc">$</span>income_k <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> d<span class="sc">$</span>debt_ratio <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> d<span class="sc">$</span>educ_yrs <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> (d<span class="sc">$</span>employment <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">*</span> (d<span class="sc">$</span>employment <span class="sc">==</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="dv">1</span>)[d<span class="sc">$</span>region] <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> (d<span class="sc">$</span>year <span class="sc">-</span> <span class="dv">2019</span>) <span class="sc">+</span> (<span class="cf">if</span> (unit_effect) ai <span class="cf">else</span> <span class="dv">0</span>) <span class="sc">+</span> e</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">b =</span> <span class="fu">draw_panel</span>(<span class="dv">150</span>), <span class="at">u =</span> <span class="fu">draw_panel</span>(<span class="dv">200</span>, <span class="at">keep =</span> <span class="fl">0.7</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-datasets-panel-unbal" class="level2" data-number="E.10">
+<h2 data-number="E.10" class="anchored" data-anchor-id="sec-datasets-panel-unbal"><span class="header-section-number">E.10</span> Simulated unbalanced household panel</h2>
+<p><code>sim_panel_unbal.omv</code>: 829 rows, 200 households, 2019 to 2024. An unbalanced panel with the columns of the Simulated household panel, some households with gaps or a single year, for Panel Regression’s unbalanced examples.</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The columns of Simulated unbalanced household panel">
+<table class="rm-table">
+<caption>
+The columns of Simulated unbalanced household panel
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Column
+</th>
+<th style="text-align:left;">
+Meaning
+</th>
+<th style="text-align:left;">
+Values
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+household
+</td>
+<td style="text-align:left;">
+the household, a factor
+</td>
+<td style="text-align:left;">
+200 levels, 1 to 200
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+year
+</td>
+<td style="text-align:left;">
+the survey year
+</td>
+<td style="text-align:left;">
+2019 to 2024
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+savings_pct
+</td>
+<td style="text-align:left;">
+the outcome, savings as a percentage of income
+</td>
+<td style="text-align:left;">
+−2.25 to 33.9
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+income_k
+</td>
+<td style="text-align:left;">
+income, thousands of dollars
+</td>
+<td style="text-align:left;">
+−0.389 to 91.8
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+debt_ratio
+</td>
+<td style="text-align:left;">
+the ratio of debt to income
+</td>
+<td style="text-align:left;">
+0 to 0.646
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+educ_yrs
+</td>
+<td style="text-align:left;">
+years of education, fixed within a household
+</td>
+<td style="text-align:left;">
+8 to 20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+employment
+</td>
+<td style="text-align:left;">
+employment status, a factor that can change from year to year
+</td>
+<td style="text-align:left;">
+Unemployed, Part-time, Full-time
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+region
+</td>
+<td style="text-align:left;">
+the region, a factor fixed within a household
+</td>
+<td style="text-align:left;">
+Northeast, Midwest, South, West
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hh_weight
+</td>
+<td style="text-align:left;">
+a survey weight, constant within a household
+</td>
+<td style="text-align:left;">
+0.505 to 2.98
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How it was drawn.</strong> Drawn as the balanced panel, right after it from the same random stream, for more households, and then each row is kept with a set probability, which leaves gaps and households observed once. Income is normal around each household’s mean, so it can fall below zero, as it does in this file. The lines of the script that set its numbers:</p>
+<p>From <code>validation/68_simulate_panel.R</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (keep <span class="sc">&lt;</span> <span class="dv">1</span>) d <span class="ot">&lt;-</span> d[<span class="fu">runif</span>(N) <span class="sc">&lt;</span> keep, ]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">b =</span> <span class="fu">draw_panel</span>(<span class="dv">150</span>), <span class="at">u =</span> <span class="fu">draw_panel</span>(<span class="dv">200</span>, <span class="at">keep =</span> <span class="fl">0.7</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/d-changes.html" class="pagination-link" aria-label="Changes by edition">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/license.html" class="pagination-link" aria-label="License">
+        <span class="nav-page-text">License</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Standard errors and weights – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/18-diagnostics.html" rel="next">
+<link href="../chapters/16-margins.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/17-se-weights.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-se-what" id="toc-sec-se-what" class="nav-link active" data-scroll-target="#sec-se-what"><span class="header-section-number">17.1</span> What a standard error measures</a></li>
+  <li><a href="#sec-se-kinds" id="toc-sec-se-kinds" class="nav-link" data-scroll-target="#sec-se-kinds"><span class="header-section-number">17.2</span> The kinds of standard errors</a>
+  <ul class="collapse">
+  <li><a href="#classical-and-model-based" id="toc-classical-and-model-based" class="nav-link" data-scroll-target="#classical-and-model-based"><span class="header-section-number">17.2.1</span> Classical and model-based</a></li>
+  <li><a href="#robust" id="toc-robust" class="nav-link" data-scroll-target="#robust"><span class="header-section-number">17.2.2</span> Robust</a></li>
+  <li><a href="#clustered" id="toc-clustered" class="nav-link" data-scroll-target="#clustered"><span class="header-section-number">17.2.3</span> Clustered</a></li>
+  <li><a href="#what-the-footnotes-say" id="toc-what-the-footnotes-say" class="nav-link" data-scroll-target="#what-the-footnotes-say"><span class="header-section-number">17.2.4</span> What the footnotes say</a></li>
+  </ul></li>
+  <li><a href="#sec-se-example" id="toc-sec-se-example" class="nav-link" data-scroll-target="#sec-se-example"><span class="header-section-number">17.3</span> The example: four standard errors for one model</a></li>
+  <li><a href="#sec-se-choosing" id="toc-sec-se-choosing" class="nav-link" data-scroll-target="#sec-se-choosing"><span class="header-section-number">17.4</span> Choosing among them</a></li>
+  <li><a href="#sec-se-few" id="toc-sec-se-few" class="nav-link" data-scroll-target="#sec-se-few"><span class="header-section-number">17.5</span> Few clusters</a></li>
+  <li><a href="#sec-se-weights-pw" id="toc-sec-se-weights-pw" class="nav-link" data-scroll-target="#sec-se-weights-pw"><span class="header-section-number">17.6</span> Probability weights</a></li>
+  <li><a href="#sec-se-compared" id="toc-sec-se-compared" class="nav-link" data-scroll-target="#sec-se-compared"><span class="header-section-number">17.7</span> How the choices differ across the analyses</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/15-terms.html">Features every analysis shares</a></li><li class="breadcrumb-item"><a href="../chapters/17-se-weights.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-se-weights" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every analysis offers a choice of standard errors, and most accept probability weights. Each analysis chapter lists its choices, its default and what they change in that analysis. This chapter explains what each kind of standard error assumes, how to choose among them, why few clusters call for care, what probability weights change, and how the choices differ from one analysis to another.</p>
+<p>The examples use the bundled Simulated OLS data with Linear Regression, <code>y</code> on <code>x1</code>, <code>x2</code> and <code>f1</code>, which has the most choices, and the Simulated binary data with Binary Regression for the comparison across analyses.</p>
+<section id="sec-se-what" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="sec-se-what"><span class="header-section-number">17.1</span> What a standard error measures</h2>
+<p>A coefficient’s standard error estimates how much the coefficient would vary from one sample to another drawn the same way. It is the basis of every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> statistic, p-value and confidence interval in the results. The estimates themselves do not depend on the choice of standard errors: in every analysis, changing <strong>Standard Errors</strong> leaves every coefficient, marginal effect and margin as it was and changes only their standard errors, tests and intervals. The exceptions are probability weights (<a href="#sec-se-weights-pw" class="quarto-xref"><span>Section 17.6</span></a>), which change the estimates too, and a cluster variable with missing values: with clustered standard errors its rows are left out, so the estimates are those of fewer rows.</p>
+<p>The choices differ in what they assume about the errors, the parts of the outcome the model does not explain:</p>
+<ul>
+<li><strong>Classical</strong>, or <strong>Model-based</strong>, standard errors assume that the model’s distribution holds exactly: in Linear Regression, errors with the same variance in every row and independent of one another; in the maximum-likelihood analyses, that the outcome has the distribution the model names, row by row and independently.</li>
+<li><strong>Robust</strong> standard errors drop the assumption of constant variance, or of the exact distribution, but keep the rows independent.</li>
+<li><strong>Clustered</strong> standard errors also drop independence within groups of rows, the clusters, such as students in schools, households in villages, or the years of one household. Rows in different clusters are still assumed independent.</li>
+</ul>
+<p>Each step gives up an assumption and so holds in more situations. None of them repairs a model whose mean is wrong: a robust standard error describes the uncertainty of the estimate the model gives, not whether that estimate measures what was intended.</p>
+</section>
+<section id="sec-se-kinds" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-se-kinds"><span class="header-section-number">17.2</span> The kinds of standard errors</h2>
+<section id="classical-and-model-based" class="level3" data-number="17.2.1">
+<h3 data-number="17.2.1" class="anchored" data-anchor-id="classical-and-model-based"><span class="header-section-number">17.2.1</span> Classical and model-based</h3>
+<p>In Linear Regression the <strong>Classical</strong> variance is</p>
+<p><span alt="V hat equals s squared times the inverse of X transpose X, where s squared equals one over n minus k times the sum over the rows of the squared residuals u hat i."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>V</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>i</mi><mn>2</mn></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\hat V = s^2 (X^{\top}X)^{-1}, \qquad s^2 = \frac{1}{n - k}\sum_{i=1}^{n} \hat u_i^2 ,
+</annotation></semantics></math></span></p>
+<p>with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> the rows used, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> the coefficients, intercept included, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\hat u_i</annotation></semantics></math> the residuals. In the analyses estimated by maximum likelihood, <strong>Model-based (OIM)</strong> standard errors come from the inverse of the observed information, the negative of the second derivatives of the log likelihood at the estimates. “OIM” names that choice: the observed rather than the expected information, which differ in some models, such as the probit.</p>
+</section>
+<section id="robust" class="level3" data-number="17.2.2">
+<h3 data-number="17.2.2" class="anchored" data-anchor-id="robust"><span class="header-section-number">17.2.2</span> Robust</h3>
+<p>The robust variance is a sandwich: on each side the inverse of the information, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(X^{\top}X)^{-1}</annotation></semantics></math> in Linear Regression and the inverse of the observed information in the maximum-likelihood analyses, and in the middle the spread of each row’s contribution to the estimating equations. In Linear Regression, <strong>Robust (HC1)</strong> is</p>
+<p><span alt="V hat HC1 equals n over n minus k times the inverse of X transpose X, times the sum over the rows of u hat i squared times x i times x i transpose, times the inverse of X transpose X."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">HC1</mtext></msub><mo>=</mo><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>i</mi><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\hat V_{\text{HC1}} = \frac{n}{n - k}\,(X^{\top}X)^{-1}\Big(\sum_{i=1}^{n} \hat u_i^2\, x_i x_i^{\top}\Big)(X^{\top}X)^{-1},
+</annotation></semantics></math></span></p>
+<p>so each row’s squared residual stands in for its own variance. <strong>Robust (HC3)</strong> divides each squared residual by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1 - h_{ii})^2</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">h_{ii}</annotation></semantics></math> the row’s leverage, its diagonal element of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">X(X^{\top}X)^{-1}X^{\top}</annotation></semantics></math>, instead of multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - k)</annotation></semantics></math>. High-leverage rows, whose residuals are pulled toward zero by the fit, get more weight, so HC3 standard errors are larger than HC1’s when some rows have high leverage, and close to them otherwise. HC3 is the more cautious choice in small samples.</p>
+<p>In the maximum-likelihood analyses, <strong>Robust</strong> is the same sandwich with the inverse of the observed information as the bread and each row’s score in the middle, multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - 1)</annotation></semantics></math>.</p>
+</section>
+<section id="clustered" class="level3" data-number="17.2.3">
+<h3 data-number="17.2.3" class="anchored" data-anchor-id="clustered"><span class="header-section-number">17.2.3</span> Clustered</h3>
+<p>The clustered variance replaces the rows’ contributions by the clusters’ sums, so that rows within a cluster may be correlated in any way:</p>
+<p><span alt="V hat CR1 equals G over G minus 1 times n minus 1 over n minus k, times the inverse of X transpose X, times the sum over the G clusters of X g transpose u hat g u hat g transpose X g, times the inverse of X transpose X."><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">CR1</mtext></msub><mo>=</mo><mfrac><mi>G</mi><mrow><mi>G</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msubsup><mi>X</mi><mi>g</mi><mi>⊤</mi></msubsup><msub><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>g</mi></msub><mspace width="0.167em"></mspace><msubsup><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>g</mi><mi>⊤</mi></msubsup><msub><mi>X</mi><mi>g</mi></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">
+\hat V_{\text{CR1}} = \frac{G}{G - 1}\,\frac{n - 1}{n - k}\,(X^{\top}X)^{-1}\Big(\sum_{g=1}^{G} X_g^{\top}\hat u_g\, \hat u_g^{\top} X_g\Big)(X^{\top}X)^{-1}
+</annotation></semantics></math></span></p>
+<p>in Linear Regression, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> clusters, and with the multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G/(G - 1)</annotation></semantics></math> alone in the maximum-likelihood analyses. The variable that identifies the clusters goes in the <strong>Cluster Variable</strong> box, except in Panel Regression, which clusters by its unit variable. A cluster variable given while the standard errors are not clustered is not used, and a Notice says so.</p>
+<p>Clustered standard errors are justified by how the data were collected or by what the errors share, not by how many clusters there are. The data must have enough clusters, and the clusters, not the rows, are what the variance learns from (<a href="#sec-se-few" class="quarto-xref"><span>Section 17.5</span></a>).</p>
+</section>
+<section id="what-the-footnotes-say" class="level3" data-number="17.2.4">
+<h3 data-number="17.2.4" class="anchored" data-anchor-id="what-the-footnotes-say"><span class="header-section-number">17.2.4</span> What the footnotes say</h3>
+<p>Every table that reports a test states the standard errors it uses in a footnote. In the example, each choice gives:</p>
+<ul>
+<li><strong>Classical:</strong> Classical standard errors, which assume homoskedastic errors. t tests use n - k degrees of freedom.</li>
+<li><strong>Robust (HC1):</strong> Heteroskedasticity-robust standard errors (HC1), with the small-sample adjustment n/(n - k). t tests use n - k degrees of freedom.</li>
+<li><strong>Robust (HC3):</strong> Heteroskedasticity-robust standard errors (HC3), with each squared residual divided by (1 - leverage)^2. t tests use n - k degrees of freedom.</li>
+<li><strong>Clustered (CR1):</strong> Cluster-robust standard errors (CR1) by cluster_id, with the adjustment G/(G - 1) x (n - 1)/(n - k). t tests use G - 1 degrees of freedom.</li>
+</ul>
+<div class="rm-shot">
+<div id="fig-se-choices" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Linear Regression options panel scrolled to the Standard Errors choices, Classical, Robust (HC1), Robust (HC3) and Clustered (CR1), with Robust (HC3) selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-se-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/se-choices.svg" class="img-fluid figure-img" alt="The Linear Regression options panel scrolled to the Standard Errors choices, Classical, Robust (HC1), Robust (HC3) and Clustered (CR1), with Robust (HC3) selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-se-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: The standard-error choices.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The standard errors.</li>
+</ol>
+</div>
+</div>
+<div class="rm-shot">
+<div id="fig-se-choices-results" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table, whose footnote names the HC3 standard errors.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-se-choices-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/se-choices-results.svg" class="img-fluid figure-img" alt="Linear Regression results with the options panel hidden and the results widened, scrolled to the Coefficients table, whose footnote names the HC3 standard errors.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-se-choices-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: The footnote that names the standard errors in use.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The Coefficients table.</li>
+<li>The footnote names them.</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-se-example" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sec-se-example"><span class="header-section-number">17.3</span> The example: four standard errors for one model</h2>
+<p>The model <code>y</code> on <code>x1</code>, <code>x2</code> and <code>f1</code>, under each of Linear Regression’s four choices, with the cluster variable <code>cluster_id</code>, 40 clusters of 10 to 152 rows. The call for the clustered model:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">seType =</span> <span class="st">"cluster"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cluster =</span> cluster_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The estimates are the same under all four. Their standard errors:</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Standard errors of the same estimates under each choice">
+<table class="rm-table">
+<caption>
+Standard errors of the same estimates under each choice
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+Classical
+</th>
+<th style="text-align:right;">
+Robust (HC1)
+</th>
+<th style="text-align:right;">
+Robust (HC3)
+</th>
+<th style="text-align:right;">
+Clustered (CR1)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.958
+</td>
+<td style="text-align:right;">
+0.0540
+</td>
+<td style="text-align:right;">
+0.0527
+</td>
+<td style="text-align:right;">
+0.0528
+</td>
+<td style="text-align:right;">
+0.1056
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.499
+</td>
+<td style="text-align:right;">
+0.0341
+</td>
+<td style="text-align:right;">
+0.0481
+</td>
+<td style="text-align:right;">
+0.0482
+</td>
+<td style="text-align:right;">
+0.0543
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.255
+</td>
+<td style="text-align:right;">
+0.0255
+</td>
+<td style="text-align:right;">
+0.0246
+</td>
+<td style="text-align:right;">
+0.0247
+</td>
+<td style="text-align:right;">
+0.0474
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.366
+</td>
+<td style="text-align:right;">
+0.0796
+</td>
+<td style="text-align:right;">
+0.0778
+</td>
+<td style="text-align:right;">
+0.0779
+</td>
+<td style="text-align:right;">
+0.0787
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.764
+</td>
+<td style="text-align:right;">
+0.0881
+</td>
+<td style="text-align:right;">
+0.0912
+</td>
+<td style="text-align:right;">
+0.0913
+</td>
+<td style="text-align:right;">
+0.1055
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three things stand out. The two robust choices agree with each other to within 0.3% for every coefficient, since few rows have high leverage. Both differ from the classical standard errors mostly for <code>x1</code>, whose robust standard error is 41% larger: the squared residuals are larger, on average, in rows where <code>x1</code> is far from its mean, and the classical formula, which gives every row the same variance, understates the uncertainty about <code>x1</code>’s coefficient. And the clustered standard error of <code>x2</code> is 1.9 times its robust (HC1) one, while that of <code>x1</code> is 1.1 times. 45% of the variance of <code>x2</code> lies between clusters, against 2% of <code>x1</code>’s, so rows within a cluster share much of their value of <code>x2</code> and, through the cluster, part of their errors: the robust variance, which treats the rows as independent, counts each cluster’s rows as separate evidence about <code>x2</code> when they are largely one piece of evidence. The coefficient of <code>x2</code> is the same in every column. Only the uncertainty about it differs.</p>
+<p>The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> tests change with the choice too. Under the first three they use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n - k</annotation></semantics></math> degrees of freedom. Clustered, they use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mn>1</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">G - 1 =</annotation></semantics></math> 39, and the Model Fit table’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> test of the slopes uses the clustered variance, 38.20 against 73.42 with HC1 and 94.29 with classical standard errors.</p>
+</section>
+<section id="sec-se-choosing" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sec-se-choosing"><span class="header-section-number">17.4</span> Choosing among them</h2>
+<p><strong>Choose by the design, before looking at the results.</strong> The question is how the data were collected and what the rows have in common: whether the rows come in groups (schools, villages, firms, the years of one household), and whether the variance of the outcome can differ across rows. If the rows come in groups that share unobserved influences, cluster by the group. If not, robust standard errors are the default in Linear, Fractional and Poisson Regression because they hold whether or not the variance changes.</p>
+<p><strong>Do not choose the standard errors by a test.</strong> Testing for heteroskedasticity first, and switching to classical standard errors when the test does not reject, makes the later inference depend on the pre-test, and the intervals then cover less often than they claim. The tests in the Diagnostics sections describe the data. They are not a step before the standard errors (<a href="18-diagnostics.html" class="quarto-xref"><span>Chapter 18</span></a>).</p>
+<p><strong>Robust standard errors do not repair a model whose distribution matters for the estimates.</strong> In Linear, Fractional and Poisson Regression, the estimates stay consistent when the variance is misspecified, as long as the mean is right, so robust standard errors give valid inference for them. In the Tobit family, and in the zero-inflated and negative binomial models, the estimates themselves rely on the distribution: a robust standard error describes the uncertainty of an estimate that may not be measuring what was intended. The footnotes of those analyses say so.</p>
+<p><strong>Model-based standard errors are the default in most maximum-likelihood analyses</strong> because the likelihood-ratio tests, the overdispersion test and the Brant test need them. Under robust or clustered standard errors those analyses switch to Wald tests, and some tests are not shown, each with a footnote.</p>
+</section>
+<section id="sec-se-few" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="sec-se-few"><span class="header-section-number">17.5</span> Few clusters</h2>
+<p>The clustered variance learns about the errors from the variation between clusters, so its quality depends on the number of clusters, not on the number of rows. With few clusters it tends to be too small, and the intervals cover less often than they claim. When the standard errors are clustered and there are fewer than 30 clusters, every analysis gives a warning that the clustered standard errors may understate the uncertainty.</p>
+<p>Two further consequences of few clusters:</p>
+<ul>
+<li>In Linear Regression the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> tests under clustering use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G - 1</annotation></semantics></math> degrees of freedom, so a small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> widens the intervals. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> test of the slopes is blank when the clustered variance of all the coefficients, the intercept’s included, has rank below their number, which happens whenever there are at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G - 1</annotation></semantics></math> slopes, and a footnote says so.</li>
+<li>In the maximum-likelihood analyses the tests stay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> tests under clustering, without a correction for the number of clusters, so with few clusters their intervals run narrow.</li>
+</ul>
+<p>The validation’s Monte Carlo study of Linear Regression shows the size of the problem:</p>
+<p>in 500 simulated samples with errors correlated within clusters, the 95% intervals for <code>x2</code>, a predictor that varies mostly between clusters, covered its true value in 62.8% of the samples with Robust (HC1) standard errors and in 91.8% with Clustered (CR1). <a href="b-checking.html" class="quarto-xref"><span>Appendix B</span></a> says where the studies are.</p>
+</section>
+<section id="sec-se-weights-pw" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-se-weights-pw"><span class="header-section-number">17.6</span> Probability weights</h2>
+<p>A <strong>probability weight</strong> is the inverse of a row’s probability of being sampled, or a weight that makes the sample represent a population. It goes in the analysis’s own <strong>Probability Weights</strong> box. jamovi’s own data weights, set with <strong>Data</strong> &gt; <strong>Weights</strong>, are frequency weights. The analyses do not use them, and a Notice points to the Probability Weights box.</p>
+<p>Probability weights change the estimates as well as the standard errors:</p>
+<ul>
+<li><strong>The estimates are weighted.</strong> In Linear Regression, weighted least squares, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>W</mi><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>⊤</mi></msup><mi>W</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat\beta = (X^{\top}WX)^{-1}X^{\top}Wy</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> the diagonal matrix of weights. In the maximum-likelihood analyses, each row’s contribution to the log likelihood is multiplied by its weight, which makes it a pseudo-likelihood, labeled <strong>Log pseudolikelihood</strong> in the Model Fit table.</li>
+<li><strong>The standard errors must be robust or clustered.</strong> A model-based variance treats the weights as counts of identical rows, which they are not, so the analyses refuse it with weights: model-based standard errors in every analysis, and Classical and Robust (HC3) in Linear Regression.</li>
+<li><strong>Statistics that need a true likelihood are hidden</strong>, each with a footnote: the information criteria and the likelihood-ratio tests. Descriptive ratios, such as a pseudo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>, are shown, with a footnote that they are computed from the pseudo-likelihood.</li>
+<li><strong>The degrees of freedom count rows, not the sum of the weights.</strong> Rows with a zero or negative weight are left out, with a Notice giving the number, and so are rows with a missing weight.</li>
+<li><strong>Weighted means and shares</strong> replace the unweighted ones in the marginal effects, margins and elasticities, and the moderator values of the conditional effects use the weighted mean and standard deviation.</li>
+</ul>
+<p>In Panel Regression the weights must be the same for every row of a unit, and they are allowed with pooled OLS, fixed effects and first differences, with cluster-robust standard errors. Some diagnostics are not computed with weights, each with a footnote (<a href="18-diagnostics.html" class="quarto-xref"><span>Chapter 18</span></a>).</p>
+<p><strong>The example.</strong> The same model weighted by <code>w</code>, with robust (HC1) and clustered standard errors:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raidermetrics<span class="sc">::</span><span class="fu">ols</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">dep =</span> y,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">covs =</span> <span class="fu">vars</span>(x1, x2),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">factors =</span> f1,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">weights =</span> w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Estimates without and with the weights w, and the weighted standard errors">
+<table class="rm-table">
+<caption>
+Estimates without and with the weights w, and the weighted standard errors
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Unweighted
+</th>
+<th style="text-align:right;">
+Weighted
+</th>
+<th style="text-align:right;">
+SE, weighted, HC1
+</th>
+<th style="text-align:right;">
+SE, weighted, CR1
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+0.958
+</td>
+<td style="text-align:right;">
+0.984
+</td>
+<td style="text-align:right;">
+0.0595
+</td>
+<td style="text-align:right;">
+0.1158
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.499
+</td>
+<td style="text-align:right;">
+0.469
+</td>
+<td style="text-align:right;">
+0.0541
+</td>
+<td style="text-align:right;">
+0.0585
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.255
+</td>
+<td style="text-align:right;">
+−0.260
+</td>
+<td style="text-align:right;">
+0.0284
+</td>
+<td style="text-align:right;">
+0.0460
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.366
+</td>
+<td style="text-align:right;">
+0.296
+</td>
+<td style="text-align:right;">
+0.0966
+</td>
+<td style="text-align:right;">
+0.1045
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.764
+</td>
+<td style="text-align:right;">
+0.749
+</td>
+<td style="text-align:right;">
+0.1064
+</td>
+<td style="text-align:right;">
+0.1167
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The weighted estimates differ from the unweighted ones, by up to 0.070 here, because rows with larger weights count for more. When the model’s mean is right for every row, weighted and unweighted estimates estimate the same coefficients and differ only by sampling error, and a large difference suggests that the model’s associations differ across the kinds of rows the weights emphasize. With weights, the Model Fit table’s root mean squared error rescales the weights to sum to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, and its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math> is computed from weighted sums.</p>
+</section>
+<section id="sec-se-compared" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="sec-se-compared"><span class="header-section-number">17.7</span> How the choices differ across the analyses</h2>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="The standard errors of each analysis">
+<table class="rm-table">
+<caption>
+The standard errors of each analysis
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Analysis
+</th>
+<th style="text-align:left;">
+Choices
+</th>
+<th style="text-align:right;">
+Default
+</th>
+<th style="text-align:right;">
+Tests
+</th>
+<th style="text-align:right;">
+With weights
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Linear Regression
+</td>
+<td style="text-align:left;">
+Classical, Robust (HC1), Robust (HC3), Clustered (CR1)
+</td>
+<td style="text-align:right;">
+Robust (HC1)
+</td>
+<td style="text-align:right;">
+t on n - k, or G - 1 clustered
+</td>
+<td style="text-align:right;">
+HC1 or CR1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Binary, Ordered and Multinomial Regression
+</td>
+<td style="text-align:left;">
+Model-based (OIM), Robust, Clustered
+</td>
+<td style="text-align:right;">
+Model-based (OIM)
+</td>
+<td style="text-align:right;">
+z
+</td>
+<td style="text-align:right;">
+Robust or Clustered
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Fractional Regression
+</td>
+<td style="text-align:left;">
+Robust, Clustered, Model-based (OIM)
+</td>
+<td style="text-align:right;">
+Robust
+</td>
+<td style="text-align:right;">
+z
+</td>
+<td style="text-align:right;">
+Robust or Clustered
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Poisson Regression
+</td>
+<td style="text-align:left;">
+Robust, Clustered, Model-based (OIM)
+</td>
+<td style="text-align:right;">
+Robust
+</td>
+<td style="text-align:right;">
+z
+</td>
+<td style="text-align:right;">
+Robust or Clustered
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Negative Binomial Regression
+</td>
+<td style="text-align:left;">
+Model-based (OIM), Robust, Clustered
+</td>
+<td style="text-align:right;">
+Model-based (OIM)
+</td>
+<td style="text-align:right;">
+z
+</td>
+<td style="text-align:right;">
+Robust or Clustered
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tobit, Truncated and Interval Regression
+</td>
+<td style="text-align:left;">
+Model-based (OIM), Robust, Clustered
+</td>
+<td style="text-align:right;">
+Model-based (OIM)
+</td>
+<td style="text-align:right;">
+z
+</td>
+<td style="text-align:right;">
+Robust or Clustered
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Panel Regression
+</td>
+<td style="text-align:left;">
+Cluster-robust (by unit), Model-based
+</td>
+<td style="text-align:right;">
+Cluster-robust (by unit)
+</td>
+<td style="text-align:right;">
+t, or z under random effects
+</td>
+<td style="text-align:right;">
+cluster-robust; pooled, fixed effects, first differences
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The multipliers follow each estimator’s convention: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - k)</annotation></semantics></math> for HC1 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>G</mi><mrow><mi>G</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{G}{G-1}\frac{n-1}{n-k}</annotation></semantics></math> for CR1 in the linear models, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n - 1)</annotation></semantics></math> for robust and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G/(G - 1)</annotation></semantics></math> for clustered standard errors in the maximum-likelihood analyses, always with the inverse of the observed information as the bread. Between estimation in Panel Regression, a regression on one mean per unit, has model-based standard errors only.</p>
+<p>The defaults follow what each analysis’s estimates rely on. Linear, Fractional and Poisson Regression estimate a mean that stays consistent when the variance is wrong, so their defaults are robust. Fractional Regression’s model-based variance assumes the variance of a binary outcome, which a share between 0 and 1 rarely has. The other maximum-likelihood analyses default to model-based standard errors, which their likelihood-ratio tests need. Panel Regression defaults to clustering by unit, since a unit’s errors are rarely independent from one time to the next.</p>
+<p><strong>The example, in Binary Regression.</strong> The logit of <code>ybin_f</code> on <code>x1</code>, <code>x2</code> and <code>f1</code> under its three choices:</p>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Standard errors of the logit's estimates under each choice">
+<table class="rm-table">
+<caption>
+Standard errors of the logit’s estimates under each choice
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Term
+</th>
+<th style="text-align:right;">
+Estimate
+</th>
+<th style="text-align:right;">
+Model-based (OIM)
+</th>
+<th style="text-align:right;">
+Robust
+</th>
+<th style="text-align:right;">
+Clustered
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Intercept
+</td>
+<td style="text-align:right;">
+−1.351
+</td>
+<td style="text-align:right;">
+0.0873
+</td>
+<td style="text-align:right;">
+0.0861
+</td>
+<td style="text-align:right;">
+0.1297
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x1
+</td>
+<td style="text-align:right;">
+0.340
+</td>
+<td style="text-align:right;">
+0.0517
+</td>
+<td style="text-align:right;">
+0.0515
+</td>
+<td style="text-align:right;">
+0.0631
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+x2
+</td>
+<td style="text-align:right;">
+−0.282
+</td>
+<td style="text-align:right;">
+0.0392
+</td>
+<td style="text-align:right;">
+0.0378
+</td>
+<td style="text-align:right;">
+0.0477
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: Middle income
+</td>
+<td style="text-align:right;">
+0.376
+</td>
+<td style="text-align:right;">
+0.1213
+</td>
+<td style="text-align:right;">
+0.1213
+</td>
+<td style="text-align:right;">
+0.1269
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+f1: High income
+</td>
+<td style="text-align:right;">
+0.972
+</td>
+<td style="text-align:right;">
+0.1279
+</td>
+<td style="text-align:right;">
+0.1272
+</td>
+<td style="text-align:right;">
+0.1188
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>As in Linear Regression, the estimates do not move. The robust standard errors are within 4% of the model-based ones, and the clustered ones are larger for every slope of a covariate, 1.22 times the model-based one for <code>x2</code>, and the intercept’s most of all. The Model Fit table’s test of the slopes is a likelihood-ratio test under model-based standard errors and a Wald test under the other two, as its footnote says.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/16-margins.html" class="pagination-link" aria-label="Margins, marginal effects and elasticities">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/18-diagnostics.html" class="pagination-link" aria-label="Diagnostics">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

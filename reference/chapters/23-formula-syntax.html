@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>23&nbsp; jamovi’s formula syntax – raidermetrics Reference Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/24-messages.html" rel="next">
+<link href="../chapters/22-syntax-r.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e71ebcb1453395853af594b0b1d68053.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9ebf9c7ed24031c0caadcf07ea843c4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09af4bbf9ee056e4137fb27df2700ab5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-525e4462e4390761b58e773c571545a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/23-formula-syntax.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/23-formula-syntax.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">raidermetrics Reference Manual</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing raidermetrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">A first analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-how-analyses-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How every analysis works</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The analyses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-ols.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Linear Regression (Robust SE)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-binreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Binary Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-ordreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ordered Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-mnreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Multinomial Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-fracreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fractional Regression (Logit/Probit)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-poissonreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Poisson Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-nbreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Negative Binomial Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-tobitreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Tobit Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-truncatedreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Truncated Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-intreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interval Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-panelreg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Panel Regression</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Features every analysis shares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Interactions, squares, logs and IHS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-margins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Margins, marginal effects and elasticities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-se-weights.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Standard errors and weights</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-saving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Saving values to the spreadsheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-plotted-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Opening plotted values as data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-syntax-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-formula-syntax.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-messages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-quickref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Quick reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How to cite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/b-checking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">How the results were checked</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/c-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Correspondence with Stata</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/d-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Changes by edition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/e-datasets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">The bundled data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-formula-computed" id="toc-sec-formula-computed" class="nav-link active" data-scroll-target="#sec-formula-computed"><span class="header-section-number">23.1</span> Computed variables</a></li>
+  <li><a href="#sec-formula-transformed" id="toc-sec-formula-transformed" class="nav-link" data-scroll-target="#sec-formula-transformed"><span class="header-section-number">23.2</span> Transformed variables</a></li>
+  <li><a href="#sec-formula-filters" id="toc-sec-formula-filters" class="nav-link" data-scroll-target="#sec-formula-filters"><span class="header-section-number">23.3</span> Filters</a></li>
+  <li><a href="#sec-formula-row-v" id="toc-sec-formula-row-v" class="nav-link" data-scroll-target="#sec-formula-row-v"><span class="header-section-number">23.4</span> Row functions and column functions</a></li>
+  <li><a href="#sec-formula-functions" id="toc-sec-formula-functions" class="nav-link" data-scroll-target="#sec-formula-functions"><span class="header-section-number">23.5</span> The functions</a></li>
+  <li><a href="#sec-formula-mistakes" id="toc-sec-formula-mistakes" class="nav-link" data-scroll-target="#sec-formula-mistakes"><span class="header-section-number">23.6</span> Common mistakes</a></li>
+  <li><a href="#sec-formula-sources" id="toc-sec-formula-sources" class="nav-link" data-scroll-target="#sec-formula-sources"><span class="header-section-number">23.7</span> Sources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/23-formula-syntax.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/23-formula-syntax.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-formula-syntax" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">jamovi’s formula syntax</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Many analyses need a variable that the data set does not hold as it stands: the log of income, an indicator of one category, years since a starting year, a household’s average income, or a subset of the rows. jamovi makes them with its own formula language, in computed variables, transformed variables and filters. This chapter is a student’s guide to that language, written from jamovi’s documentation (the sources are listed at the end of the chapter), with recipes for the data sets bundled with raidermetrics. It describes jamovi, not raidermetrics: the formulas work the same way whatever analysis uses the result.</p>
+<p>One rule comes first. <strong>Do not build products, squares or logs of predictors as new variables for raidermetrics’s analyses:</strong> use the Model section, so that the marginal effects, margins and tests account for them (<a href="15-terms.html#sec-terms-meaning" class="quarto-xref"><span>Section 15.3</span></a>). Computed variables are for everything else: outcomes, indicators, codes, group means, filters.</p>
+<p>The recipes use the bundled Simulated household panel, 900 rows of 150 households observed each year from 2019 to 2024, and the Simulated OLS data.</p>
+<section id="sec-formula-computed" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="sec-formula-computed"><span class="header-section-number">23.1</span> Computed variables</h2>
+<p>A <strong>computed variable</strong> is a column whose values come from a formula of other columns. To add one, open the <strong>Data</strong> tab, choose <strong>Add</strong>, and under <strong>Computed variable</strong> choose to append it at the end of the data set or insert it beside the selected column. The variable’s editor opens above the spreadsheet (double-clicking a column’s header, or <strong>Setup</strong> in the Data tab, opens it again): a name at the top, a description, and the formula. The <strong>fx</strong> button beside the formula lists the functions and the variables, and double-clicking an item puts it in the formula.</p>
+<div class="rm-shot">
+<div id="fig-formula-compute" class="quarto-float quarto-figure quarto-figure-center anchored" alt="jamovi's Compute editor for a new variable named ln_income, with an empty Description box and the formula LN(income_k) beside the fx button.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-formula-compute-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/formula-compute.svg" class="img-fluid figure-img" alt="jamovi's Compute editor for a new variable named ln_income, with an empty Description box and the formula LN(income_k) beside the fx button.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-formula-compute-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.1: A computed variable: the natural log of income_k.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The new variable’s name.</li>
+<li>The formula.</li>
+</ol>
+</div>
+</div>
+<p><strong>How a formula is put together.</strong> The indicator <code>IF(employment == 'Full-time' and year &gt;= 2021, 1, 0)</code>, on the bundled household panel, shows every part, read from the outside in:</p>
+<ul>
+<li><code>IF(…, 1, 0)</code> is a <strong>function</strong>: its name in capitals, then its arguments in parentheses, separated by commas. <code>LN(income_k)</code> is another.</li>
+<li><code>employment == 'Full-time'</code> tests a categorical variable against one of its values. The value goes between single quotes and must match the data exactly, capitals and hyphen included. The test of equality is <code>==</code>; <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code> and <code>&lt;=</code> compare sizes.</li>
+<li><code>and</code> requires both conditions to hold; <code>or</code> requires either one.</li>
+<li><code>year &gt;= 2021</code> compares a variable with a <strong>number</strong>, written plainly. Numbers and numeric variables also take arithmetic, <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>: <code>income_k * 1000</code> is income in dollars.</li>
+<li><code>employment</code>, <code>year</code> and <code>income_k</code> are <strong>variables</strong>, each written by its name. A name containing a space is written between backticks, as in <code>`savings rate`</code> for a column so named.</li>
+</ul>
+<p><strong>Recipe: the log of income.</strong> <code>LN(income_k)</code> gives the natural log of income in thousands, here from 1.80 to 4.45, since every value of <code>income_k</code> is above 0. The log of zero is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>, and of a negative number not a number at all, so check the minimum first. An outcome with zeros or negative values is the subject of <a href="15-terms.html#sec-terms-outcomes" class="quarto-xref"><span>Section 15.5</span></a>, and a log covariate is better set in the transformations list of the analysis’s Model section.</p>
+<p><strong>Recipe: an indicator.</strong> <code>IF(employment == 'Unemployed', 1, 0)</code> is 1 for the rows whose employment is Unemployed and 0 otherwise, 17.8% of the rows here. <code>IF</code> takes a condition, the value when it holds, and the value when it does not. A categorical variable usually needs no indicator for raidermetrics: in the Factors box it enters as one indicator for each level other than the reference level already.</p>
+<p><strong>Recipe: years since a start.</strong> <code>year - 2019</code> counts the years since 2019, from 0 to 5, which gives a time trend a meaningful zero.</p>
+</section>
+<section id="sec-formula-transformed" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="sec-formula-transformed"><span class="header-section-number">23.2</span> Transformed variables</h2>
+<p>A <strong>transformed variable</strong> applies a reusable rule, a <strong>transform</strong>, to a source variable. The difference from a computed variable is that one transform can be applied to many columns: a rule written once, such as turning a percentage into a share, serves every column it applies to. To add one, choose <strong>Add</strong> in the Data tab and, under <strong>Transformed variable</strong>, append or insert it, or select several columns and click <strong>Transform</strong> in the Data tab, which makes one transformed variable for each, with its source already set.</p>
+<div class="rm-shot">
+<div id="fig-formula-transform" class="quarto-float quarto-figure quarto-figure-center anchored" alt="jamovi's Transform editor for a new transformed variable, income_k (2): its source variable, income_k, and the menu of transforms, set to None, above the spreadsheet, where the new column sits next to income_k.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-formula-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/formula-transform.svg" class="img-fluid figure-img" alt="jamovi's Transform editor for a new transformed variable, income_k (2): its source variable, income_k, and the menu of transforms, set to None, above the spreadsheet, where the new column sits next to income_k.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-formula-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: A transformed variable: Data &gt; Transform on income_k.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The variable transformed.</li>
+<li>The transform to apply, and its Edit button.</li>
+</ol>
+</div>
+</div>
+<p>In the editor, <strong>Source variable</strong> names the column transformed, and <strong>using transform</strong> names the rule, an existing one or a new one made with <strong>Create New Transform…</strong>. Inside a transform, <code>$source</code> stands for the source column, so the rule does not name any particular variable: <code>$source / 100</code> turns a rate recorded in percent, such as <code>contrib_pct</code> or <code>savings_pct</code>, into a share, whatever column it is applied to.</p>
+<p><strong>Recoding.</strong> A transform can also recode: it holds a list of conditions, each paired with the value it gives. For each row, jamovi works down the list and gives the row the value of the first condition the row meets; the conditions further down are never consulted for that row. The order of the list therefore does part of the work. Interval Regression’s contribution-rate bands (<a href="13-intreg.html#sec-intreg-example" class="quarto-xref"><span>Section 13.5</span></a>) show it: listed from the highest band down, <code>$source &gt;= 15</code> giving 6, <code>$source &gt; 10</code> giving 5, <code>$source &gt; 6</code> giving 4, <code>$source &gt; 3</code> giving 3, <code>$source &gt; 0</code> giving 2 and <code>$source &lt;= 0</code> giving 1, each condition needs only its band’s lower edge. A rate of 12 percent fails the first condition, meets the second and takes 5, whatever the conditions below say.</p>
+<p><strong>Recipe: bracket codes.</strong> Interval Regression’s chapter computes six bands of a contribution rate as a computed variable with nested <code>IF</code>s (<a href="13-intreg.html#sec-intreg-example" class="quarto-xref"><span>Section 13.5</span></a>). The same bands can be a transform with six recode conditions on <code>$source</code>, reusable for any variable coded in the same bands.</p>
+</section>
+<section id="sec-formula-filters" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="sec-formula-filters"><span class="header-section-number">23.3</span> Filters</h2>
+<p>A <strong>filter</strong> keeps some rows out of every analysis and plot without deleting them. <strong>Filters</strong> in the Data tab opens the filter editor, where the formula is a condition: rows for which it holds are kept, the others are excluded. The spreadsheet’s first column then marks each row with a tick or a cross, and the excluded rows are grayed out.</p>
+<div class="rm-shot">
+<div id="fig-formula-filter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="jamovi's row filter editor with the formula year >= 2021; the spreadsheet's filter column marks the rows before 2021 as excluded, and the status bar counts the filtered rows.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-formula-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/formula-filter.svg" class="img-fluid figure-img" alt="jamovi's row filter editor with the formula year >= 2021; the spreadsheet's filter column marks the rows before 2021 as excluded, and the status bar counts the filtered rows.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-formula-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.3: A row filter: the years from 2021 on.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The filter’s formula.</li>
+</ol>
+</div>
+</div>
+<p><strong>Recipe: a filter on years.</strong> <code>year &gt;= 2021</code> keeps the rows from 2021 on, 600 of the 900, and excludes 300, as the status bar counts them: <strong>Row count</strong> 900, <strong>Filtered</strong> 300. Conditions combine with <code>and</code> and <code>or</code>: <code>year &gt;= 2021 and employment == 'Full-time'</code> keeps the 329 rows of employed full-time households in those years.</p>
+<ul>
+<li><strong>Several filters</strong> can be set side by side with the editor’s plus sign. A row is kept only if it passes all the active ones. Each filter has a switch that turns it off without deleting it, and a cross that deletes it.</li>
+<li><strong>A column function can be used inside a filter:</strong> <code>income_k &gt; VMEAN(income_k)</code> keeps the rows above the mean income. With several filters, it is computed over the rows that pass the filters before it, so the order of the filters matters. A filter cannot refer to a computed variable that uses a column function: jamovi refuses it with the message “Filters may not reference columns using ‘V’ or column functions”.</li>
+<li><strong>raidermetrics’s analyses never see excluded rows.</strong> They are not counted as missing, and Save leaves their rows empty (<a href="20-saving.html#sec-saving-empty" class="quarto-xref"><span>Section 20.3</span></a>). A row that a change of the filter brings back is used, and filled, when the analysis runs again.</li>
+</ul>
+</section>
+<section id="sec-formula-row-v" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="sec-formula-row-v"><span class="header-section-number">23.4</span> Row functions and column functions</h2>
+<p>The statistical functions come in two kinds, which differ in the direction they work. A <strong>column function</strong>, named with a leading V, works down a whole column and puts its result in every row: on the household panel, <code>VMEAN(income_k)</code> is the average income over every household and year, the same number in each row. With a <code>group_by</code> argument, which several column functions take, the statistic is computed within each group instead: <code>VMEAN(income_k, group_by = household)</code> gives each household its own average over its years. A <strong>row function</strong> works along one row, across the columns it is given: with several columns of amounts, such as incomes from different sources, <code>SUM()</code> of them gives each row’s total and <code>MEAN()</code> their average. The two kinds can be combined in one formula, as the recipes below do.</p>
+<p><strong>Recipe: centering.</strong> <code>income_k - VMEAN(income_k)</code> subtracts the mean income, 50.49, from every row, so that the new variable averages zero. Centering a covariate before its product with another changes what the other variable’s main effect means, its slope at the covariate’s mean rather than at zero, and the intercept, and leaves the fit, the product’s coefficient and every marginal effect and margin as they were (<a href="15-terms.html#sec-terms-meaning" class="quarto-xref"><span>Section 15.3</span></a>).</p>
+<p><strong>Recipe: standardizing.</strong> <code>Z(income_k)</code> gives each row’s z-score, the same as <code>(income_k - VMEAN(income_k)) / VSTDEV(income_k)</code>: zero on average, with a standard deviation of one.</p>
+<p><strong>Recipe: a group mean.</strong> <code>VMEAN(income_k, group_by = household)</code> gives each household’s average income over its years in every one of its rows. For the first household it is 44.85. The household mean is a variable that does not change within households, and <code>income_k - VMEAN(income_k, group_by = household)</code> is the deviation from it, which does. Panel Regression’s Mundlak option adds such means itself (<a href="14-panelreg.html#sec-panelreg-model-options" class="quarto-xref"><span>Section 14.3.4</span></a>).</p>
+<p><strong>Recipe: a percentile rank.</strong> <code>RANK(y) / VN(y)</code> divides each row’s rank by the number of values, which gives its position in the distribution between 0 and 1, here from 0.0005 to 1.0000. Modeled with Linear Regression, the percentile rank of an outcome with negative values, such as net worth, gives coefficients and marginal effects on the scale of a row’s position in the distribution, between 0 and 1, free of the outcome’s units; the ranks keep only the order of the values, not how far apart they are (<a href="15-terms.html#sec-terms-outcomes" class="quarto-xref"><span>Section 15.5</span></a>).</p>
+</section>
+<section id="sec-formula-functions" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="sec-formula-functions"><span class="header-section-number">23.5</span> The functions</h2>
+<p>The <strong>fx</strong> button lists every function by group. jamovi’s documentation describes each (its “List of Functions”), and the groups and their most useful members for regression work are:</p>
+<div class="rm-shot">
+<div id="fig-formula-functions" class="quarto-float quarto-figure quarto-figure-center anchored" alt="jamovi's editor for the computed variable ln_income with the fx button's lists open below the formula LN(income_k): Functions, showing the Math group's ABS, EXP, LN and LOG10 and scrolling to the other groups, beside Variables, with a box below for the selected function's description.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-formula-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/formula-functions.svg" class="img-fluid figure-img" alt="jamovi's editor for the computed variable ln_income with the fx button's lists open below the formula LN(income_k): Functions, showing the Math group's ABS, EXP, LN and LOG10 and scrolling to the other groups, beside Variables, with a box below for the selected function's description.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-formula-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.4: The list of functions, from the Compute editor’s <strong>fx</strong> button.
+</figcaption>
+</figure>
+</div>
+<div class="markers">
+<ol type="1">
+<li>The functions, by group.</li>
+</ol>
+</div>
+</div>
+<div class="rm-table-wrap" role="region" tabindex="0" aria-label="Groups of jamovi's formula functions">
+<table class="rm-table">
+<caption>
+Groups of jamovi’s formula functions
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Group
+</th>
+<th style="text-align:left;">
+Functions
+</th>
+<th style="text-align:left;">
+Useful for
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Math
+</td>
+<td style="text-align:left;">
+ABS, EXP, LN, LOG10, SQRT
+</td>
+<td style="text-align:left;">
+logs and other transformations of an outcome
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Statistical
+</td>
+<td style="text-align:left;">
+MEAN, SUM, MIN, MAX, STDEV, VAR (across a row); Z, SCALE, RANK, ROUND, FLOOR, CEILING, BOXCOX, ABSZ, IQR; and the column functions VMEAN, VSUM, VMIN, VMAX, VSTDEV, VVAR, VMED, VMODE, VN, VSE, VMAD, VMADR
+</td>
+<td style="text-align:left;">
+standardizing, ranks, rounding, row totals, centering, group means and other column statistics
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Logical
+</td>
+<td style="text-align:left;">
+IF, IFMISS, NOT
+</td>
+<td style="text-align:left;">
+indicators, recodes, missing values
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Text
+</td>
+<td style="text-align:left;">
+CONTAINS, SPLIT, TEXT, VALUE
+</td>
+<td style="text-align:left;">
+converting between text and numbers
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Date / Time
+</td>
+<td style="text-align:left;">
+DATEVALUE, DATE
+</td>
+<td style="text-align:left;">
+dates as day counts
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Reference
+</td>
+<td style="text-align:left;">
+HLOOKUP, MATCH
+</td>
+<td style="text-align:left;">
+looking values up by position
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Misc
+</td>
+<td style="text-align:left;">
+COUNT, FILTER, INT, OFFSET, ROW, SAMPLE, VROWS
+</td>
+<td style="text-align:left;">
+lags (OFFSET), row numbers
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Simulation
+</td>
+<td style="text-align:left;">
+NORM, UNIF, BETA, GAMMA
+</td>
+<td style="text-align:left;">
+simulated variables
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two functions help with missing values and panels:</p>
+<ul>
+<li><code>IFMISS(income_k, 0, income_k)</code> replaces a missing value by 0 and keeps the others, a choice that should be justified, since it treats an unknown value as known.</li>
+<li><code>OFFSET(income_k, n)</code> shifts a column by <code>n</code> rows, which gives a lag or a lead of the variable. In a panel the shift crosses from one unit to the next at each unit’s edge, so a lag built this way needs the data sorted by unit and time and each unit’s first row set to missing. Panel Regression’s first differences do this themselves.</li>
+</ul>
+</section>
+<section id="sec-formula-mistakes" class="level2" data-number="23.6">
+<h2 data-number="23.6" class="anchored" data-anchor-id="sec-formula-mistakes"><span class="header-section-number">23.6</span> Common mistakes</h2>
+<ul>
+<li><strong>Products, squares and logs of predictors as computed variables.</strong> The coefficients are right, but the effects, margins and tests of raidermetrics treat the new variable as unrelated to its source (<a href="15-terms.html#sec-terms-meaning" class="quarto-xref"><span>Section 15.3</span></a>).</li>
+<li><strong>A text value without quotes, or with other spelling or capitals than in the data.</strong> <code>employment == Unemployed</code> reads <code>Unemployed</code> as a variable’s name, and <code>'unemployed'</code> does not match <code>Unemployed</code>.</li>
+<li><strong>A single <code>=</code> for a comparison.</strong> Equality is <code>==</code>.</li>
+<li><strong>The log of a value at or below 0.</strong> Check the minimum first. For a covariate, use the IHS in the analysis’s transformations list; for an outcome, see <a href="15-terms.html#sec-terms-outcomes" class="quarto-xref"><span>Section 15.5</span></a> (Linear and Panel Regression offer the IHS as an Outcome transformation).</li>
+<li><strong>A filter on a computed variable that uses a column function.</strong> jamovi refuses it. Write the column function in the filter itself.</li>
+<li><strong>A filter left on.</strong> A filter applies to every analysis of the data set, earlier ones included, until it is turned off. The status bar counts the rows it excludes.</li>
+<li><strong>A lag across units.</strong> <code>OFFSET</code> does not know where a unit ends.</li>
+<li><strong>A recode in the wrong order.</strong> In a transform, the first condition that holds wins, so a broad condition placed first hides the narrower ones after it.</li>
+</ul>
+</section>
+<section id="sec-formula-sources" class="level2" data-number="23.7">
+<h2 data-number="23.7" class="anchored" data-anchor-id="sec-formula-sources"><span class="header-section-number">23.7</span> Sources</h2>
+<p>This chapter was written from jamovi’s documentation, in the Reference Manual’s own words, and nothing is copied from it. The pages, by the documentation’s section author Laiton Hedley, are part of the jamovi documentation, © 2016–2026 the section authors, the jamovi project and Sebastian Jentschke, licensed under the Creative Commons Attribution-ShareAlike 4.0 International License:</p>
+<ul>
+<li>“Computed Variables”, <a href="https://docs.jamovi.org/data/data_2_computed_variables.html" class="uri">https://docs.jamovi.org/data/data_2_computed_variables.html</a>;</li>
+<li>“Transformed Variables”, <a href="https://docs.jamovi.org/data/data_3_transformed_variables.html" class="uri">https://docs.jamovi.org/data/data_3_transformed_variables.html</a>;</li>
+<li>“Filtering Data”, <a href="https://docs.jamovi.org/data/data_6_filtering_data.html" class="uri">https://docs.jamovi.org/data/data_6_filtering_data.html</a>;</li>
+<li>“Row and V Functions”, <a href="https://docs.jamovi.org/data/data_4_row_v_functions.html" class="uri">https://docs.jamovi.org/data/data_4_row_v_functions.html</a>;</li>
+<li>“List of Functions”, <a href="https://docs.jamovi.org/data/data_5_list_of_functions.html" class="uri">https://docs.jamovi.org/data/data_5_list_of_functions.html</a>.</li>
+</ul>
+<p>The pages were read on 2026-12-07. Every function this chapter names is checked against jamovi 2.7.41 in the screenshot run.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/22-syntax-r.html" class="pagination-link" aria-label="Syntax mode and running the analyses in R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Syntax mode and running the analyses in R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/24-messages.html" class="pagination-link" aria-label="Messages">
+        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Messages</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
