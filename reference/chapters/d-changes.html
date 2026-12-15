@@ -360,7 +360,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-changes-current" id="toc-sec-changes-current" class="nav-link active" data-scroll-target="#sec-changes-current"><span class="header-section-number">D.1</span> Edition 1.5.0</a></li>
+  <li><a href="#sec-changes-current" id="toc-sec-changes-current" class="nav-link active" data-scroll-target="#sec-changes-current"><span class="header-section-number">D.1</span> Edition 1.5.1</a></li>
+  <li><a href="#edition-1.5.0" id="toc-edition-1.5.0" class="nav-link" data-scroll-target="#edition-1.5.0"><span class="header-section-number">D.2</span> Edition 1.5.0</a></li>
   </ul>
 </nav>
     </div>
@@ -388,8 +389,16 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Each edition of this Reference Manual documents one version of the module, and is rebuilt at each release, so that its numbers and screenshots are that version’s, even when its text did not change. The colophon in the Preface gives the edition’s commit and the date it was built. This appendix lists each edition and what changed in the Reference Manual. The changes to the module itself are in the package’s NEWS file.</p>
 <section id="sec-changes-current" class="level2" data-number="D.1">
-<h2 data-number="D.1" class="anchored" data-anchor-id="sec-changes-current"><span class="header-section-number">D.1</span> Edition 1.5.0</h2>
-<p>Module version 1.5.0, released 2026-12-12.</p>
+<h2 data-number="D.1" class="anchored" data-anchor-id="sec-changes-current"><span class="header-section-number">D.1</span> Edition 1.5.1</h2>
+<p>Module version 1.5.1, released 2026-12-15.</p>
+<ul>
+<li>Module version 1.5.1 treats a value computed in floating point that lands a hair away from what it stands for as that value. Two rules, stated where each analysis describes the decision: a value within 1e-9 of a whole number or of another value, relative to its size, is that whole number or value (counts, a numeric ordered or multinomial outcome, the panel time and weights, interval bounds and bracket codes); and a value that misses a boundary only by rounding error is at the boundary (Fractional Regression’s 0 and 1, Tobit Regression’s limits, Truncated Regression’s truncation points and a log’s 0).</li>
+<li>Every number is recomputed, and every screenshot retaken or confirmed, with module version 1.5.1. The worked examples’ numbers are unchanged, since the bundled data sets hold no such values.</li>
+</ul>
+</section>
+<section id="edition-1.5.0" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="edition-1.5.0"><span class="header-section-number">D.2</span> Edition 1.5.0</h2>
+<p>Module version 1.5.0.</p>
 <ul>
 <li>The first edition: installation, a first analysis and how every analysis works (Part I); a chapter for each of the eleven analyses, each with a quick start (Part II); the features every analysis shares, in more depth (Part III); jamovi’s formula syntax, the catalog of every message and the quick reference (Part IV); and these appendices.</li>
 <li>Every number in a worked example is computed by the module when the book is built, on the data sets bundled with it, and checked against the validation’s references or, where none covers a model, an independent computation in R; the other numbers, such as the formula recipes’ and the R tools’ comparisons, are computed in R on the bundled data, and the appendices’ counts are read from the validation files, at the same build. Every screenshot was taken in jamovi 2.7.41.</li>
